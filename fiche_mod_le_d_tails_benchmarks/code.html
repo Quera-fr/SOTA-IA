@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPT-4o — Fiche Modèle · Index IA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#00C875',
+        'success': '#006C47',
+        'warning': '#B45309',
+        'danger': '#BA1A1A',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#E5E2E1',
+        'light-secondary': '#006C47',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BFFFDA',
+        'light-on-secondary-container': '#003823',
+        'light-tertiary': '#2D3133',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-dim': '#D7DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F6',
+        'light-surface-container': '#EBEEF0',
+        'light-surface-container-high': '#E5E9EB',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#181C1E',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#181C1E',
+        'light-inverse-on-surface': '#F7FAFC',
+        'dark-primary': '#E5E2E1',
+        'dark-on-primary': '#181C1E',
+        'dark-primary-container': '#2D3133',
+        'dark-on-primary-container': '#F7FAFC',
+        'dark-secondary': '#71DBA6',
+        'dark-on-secondary': '#003823',
+        'dark-secondary-container': '#005235',
+        'dark-on-secondary-container': '#BFFFDA',
+        'dark-tertiary': '#C3C7C9',
+        'dark-on-tertiary': '#181C1E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#262B2C',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2022',
+        'dark-surface-container-high': '#262B2C',
+        'dark-surface-container-highest': '#313537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#181C1E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '300' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '300' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'bubble-freeze': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'bubble-freeze': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'bubble-freeze': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Barre supérieure multi-cellules 1px -->
+  <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="mx-gutter-xl border-x border-light-outline-variant grid grid-cols-12 items-stretch">
+      <a href="../home-bubbles/AccueilBullesIA.html" class="col-span-3 px-gutter-lg py-gutter-md border-r border-light-outline-variant flex items-center gap-gutter-sm">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Index actif" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+        <span class="font-label text-label-lg text-light-on-surface tracking-widest uppercase" data-design-text-token="label-lg">Index IA</span>
+      </a>
+      <div class="col-span-4 px-gutter-lg py-gutter-md border-r border-light-outline-variant flex items-center">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">03 / Fiche modèle</span>
+      </div>
+      <div class="col-span-3 px-gutter-lg py-gutter-md border-r border-light-outline-variant flex items-center justify-between">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">OpenAI · Omnicanal</span>
+        <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">128K</span>
+      </div>
+      <div class="col-span-2 px-gutter-lg py-gutter-md flex items-center justify-end">
+        <a href="../company-models/CatalogueEntreprise.html" class="font-label text-label-sm text-light-on-surface uppercase hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">← Catalogue</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Rails verticaux continus -->
+  <main class="flex-1 mx-gutter-xl border-x border-light-outline-variant flex flex-col">
+
+    <!-- En-tête de fiche modèle -->
+    <section class="px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant">
+      <div class="mb-gutter-lg flex items-center justify-between">
+        <a href="../company-models/CatalogueEntreprise.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">OpenAI · Modèles</span>
+        </a>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary">
+          <span data-design-text-token="label-lg">Comparer avec un autre modèle</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter-xl items-end">
+        <div class="col-span-8">
+          <div class="flex items-center gap-gutter-md mb-gutter-xs">
+            <h1 class="font-display text-display-lg text-light-on-surface" data-design-text-token="display-lg">GPT-4o</h1>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-secondary-container px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-secondary-container uppercase">
+              <span data-design-text-token="label-sm">Actif</span>
+            </span>
+          </div>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl" data-design-text-token="body-lg">
+            Modèle omnicanal natif traitant texte, image et audio en un seul pipeline unifié à faible latence.
+          </p>
+        </div>
+        <div class="col-span-4 text-right">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase block mb-gutter-xs" data-design-text-token="mono-sm">Identifiant API</span>
+          <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">gpt-4o-2024-11-20</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloc 1 : API, Prix & Limites techniques -->
+    <section class="px-gutter-xl py-gutter-xl border-b border-light-outline-variant">
+      <div class="flex items-center justify-between mb-gutter-lg">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">01 · API, Prix &amp; Limites techniques</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Tarification par million de tokens</span>
+      </div>
+
+      <div class="grid grid-cols-4 border border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="p-gutter-lg border-r border-light-outline-variant">
+          <div class="font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-sm" data-design-text-token="label-sm">Entrée API</div>
+          <div class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">$2.50</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="mono-sm">Cache : $1.25 / 1M</div>
+        </div>
+        <div class="p-gutter-lg border-r border-light-outline-variant">
+          <div class="font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-sm" data-design-text-token="label-sm">Sortie API</div>
+          <div class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">$10.00</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="mono-sm">Max sortie : 16K</div>
+        </div>
+        <div class="p-gutter-lg border-r border-light-outline-variant">
+          <div class="font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-sm" data-design-text-token="label-sm">Fenêtre de contexte</div>
+          <div class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">128 000</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="mono-sm">Tokens · Texte &amp; Vision</div>
+        </div>
+        <div class="p-gutter-lg">
+          <div class="font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-sm" data-design-text-token="label-sm">Latence &amp; Débit</div>
+          <div class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">0.42s</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="mono-sm">108 tokens / sec</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloc 2 : Benchmarks & Performances -->
+    <section class="px-gutter-xl py-gutter-xl border-b border-light-outline-variant">
+      <div class="flex items-center justify-between mb-gutter-lg">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">02 · Benchmarks &amp; Performances</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Comparé aux modèles phares</span>
+      </div>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-light-outline-variant">
+              <th scope="col" class="py-gutter-sm pr-gutter-lg font-label text-label-sm text-light-on-surface-variant uppercase">
+                <span data-design-text-token="label-sm">Évaluation</span>
+              </th>
+              <th scope="col" class="py-gutter-sm px-gutter-lg font-label text-label-sm text-light-on-surface-variant uppercase">
+                <span data-design-text-token="label-sm">Domaine</span>
+              </th>
+              <th scope="col" class="py-gutter-sm px-gutter-lg font-label text-label-sm text-light-on-surface uppercase">
+                <span data-design-text-token="label-sm">GPT-4o</span>
+              </th>
+              <th scope="col" class="py-gutter-sm px-gutter-lg font-label text-label-sm text-light-on-surface-variant uppercase">
+                <span data-design-text-token="label-sm">Claude 3.7 Sonnet</span>
+              </th>
+              <th scope="col" class="py-gutter-sm pl-gutter-lg text-right font-label text-label-sm text-light-on-surface-variant uppercase">
+                <span data-design-text-token="label-sm">Gemini 2.5 Pro</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-light-outline-variant">
+              <td class="py-gutter-md pr-gutter-lg font-title text-title-md text-light-on-surface" data-design-text-token="title-md">MMLU-Pro</td>
+              <td class="py-gutter-md px-gutter-lg font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Connaissances générales</td>
+              <td class="py-gutter-md px-gutter-lg font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">74.8%</td>
+              <td class="py-gutter-md px-gutter-lg font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">80.3%</td>
+              <td class="py-gutter-md pl-gutter-lg text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">84.1%</td>
+            </tr>
+            <tr class="border-b border-light-outline-variant">
+              <td class="py-gutter-md pr-gutter-lg font-title text-title-md text-light-on-surface" data-design-text-token="title-md">HumanEval</td>
+              <td class="py-gutter-md px-gutter-lg font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Génération de code</td>
+              <td class="py-gutter-md px-gutter-lg font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">90.2%</td>
+              <td class="py-gutter-md px-gutter-lg font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">93.7%</td>
+              <td class="py-gutter-md pl-gutter-lg text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">91.4%</td>
+            </tr>
+            <tr class="border-b border-light-outline-variant">
+              <td class="py-gutter-md pr-gutter-lg font-title text-title-md text-light-on-surface" data-design-text-token="title-md">MMMU</td>
+              <td class="py-gutter-md px-gutter-lg font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Compréhension visuelle</td>
+              <td class="py-gutter-md px-gutter-lg font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">69.1%</td>
+              <td class="py-gutter-md px-gutter-lg font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">71.5%</td>
+              <td class="py-gutter-md pl-gutter-lg text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">74.0%</td>
+            </tr>
+            <tr class="border-b border-light-outline-variant">
+              <td class="py-gutter-md pr-gutter-lg font-title text-title-md text-light-on-surface" data-design-text-token="title-md">GPQA Diamond</td>
+              <td class="py-gutter-md px-gutter-lg font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Raisonnement scientifique</td>
+              <td class="py-gutter-md px-gutter-lg font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">53.6%</td>
+              <td class="py-gutter-md px-gutter-lg font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">68.0%</td>
+              <td class="py-gutter-md pl-gutter-lg text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">72.8%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bloc 3 : Cas d'usage & Abonnements -->
+    <section class="px-gutter-xl py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-6 pr-gutter-xl border-r border-light-outline-variant">
+        <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-lg" data-design-text-token="headline-md">03 · Cas d&#39;usage recommandés</h2>
+        <ul class="divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+          <li class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Assistants vocaux &amp; support temps réel</span>
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Optimal</span>
+          </li>
+          <li class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Extraction structurée de documents &amp; OCR</span>
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Optimal</span>
+          </li>
+          <li class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Copilotes produit &amp; génération de code</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Recommandé</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-span-6">
+        <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-lg" data-design-text-token="headline-md">04 · Abonnements &amp; Accès</h2>
+        <div class="divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+          <div class="py-gutter-md flex items-center justify-between">
+            <div>
+              <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ChatGPT Gratuit</div>
+              <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Accès limité par fenêtre horaire</div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$0 / mois</span>
+          </div>
+          <div class="py-gutter-md flex items-center justify-between">
+            <div>
+              <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ChatGPT Plus</div>
+              <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Quotas étendus, voix avancée &amp; vision</div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$20 / mois</span>
+          </div>
+          <div class="py-gutter-md flex items-center justify-between">
+            <div>
+              <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">API Pay-as-you-go</div>
+              <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Facturation à l&#39;usage · Batch -50%</div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$2.50 / 1M</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page minimaliste 1px -->
+  <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="mx-gutter-xl border-x border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+        Fiche technique · GPT-4o (OpenAI)
+      </span>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+        Données vérifiées · Déc. 2026
+      </span>
+    </div>
+  </footer>
+
+
+
+</body></html>
