@@ -332,23 +332,30 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
 
           {/* 2. Filtre Catégorie */}
           <div
-            className={`inline-flex items-center gap-1.5 border rounded-full px-gutter-md py-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest transition-colors duration-state-change ${
+            className={`relative inline-flex items-center gap-1.5 border rounded-full px-gutter-md py-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest cursor-pointer hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ${
               selectedCategory !== 'all'
                 ? 'border-light-secondary dark:border-dark-secondary'
                 : 'border-light-outline-variant dark:border-dark-outline-variant'
             }`}
           >
-            <label
-              htmlFor="home-category-filter"
-              className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
-            >
+            <span className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
               Catégorie
-            </label>
+            </span>
+            <span className="inline-flex items-center gap-0.5 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface pointer-events-none">
+              <span>{selectedCategory === 'all' ? 'Toutes' : CATEGORY_LABELS[selectedCategory]}</span>
+              <span
+                className="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                aria-hidden="true"
+              >
+                expand_more
+              </span>
+            </span>
             <select
               id="home-category-filter"
+              aria-label="Filtrer par catégorie"
               value={selectedCategory}
               onChange={(e) => onChangeCategory(e.target.value as 'all' | ModelCategory)}
-              className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none cursor-pointer pr-1"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             >
               <option value="all">Toutes</option>
               {allCategories.map((cat) => (

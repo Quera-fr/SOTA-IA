@@ -26,6 +26,15 @@ type SizeFilter = 'all' | '<2' | '<10' | '<30' | '<50' | '50+';
 
 const LIFECYCLE_ORDER = { sota: 0, legacy: 1, deprecated: 2 } as const;
 
+const SIZE_FILTER_LABELS: Record<SizeFilter, string> = {
+  all: 'Toutes',
+  '<2': '< 2B',
+  '<10': '< 10B',
+  '<30': '< 30B',
+  '<50': '< 50B',
+  '50+': '50B et +',
+};
+
 export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
   const allCategories = useMemo(() => getAllCategories(), []);
   const counts = useMemo(() => getLifecycleCounts(MODELS), []);
@@ -234,9 +243,9 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
       {/* Barre de filtres architecturale 1px */}
       <section className="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
         <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-          <div className="md:col-span-3 px-gutter-lg py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+          <label className="md:col-span-3 px-gutter-lg py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm cursor-text hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-within:bg-light-surface-container-low/60 dark:focus-within:bg-dark-surface-container-low/60 transition-colors duration-state-change">
             <span
-              className="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              className="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
               aria-hidden="true"
             >
               search
@@ -249,20 +258,31 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
               aria-label="Rechercher un modèle"
               className="w-full bg-transparent text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:outline-none"
             />
-          </div>
+          </label>
 
-          <div className="md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
-            <label
-              htmlFor="filter-lab"
-              className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
-            >
+          <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
+            <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
               Labo
-            </label>
+            </span>
+            <span className="inline-flex items-center gap-0.5 min-w-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface pointer-events-none">
+              <span className="truncate">
+                {selectedLab === 'all'
+                  ? `Tous (${LABS.length})`
+                  : (LABS_BY_ID[selectedLab]?.name ?? selectedLab)}
+              </span>
+              <span
+                className="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                aria-hidden="true"
+              >
+                expand_more
+              </span>
+            </span>
             <select
               id="filter-lab"
+              aria-label="Filtrer par laboratoire"
               value={selectedLab}
               onChange={(e) => setSelectedLab(e.target.value)}
-              className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none text-right min-w-0"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             >
               <option value="all">Tous ({LABS.length})</option>
               {LABS.map((l) => (
@@ -273,18 +293,29 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <div className="md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
-            <label
-              htmlFor="filter-cat"
-              className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
-            >
+          <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
+            <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
               Cat.
-            </label>
+            </span>
+            <span className="inline-flex items-center gap-0.5 min-w-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface pointer-events-none">
+              <span className="truncate">
+                {selectedCategory === 'all'
+                  ? `Toutes (${allCategories.length})`
+                  : CATEGORY_LABELS[selectedCategory]}
+              </span>
+              <span
+                className="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                aria-hidden="true"
+              >
+                expand_more
+              </span>
+            </span>
             <select
               id="filter-cat"
+              aria-label="Filtrer par catégorie"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value as 'all' | ModelCategory)}
-              className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none text-right min-w-0"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             >
               <option value="all">Toutes ({allCategories.length})</option>
               {allCategories.map((cat) => (
@@ -295,18 +326,31 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <div className="md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
-            <label
-              htmlFor="filter-lifecycle"
-              className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
-            >
+          <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
+            <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
               État
-            </label>
+            </span>
+            <span className="inline-flex items-center gap-0.5 min-w-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface pointer-events-none">
+              <span className="truncate">
+                {lifecycleFilter === 'all'
+                  ? `Tous (${MODELS.length})`
+                  : lifecycleFilter === 'sota'
+                    ? `SOTA (${counts.sota})`
+                    : `Archivés (${archivedTotal})`}
+              </span>
+              <span
+                className="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                aria-hidden="true"
+              >
+                expand_more
+              </span>
+            </span>
             <select
               id="filter-lifecycle"
+              aria-label="Filtrer par état"
               value={lifecycleFilter}
               onChange={(e) => setLifecycleFilter(e.target.value as LifecycleFilter)}
-              className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none text-right min-w-0"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             >
               <option value="all">Tous ({MODELS.length})</option>
               <option value="sota">SOTA ({counts.sota})</option>
@@ -314,18 +358,25 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <div className="md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
-            <label
-              htmlFor="filter-size"
-              className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
-            >
+          <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
+            <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
               Taille
-            </label>
+            </span>
+            <span className="inline-flex items-center gap-0.5 min-w-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface pointer-events-none">
+              <span className="truncate">{SIZE_FILTER_LABELS[sizeFilter]}</span>
+              <span
+                className="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                aria-hidden="true"
+              >
+                expand_more
+              </span>
+            </span>
             <select
               id="filter-size"
+              aria-label="Filtrer par taille de modèle"
               value={sizeFilter}
               onChange={(e) => setSizeFilter(e.target.value as SizeFilter)}
-              className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none text-right min-w-0"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             >
               <option value="all">Toutes</option>
               <option value="<2">&lt; 2B</option>
@@ -336,22 +387,20 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <div className="md:col-span-1 px-gutter-sm py-gutter-md flex items-center justify-center">
-            <label
-              title="Afficher uniquement les modèles Open Weights"
-              className="inline-flex items-center gap-1.5 cursor-pointer select-none"
-            >
-              <input
-                type="checkbox"
-                checked={openWeightsOnly}
-                onChange={(e) => setOpenWeightsOnly(e.target.checked)}
-                className="w-4 h-4 rounded-sm border-light-outline-variant dark:border-dark-outline-variant text-light-secondary focus:ring-0 accent-accent"
-              />
-              <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">
-                Open
-              </span>
-            </label>
-          </div>
+          <label
+            title="Afficher uniquement les modèles Open Weights"
+            className="md:col-span-1 px-gutter-sm py-gutter-md flex items-center justify-center gap-1.5 cursor-pointer select-none hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change"
+          >
+            <input
+              type="checkbox"
+              checked={openWeightsOnly}
+              onChange={(e) => setOpenWeightsOnly(e.target.checked)}
+              className="w-4 h-4 rounded-sm border-light-outline-variant dark:border-dark-outline-variant text-light-secondary focus:ring-0 accent-accent cursor-pointer"
+            />
+            <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">
+              Open
+            </span>
+          </label>
         </div>
       </section>
 
