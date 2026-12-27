@@ -270,78 +270,71 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
 
   return (
     <div className="flex-1 flex flex-col animate-surface-enter">
-      {/* En-tête minimaliste de l'arène */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-xl pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col xl:flex-row xl:items-end justify-between gap-gutter-lg">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance mb-gutter-sm">
-            L&apos;écosystème IA par popularité
-          </h1>
-          <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-            La taille de chaque bulle reflète l&apos;adoption actuelle du laboratoire. Survolez pour figer, cliquez pour explorer l&apos;ensemble de ses modèles sortis.
-          </p>
-        </div>
+      {/* En-tête minimaliste de l'arène — boutons alignés en haut comme sur 02 / 03 / 04 */}
+      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        {/* Barre d'actions supérieure alignée avec les autres vues */}
+        <div className="mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div className="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+            {/* 1. Nombre de bulles */}
+            <div
+              role="group"
+              aria-label="Nombre d'entreprises affichées"
+              className="inline-flex items-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-full p-0.5"
+            >
+              <span className="pl-gutter-sm pr-1.5 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase hidden sm:inline">
+                Labos
+              </span>
+              {LIMIT_OPTIONS.map((count) => {
+                const active = labLimit === count;
+                return (
+                  <button
+                    key={count}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onChangeLabLimit(count)}
+                    className={`px-2.5 py-1 rounded-full font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change ${
+                      active
+                        ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }`}
+                  >
+                    {count}
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Sélecteur 10/15/20/30 · Filtre Catégorie · Index Complet */}
-        <div className="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md pb-gutter-xs shrink-0">
-          {/* 1. Nombre de bulles */}
-          <div
-            role="group"
-            aria-label="Nombre d'entreprises affichées"
-            className="inline-flex items-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-full p-0.5"
-          >
-            <span className="pl-gutter-sm pr-1.5 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase hidden sm:inline">
-              Labos
-            </span>
-            {LIMIT_OPTIONS.map((count) => {
-              const active = labLimit === count;
-              return (
-                <button
-                  key={count}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onChangeLabLimit(count)}
-                  className={`px-2.5 py-1 rounded-full font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change ${
-                    active
-                      ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
-                      : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                  }`}
-                >
-                  {count}
-                </button>
-              );
-            })}
+            {/* 2. Filtre Catégorie */}
+            <div
+              className={`inline-flex items-center gap-1.5 border rounded-full px-gutter-md py-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest transition-colors duration-state-change ${
+                selectedCategory !== 'all'
+                  ? 'border-light-secondary dark:border-dark-secondary'
+                  : 'border-light-outline-variant dark:border-dark-outline-variant'
+              }`}
+            >
+              <label
+                htmlFor="home-category-filter"
+                className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
+              >
+                Catégorie
+              </label>
+              <select
+                id="home-category-filter"
+                value={selectedCategory}
+                onChange={(e) => onChangeCategory(e.target.value as 'all' | ModelCategory)}
+                className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none cursor-pointer pr-1"
+              >
+                <option value="all">Toutes</option>
+                {allCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {CATEGORY_LABELS[cat]}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          {/* 2. Filtre Catégorie */}
-          <div
-            className={`inline-flex items-center gap-1.5 border rounded-full px-gutter-md py-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest transition-colors duration-state-change ${
-              selectedCategory !== 'all'
-                ? 'border-light-secondary dark:border-dark-secondary'
-                : 'border-light-outline-variant dark:border-dark-outline-variant'
-            }`}
-          >
-            <label
-              htmlFor="home-category-filter"
-              className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
-            >
-              Catégorie
-            </label>
-            <select
-              id="home-category-filter"
-              value={selectedCategory}
-              onChange={(e) => onChangeCategory(e.target.value as 'all' | ModelCategory)}
-              className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none cursor-pointer pr-1"
-            >
-              <option value="all">Toutes</option>
-              {allCategories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {CATEGORY_LABELS[cat]}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* 3. Index Complet */}
+          {/* 3. Index Complet (aligné à droite comme sur 03 / Fiche modèle) */}
           <button
             type="button"
             onClick={() => onNavigate({ view: 'index' })}
@@ -350,6 +343,15 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
             <span>Index Complet</span>
             <span aria-hidden="true">→</span>
           </button>
+        </div>
+
+        <div className="max-w-2xl">
+          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance mb-gutter-sm">
+            L&apos;écosystème IA par popularité
+          </h1>
+          <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            La taille de chaque bulle reflète l&apos;adoption actuelle du laboratoire. Survolez pour figer, cliquez pour explorer l&apos;ensemble de ses modèles sortis.
+          </p>
         </div>
       </section>
 
@@ -442,27 +444,27 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
                     : 'z-10 border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary focus-visible:border-light-primary dark:focus-visible:border-dark-primary'
                 }`}
               >
-                <div className="flex flex-col items-center justify-center pointer-events-none px-1.5 text-center">
-                  <div className="text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+                <div className="bubble-main flex flex-col items-center justify-center pointer-events-none px-2 text-center">
+                  <div className="text-light-on-surface dark:text-dark-on-surface flex items-center justify-center leading-none">
                     <LabLogo labId={lab.id} className={getIconSizeClass(px)} />
                   </div>
                   <span
-                    className={`font-label text-light-on-surface dark:text-dark-on-surface mt-1 leading-tight ${
+                    className={`font-label text-light-on-surface dark:text-dark-on-surface mt-1.5 leading-tight ${
                       compactLabel ? 'text-[10px]' : 'text-label-sm'
                     }`}
                   >
                     {lab.name}
                   </span>
-                  <span
-                    className={`bubble-meta font-mono text-light-secondary dark:text-dark-secondary tabular-nums ${
-                      compactLabel ? 'text-[9px] mt-0.5' : 'text-mono-sm mt-gutter-xs'
-                    }`}
-                  >
-                    {selectedCategory === 'all'
-                      ? `${lab.popularity}/100`
-                      : `${matchingCount} ${selectedCategory}`}
-                  </span>
                 </div>
+                <span
+                  className={`bubble-meta pointer-events-none absolute left-0 right-0 text-center font-mono text-light-secondary dark:text-dark-secondary tabular-nums ${
+                    compactLabel ? 'bottom-1.5 text-[9px]' : 'bottom-3 text-mono-sm'
+                  }`}
+                >
+                  {selectedCategory === 'all'
+                    ? `${lab.popularity}/100`
+                    : `${matchingCount} ${selectedCategory}`}
+                </span>
               </button>
             );
           })}

@@ -3,7 +3,6 @@ import { LABS, LABS_BY_ID } from './data/labs';
 import {
   CATEGORY_LABELS,
   getAllCategories,
-  getLabCategories,
   getModelsByLab,
   MODELS,
   MODELS_BY_ID,
@@ -170,7 +169,6 @@ export const App: React.FC = () => {
 
   if (route.view === 'lab') {
     const lab = LABS_BY_ID[route.labId] ?? LABS[0];
-    const catCount = String(getLabCategories(lab.id).length).padStart(2, '0');
     return (
       <LayoutShell
         sectionLabel="02 / Catalogue laboratoire"
@@ -178,8 +176,6 @@ export const App: React.FC = () => {
         metaRight={`${lab.popularity} / 100`}
         rightActionLabel="← Bulles"
         rightActionRoute={{ view: 'home' }}
-        footerLeft="Tarifs API publics · Liens Hugging Face & docs officiels"
-        footerRight={`${lab.name} · ${catCount} catégories`}
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
         onNavigate={navigate}
@@ -203,8 +199,6 @@ export const App: React.FC = () => {
         metaRight={model.parametersDisplay ?? model.contextDisplay}
         rightActionLabel="← Catalogue"
         rightActionRoute={{ view: 'lab', labId: lab.id }}
-        footerLeft={`Fiche technique · ${model.name} (${lab.name})`}
-        footerRight="Données vérifiées · Déc. 2026"
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
         onNavigate={navigate}
@@ -222,8 +216,6 @@ export const App: React.FC = () => {
         metaRight={`${MODELS.length} modèles`}
         rightActionLabel="← Bulles"
         rightActionRoute={{ view: 'home' }}
-        footerLeft="Tarifs API publics · Paramètres open source & liens Hugging Face"
-        footerRight="Index complet · Déc. 2026"
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
         onNavigate={navigate}
@@ -241,8 +233,6 @@ export const App: React.FC = () => {
         metaRight="Côte à côte"
         rightActionLabel="← Index"
         rightActionRoute={{ view: 'index' }}
-        footerLeft="Comparaison technique · Tarifs, Paramètres & Benchmarks"
-        footerRight="Index IA · Déc. 2026"
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
         onNavigate={navigate}
@@ -275,8 +265,6 @@ export const App: React.FC = () => {
           : `${displayedHomeLabsCount} labos · ${CATEGORY_LABELS[homeCategory]}`
       }
       metaRight={`${matchingHomeModelsCount} modèles`}
-      footerLeft="Indice de popularité pondéré · LLM, Vision, Omnicanal, Vidéo, Audio"
-      footerRight="Mise à jour · Déc. 2026"
       darkMode={darkMode}
       onToggleDarkMode={toggleDarkMode}
       onNavigate={navigate}

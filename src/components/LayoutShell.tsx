@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import type { Route } from '../types';
 
 interface LayoutShellProps {
@@ -7,8 +7,6 @@ interface LayoutShellProps {
   metaRight: string;
   rightActionLabel?: string;
   rightActionRoute?: Route;
-  footerLeft: string;
-  footerRight: string;
   darkMode: boolean;
   onToggleDarkMode: () => void;
   onNavigate: (route: Route) => void;
@@ -21,14 +19,24 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
   metaRight,
   rightActionLabel,
   rightActionRoute,
-  footerLeft,
-  footerRight,
   darkMode,
   onToggleDarkMode,
   onNavigate,
   children,
 }) => {
   const hasRightAction = Boolean(rightActionLabel && rightActionRoute);
+
+  const todayFormatted = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat('fr-FR', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(new Date());
+    } catch {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body flex flex-col transition-colors duration-state-change ease-state-change">
@@ -111,10 +119,19 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       <footer className="w-full border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
         <div className="mx-gutter-md md:mx-gutter-xl border-x border-light-outline-variant dark:border-dark-outline-variant px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
           <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            {footerLeft}
+            Application proposée par{' '}
+            <a
+              href="https://quera.fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ fontFamily: '"Josefin Sans", sans-serif' }}
+              className="text-[15px] font-medium tracking-wide text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary underline decoration-light-outline-variant dark:decoration-dark-outline-variant underline-offset-4 hover:decoration-light-secondary dark:hover:decoration-dark-secondary transition-colors duration-state-change"
+            >
+              Quera
+            </a>
           </span>
           <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-            {footerRight}
+            Mise à jour · {todayFormatted}
           </span>
         </div>
       </footer>

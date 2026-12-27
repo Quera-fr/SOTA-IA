@@ -10,9 +10,9 @@ Ce document résume **tout ce qu'une tâche planifiée (agent automatique ou cro
 2. **Ne jamais supprimer un ancien modèle** : conserver l'historique complet et faire évoluer son `lifecycle` (`sota` → `legacy` → `deprecated`).
 3. **Mettre à jour ou ajouter les entrées** dans le fichier correspondant sous `src/data/models/*.ts` (en respectant strictement le contrat `AIModel` ci-dessous).
 4. **Si un modèle est open source / open weights**, renseigner obligatoirement `openWeights: true`, `huggingFaceUrl`, `parametersDisplay` et `parametersB`.
-5. **Mettre à jour les classements / dates** :
+5. **Mettre à jour les classements** :
    - Ajuster `popularity` / `bubbleSize` dans `src/data/labs.ts` si l'adoption d'un labo a évolué (garder le tableau trié par `popularity` décroissant).
-   - Mettre à jour la mention de date (`Mise à jour · ...` et `Données vérifiées · ...`) dans `src/App.tsx`.
+   - La date `Mise à jour · ...` dans le footer (`src/components/LayoutShell.tsx`) est calculée dynamiquement à la date du jour.
 6. **Exécuter la validation et le build** :
    ```bash
    npm run validate && npm run build
@@ -32,7 +32,6 @@ Ce document résume **tout ce qu'une tâche planifiée (agent automatique ou cro
 | Ajouter / mettre à jour un modèle Midjourney, BFL, Runway, Stability, Kling, Suno, Luma | `src/data/models/creative_labs.ts` |
 | Ajouter un **nouveau laboratoire** | 1. `src/data/labs.ts` (trié par `popularity` décroissant)<br>2. `src/components/LabLogo.tsx` (logo SVG officiel depuis `@lobehub/icons-static-svg`)<br>3. Nouveau fichier `src/data/models/<labId>.ts` + import dans `src/data/models.ts` + import dans `scripts/validate-catalog.mjs` |
 | Mettre à jour les modèles par défaut du comparateur | `src/App.tsx` et `src/views/CompareView.tsx` |
-| Mettre à jour la date affichée dans le footer | `src/App.tsx` (rechercher `Déc. 2026`) |
 
 ---
 
