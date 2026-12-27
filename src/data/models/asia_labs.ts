@@ -618,7 +618,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersB: 300,
     license: 'Apache 2.0',
     officialUrl: 'https://github.com/PaddlePaddle/ERNIE',
-    huggingFaceUrl: 'https://huggingface.co/baidu',
+    huggingFaceUrl: 'https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT',
     description:
       'Famille ERNIE 4.5 passée en poids ouverts Apache 2.0 (jusqu’à 300B MoE / 47B actifs) avec compréhension multimodale avancée.',
     contextDisplay: '128K',

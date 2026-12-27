@@ -136,6 +136,13 @@ for (const m of ALL_MODELS) {
     stats.openWeights++;
     if (!m.huggingFaceUrl?.startsWith('https://huggingface.co/')) {
       errors.push(`huggingFaceUrl manquant ou invalide pour le modèle open weights ${m.id}`);
+    } else {
+      const hfParts = new URL(m.huggingFaceUrl).pathname.split('/').filter(Boolean);
+      if (hfParts.length < 2) {
+        errors.push(
+          `huggingFaceUrl doit pointer vers le dépôt du modèle (<org>/<repo>), pas l'organisation : ${m.id} (${m.huggingFaceUrl})`,
+        );
+      }
     }
     if (!m.parametersDisplay || typeof m.parametersB !== 'number' || m.parametersB <= 0) {
       errors.push(`parametersDisplay ou parametersB manquant/invalide pour le modèle open weights ${m.id}`);

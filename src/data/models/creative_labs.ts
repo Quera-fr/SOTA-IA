@@ -135,7 +135,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     parametersB: 32,
     license: 'FLUX Non-Commercial / API Pro',
     officialUrl: 'https://docs.bfl.ai/flux_2/flux2_overview',
-    huggingFaceUrl: 'https://huggingface.co/black-forest-labs',
+    huggingFaceUrl: 'https://huggingface.co/black-forest-labs/FLUX.2-dev',
     description:
       'Rectified Flow Transformer 32B open weights pour génération photoréaliste 4MP et édition multi-références de haute précision.',
     contextDisplay: 'Multi-Ref',
@@ -177,7 +177,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     parametersB: 4,
     license: 'Apache 2.0',
     officialUrl: 'https://docs.bfl.ai/flux_2/flux2_klein_training',
-    huggingFaceUrl: 'https://huggingface.co/black-forest-labs',
+    huggingFaceUrl: 'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B',
     description:
       'Déclinaison compacte 4B sous Apache 2.0 conçue pour la génération et l’édition sub-seconde sur GPU grand public (~13 Go VRAM).',
     contextDisplay: '13 Go VRAM',

@@ -56,7 +56,7 @@ export const QWEN_MODELS: AIModel[] = [
     parametersB: 2400,
     license: 'Apache 2.0',
     officialUrl: 'https://qwen.ai/blog',
-    huggingFaceUrl: 'https://huggingface.co/Qwen',
+    huggingFaceUrl: 'https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B',
     description:
       'Architecture MoE colossale en poids ouverts Apache 2.0 (2.4 trillions total / 95B actifs) destinée au raisonnement et au code de frontière.',
     contextDisplay: '1M',
@@ -96,7 +96,7 @@ export const QWEN_MODELS: AIModel[] = [
     parametersB: 397,
     license: 'Apache 2.0',
     officialUrl: 'https://qwen.ai/blog?id=qwen3.5',
-    huggingFaceUrl: 'https://huggingface.co/Qwen',
+    huggingFaceUrl: 'https://huggingface.co/Qwen/Qwen3.5-397B-A17B',
     description:
       'Modèle MoE multimodal natif (397B total / 17B actifs) combinant attention linéaire hybride (Gated Delta Networks) et haute vitesse agentique.',
     contextDisplay: '1M',

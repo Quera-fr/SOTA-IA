@@ -122,7 +122,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     id: 'gemma-4',
     labId: 'google',
     name: 'Gemma 4',
-    apiId: 'google/gemma-4',
+    apiId: 'google/gemma-4-31B-it',
     releaseDate: '2026-06',
     category: 'LLM',
     lifecycle: 'sota',
@@ -133,7 +133,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     parametersB: 31,
     license: 'Gemma Terms',
     officialUrl: 'https://deepmind.google/models/gemma/gemma-4/',
-    huggingFaceUrl: 'https://huggingface.co/google',
+    huggingFaceUrl: 'https://huggingface.co/google/gemma-4-31B-it',
     description:
       'Quatrième génération open weights multimodale de Google DeepMind déclinée de l’edge embarqué jusqu’aux variantes MoE haute performance.',
     contextDisplay: '256K',
