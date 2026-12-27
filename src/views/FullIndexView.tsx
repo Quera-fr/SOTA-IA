@@ -22,6 +22,7 @@ interface FullIndexViewProps {
 
 type SortKey = 'default' | 'name' | 'lab' | 'date' | 'params' | 'context' | 'price' | 'mmlu';
 type LifecycleFilter = 'all' | 'sota' | 'archived';
+type SizeFilter = 'all' | '<2' | '<10' | '<30' | '<50' | '50+';
 
 const LIFECYCLE_ORDER = { sota: 0, legacy: 1, deprecated: 2 } as const;
 
@@ -33,6 +34,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
   const [selectedLab, setSelectedLab] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<'all' | ModelCategory>('all');
   const [lifecycleFilter, setLifecycleFilter] = useState<LifecycleFilter>('all');
+  const [sizeFilter, setSizeFilter] = useState<SizeFilter>('all');
   const [openWeightsOnly, setOpenWeightsOnly] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>('default');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
@@ -47,6 +49,14 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
       if (openWeightsOnly && !m.openWeights) return false;
       if (lifecycleFilter === 'sota' && m.lifecycle !== 'sota') return false;
       if (lifecycleFilter === 'archived' && m.lifecycle === 'sota') return false;
+      if (sizeFilter !== 'all') {
+        if (typeof m.parametersB !== 'number') return false;
+        if (sizeFilter === '<2' && !(m.parametersB < 2)) return false;
+        if (sizeFilter === '<10' && !(m.parametersB < 10)) return false;
+        if (sizeFilter === '<30' && !(m.parametersB < 30)) return false;
+        if (sizeFilter === '<50' && !(m.parametersB < 50)) return false;
+        if (sizeFilter === '50+' && !(m.parametersB >= 50)) return false;
+      }
       if (q) {
         const labName = LABS_BY_ID[m.labId]?.name.toLowerCase() ?? '';
         const haystack =
@@ -89,7 +99,16 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
           return 0;
       }
     });
-  }, [query, selectedLab, selectedCategory, lifecycleFilter, openWeightsOnly, sortKey, sortDir]);
+  }, [
+    query,
+    selectedLab,
+    selectedCategory,
+    lifecycleFilter,
+    sizeFilter,
+    openWeightsOnly,
+    sortKey,
+    sortDir,
+  ]);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -126,6 +145,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
     setSelectedLab('all');
     setSelectedCategory('all');
     setLifecycleFilter('all');
+    setSizeFilter('all');
     setOpenWeightsOnly(false);
     setSortKey('default');
     setSortDir('desc');
@@ -136,6 +156,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
     selectedLab !== 'all' ||
     selectedCategory !== 'all' ||
     lifecycleFilter !== 'all' ||
+    sizeFilter !== 'all' ||
     openWeightsOnly;
 
   const archivedTotal = counts.legacy + counts.deprecated;
@@ -274,7 +295,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <div className="md:col-span-3 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
+          <div className="md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
             <label
               htmlFor="filter-lifecycle"
               className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
@@ -288,13 +309,38 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
               className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none text-right min-w-0"
             >
               <option value="all">Tous ({MODELS.length})</option>
-              <option value="sota">État de l&apos;art ({counts.sota})</option>
-              <option value="archived">Hors SOTA / Retirés ({archivedTotal})</option>
+              <option value="sota">SOTA ({counts.sota})</option>
+              <option value="archived">Archivés ({archivedTotal})</option>
             </select>
           </div>
 
-          <div className="md:col-span-2 px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
-            <label className="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+          <div className="md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
+            <label
+              htmlFor="filter-size"
+              className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
+            >
+              Taille
+            </label>
+            <select
+              id="filter-size"
+              value={sizeFilter}
+              onChange={(e) => setSizeFilter(e.target.value as SizeFilter)}
+              className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none text-right min-w-0"
+            >
+              <option value="all">Toutes</option>
+              <option value="<2">&lt; 2B</option>
+              <option value="<10">&lt; 10B</option>
+              <option value="<30">&lt; 30B</option>
+              <option value="<50">&lt; 50B</option>
+              <option value="50+">50B et +</option>
+            </select>
+          </div>
+
+          <div className="md:col-span-1 px-gutter-sm py-gutter-md flex items-center justify-center">
+            <label
+              title="Afficher uniquement les modèles Open Weights"
+              className="inline-flex items-center gap-1.5 cursor-pointer select-none"
+            >
               <input
                 type="checkbox"
                 checked={openWeightsOnly}
@@ -302,7 +348,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
                 className="w-4 h-4 rounded-sm border-light-outline-variant dark:border-dark-outline-variant text-light-secondary focus:ring-0 accent-accent"
               />
               <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">
-                Open Weights
+                Open
               </span>
             </label>
           </div>

@@ -276,71 +276,10 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
 
   return (
     <div className="flex-1 min-h-0 flex flex-col animate-surface-enter">
-      {/* En-tête compact sur une ligne — boutons alignés en haut comme sur 02 / 03 / 04 */}
+      {/* En-tête compact sur une ligne — Index Complet en haut à droite, filtres sous le texte */}
       <section className="px-gutter-lg md:px-gutter-xl pt-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
-        {/* Barre d'actions supérieure alignée avec les autres vues */}
-        <div className="mb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-          <div className="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
-            {/* 1. Nombre de bulles */}
-            <div
-              role="group"
-              aria-label="Nombre d'entreprises affichées"
-              className="inline-flex items-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-full p-0.5"
-            >
-              <span className="pl-gutter-sm pr-1.5 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase hidden sm:inline">
-                Labos
-              </span>
-              {LIMIT_OPTIONS.map((count) => {
-                const active = labLimit === count;
-                return (
-                  <button
-                    key={count}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onChangeLabLimit(count)}
-                    className={`px-2.5 py-1 rounded-full font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change ${
-                      active
-                        ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
-                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                    }`}
-                  >
-                    {count}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* 2. Filtre Catégorie */}
-            <div
-              className={`inline-flex items-center gap-1.5 border rounded-full px-gutter-md py-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest transition-colors duration-state-change ${
-                selectedCategory !== 'all'
-                  ? 'border-light-secondary dark:border-dark-secondary'
-                  : 'border-light-outline-variant dark:border-dark-outline-variant'
-              }`}
-            >
-              <label
-                htmlFor="home-category-filter"
-                className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
-              >
-                Catégorie
-              </label>
-              <select
-                id="home-category-filter"
-                value={selectedCategory}
-                onChange={(e) => onChangeCategory(e.target.value as 'all' | ModelCategory)}
-                className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none cursor-pointer pr-1"
-              >
-                <option value="all">Toutes</option>
-                {allCategories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {CATEGORY_LABELS[cat]}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* 3. Index Complet (aligné à droite comme sur 03 / Fiche modèle) */}
+        {/* Bouton Index Complet maintenu en haut à droite (même hauteur que sur 03 / Fiche modèle) */}
+        <div className="mb-gutter-sm flex items-center justify-end">
           <button
             type="button"
             onClick={() => onNavigate({ view: 'index' })}
@@ -358,6 +297,67 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
           <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
             La taille de chaque bulle reflète l&apos;adoption actuelle du laboratoire. Survolez pour figer, cliquez pour explorer l&apos;ensemble de ses modèles sortis.
           </p>
+        </div>
+
+        {/* Boutons Labos (10/15/20/30) et filtre Catégorie placés sous le texte */}
+        <div className="mt-gutter-md flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+          {/* 1. Nombre de bulles */}
+          <div
+            role="group"
+            aria-label="Nombre d'entreprises affichées"
+            className="inline-flex items-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-full p-0.5"
+          >
+            <span className="pl-gutter-sm pr-1.5 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase hidden sm:inline">
+              Labos
+            </span>
+            {LIMIT_OPTIONS.map((count) => {
+              const active = labLimit === count;
+              return (
+                <button
+                  key={count}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChangeLabLimit(count)}
+                  className={`px-2.5 py-1 rounded-full font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change ${
+                    active
+                      ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                      : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                  }`}
+                >
+                  {count}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 2. Filtre Catégorie */}
+          <div
+            className={`inline-flex items-center gap-1.5 border rounded-full px-gutter-md py-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest transition-colors duration-state-change ${
+              selectedCategory !== 'all'
+                ? 'border-light-secondary dark:border-dark-secondary'
+                : 'border-light-outline-variant dark:border-dark-outline-variant'
+            }`}
+          >
+            <label
+              htmlFor="home-category-filter"
+              className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0"
+            >
+              Catégorie
+            </label>
+            <select
+              id="home-category-filter"
+              value={selectedCategory}
+              onChange={(e) => onChangeCategory(e.target.value as 'all' | ModelCategory)}
+              className="bg-transparent font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none cursor-pointer pr-1"
+            >
+              <option value="all">Toutes</option>
+              {allCategories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {CATEGORY_LABELS[cat]}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </section>
 
