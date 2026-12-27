@@ -149,9 +149,24 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
               Quera
             </a>
           </span>
-          <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-            Mise à jour · {todayFormatted}
-          </span>
+          <div className="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs">
+            <button
+              type="button"
+              onClick={() => onNavigate({ view: 'glossary' })}
+              className="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary underline decoration-light-outline-variant dark:decoration-dark-outline-variant underline-offset-4 hover:decoration-light-secondary dark:hover:decoration-dark-secondary transition-colors duration-state-change"
+            >
+              Glossaire
+            </button>
+            <span
+              className="font-mono text-mono-sm text-light-outline-variant dark:text-dark-outline-variant select-none"
+              aria-hidden="true"
+            >
+              ·
+            </span>
+            <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              Mise à jour · {todayFormatted}
+            </span>
+          </div>
         </div>
       </footer>
     </div>

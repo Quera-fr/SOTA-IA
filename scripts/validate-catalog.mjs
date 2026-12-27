@@ -16,6 +16,7 @@ import { CREATIVE_LABS_MODELS } from '../src/data/models/creative_labs.ts';
 import { IDE_AND_EXTENSION_AGENTS } from '../src/data/agents/ide_and_extensions.ts';
 import { CLI_AGENTS } from '../src/data/agents/cli_agents.ts';
 import { AUTONOMOUS_AND_BUILDER_AGENTS } from '../src/data/agents/autonomous_and_builders.ts';
+import { GLOSSARY_TERMS } from '../src/data/glossary.ts';
 
 const VALID_CATEGORIES = new Set([
   'LLM',
@@ -259,6 +260,23 @@ for (const a of ALL_AGENTS) {
         errors.push(`peerId auto-référent sur l'agent ${a.id}`);
       }
     }
+  }
+}
+
+// 5. Vérification du glossaire
+const glossaryIds = new Set();
+stats.glossaryTerms = GLOSSARY_TERMS.length;
+for (let i = 0; i < GLOSSARY_TERMS.length; i++) {
+  const g = GLOSSARY_TERMS[i];
+  if (glossaryIds.has(g.id)) {
+    errors.push(`Terme de glossaire dupliqué : ${g.id}`);
+  }
+  glossaryIds.add(g.id);
+  if (!g.term?.trim() || !g.definition?.trim()) {
+    errors.push(`Terme ou définition vide dans le glossaire : ${g.id}`);
+  }
+  if (i > 0 && GLOSSARY_TERMS[i - 1].term.localeCompare(g.term, 'fr', { sensitivity: 'base' }) > 0) {
+    errors.push(`Ordre alphabétique non respecté dans le glossaire : ${GLOSSARY_TERMS[i - 1].term} avant ${g.term}`);
   }
 }
 

@@ -16,6 +16,8 @@ import { FullIndexView } from './views/FullIndexView';
 import { CompareView } from './views/CompareView';
 import { AgentDetailView } from './views/AgentDetailView';
 import { AgentsIndexView } from './views/AgentsIndexView';
+import { GlossaryView } from './views/GlossaryView';
+import { GLOSSARY_TERMS } from './data/glossary';
 import type { AgentCategory, HomeMode, LabLimit, ModelCategory, Route } from './types';
 
 const ALL_CATEGORIES = new Set<string>(getAllCategories());
@@ -29,6 +31,10 @@ function parseRouteFromLocation(): Route {
 
   if (pathname === '/agents/index') {
     return { view: 'agents-index' };
+  }
+
+  if (pathname === '/glossaire') {
+    return { view: 'glossary' };
   }
 
   if (pathname.startsWith('/agent/')) {
@@ -91,6 +97,8 @@ function routeToUrl(route: Route): string {
       return `/agent/${encodeURIComponent(route.agentId)}`;
     case 'agents-index':
       return '/agents/index';
+    case 'glossary':
+      return '/glossaire';
   }
 }
 
@@ -216,6 +224,9 @@ export const App: React.FC = () => {
       case 'agents-index':
         document.title = `Index complet Agents (${AGENTS.length} outils) · Index IA`;
         break;
+      case 'glossary':
+        document.title = `Glossaire (${GLOSSARY_TERMS.length} définitions) · Index IA`;
+        break;
     }
   }, [route, homeMode]);
 
@@ -332,6 +343,23 @@ export const App: React.FC = () => {
         onNavigate={navigate}
       >
         <AgentsIndexView onNavigate={navigate} />
+      </LayoutShell>
+    );
+  }
+
+  if (route.view === 'glossary') {
+    return (
+      <LayoutShell
+        sectionLabel="06 / Glossaire"
+        metaLeft={`${GLOSSARY_TERMS.length} définitions`}
+        metaRight="A → Z"
+        rightActionLabel="← Bulles"
+        rightActionRoute={{ view: 'home', mode: homeMode }}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+        onNavigate={navigate}
+      >
+        <GlossaryView onNavigate={navigate} />
       </LayoutShell>
     );
   }

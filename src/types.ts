@@ -186,4 +186,5 @@ export type Route =
   | { view: 'index' }
   | { view: 'compare'; modelIds: string[] }
   | { view: 'agent'; agentId: string }
-  | { view: 'agents-index' };
+  | { view: 'agents-index' }
+  | { view: 'glossary' };
