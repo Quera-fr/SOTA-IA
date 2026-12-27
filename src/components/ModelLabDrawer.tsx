@@ -115,7 +115,7 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
     [model.parametersB],
   );
 
-  const [activeTab, setActiveTab] = useState<DrawerTab>(() => (testable ? 'test' : 'python'));
+  const [activeTab, setActiveTab] = useState<DrawerTab>('python');
   const [serverProviders, setServerProviders] = useState<Record<string, boolean>>({});
   const [providerId, setProviderId] = useState<TestProviderId>(
     providerOptions[0]?.id ?? 'openrouter',
@@ -132,7 +132,7 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
 
   // Réinitialiser proprement quand le modèle change
   useEffect(() => {
-    setActiveTab(testable ? 'test' : 'python');
+    setActiveTab('python');
     const first = providerOptions[0];
     if (first) {
       setProviderId(first.id);
@@ -301,8 +301,8 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
         >
           {(
             [
-              { id: 'test', label: 'Tester (cURL)', icon: 'terminal' },
               { id: 'python', label: 'Python & Local', icon: 'code' },
+              { id: 'test', label: 'Tester (cURL)', icon: 'terminal' },
               { id: 'finetune', label: 'Fine-tuning', icon: 'tune' },
             ] as Array<{ id: DrawerTab; label: string; icon: string }>
           ).map((tab, idx) => {

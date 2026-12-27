@@ -355,6 +355,70 @@ export function estimateInferenceVram(parametersB?: number): string {
   return `~${int4} Go (4-bit) · ~${fp16} Go (BF16) — Cluster multi-GPU H100/B200`;
 }
 
+const OLLAMA_OFFICIAL_TAGS: Record<string, string> = {
+  'gpt-oss-120b': 'gpt-oss:120b',
+  'gpt-oss-20b': 'gpt-oss:20b',
+  'gemma-4': 'gemma4:31b',
+  'gemma-3-27b': 'gemma3:27b',
+  'gemma-2-27b': 'gemma2:27b',
+  'llama-4-maverick': 'llama4:maverick',
+  'llama-4-scout': 'llama4:scout',
+  'llama-3-3-70b': 'llama3.3:70b',
+  'llama-3-2-90b-vision': 'llama3.2-vision:90b',
+  'llama-3-2-11b-vision': 'llama3.2-vision:11b',
+  'llama-3-2-3b': 'llama3.2:3b',
+  'llama-3-1-405b': 'llama3.1:405b',
+  'llama-3-1-8b': 'llama3.1:8b',
+  'llama-3-70b': 'llama3:70b',
+  'code-llama-70b': 'codellama:70b',
+  'llama-2-70b': 'llama2:70b',
+  'qwen-3-235b-a22b': 'qwen3:235b',
+  'qwen-3-30b-a3b': 'qwen3:30b',
+  'qwen-2-5-72b': 'qwen2.5:72b',
+  'qwen-2-5-coder-32b': 'qwen2.5-coder:32b',
+  'qwq-32b': 'qwq:32b',
+  'mistral-small-3-1': 'mistral-small3.1:24b',
+  'ministral-3-14b': 'ministral-3:14b',
+  'mistral-large-3': 'mistral-large-3',
+  'magistral-small': 'magistral:24b',
+  'devstral-small': 'devstral:24b',
+  'mixtral-8x22b': 'mixtral:8x22b',
+  'mixtral-8x7b': 'mixtral:8x7b',
+  'mistral-7b': 'mistral:7b',
+  'deepseek-v3-1': 'deepseek-v3.1',
+  'deepseek-v3': 'deepseek-v3',
+  'deepseek-r1-0528': 'deepseek-r1:671b',
+  'deepseek-r1': 'deepseek-r1:671b',
+  'deepseek-coder-v2': 'deepseek-coder-v2',
+  'phi-4': 'phi4:14b',
+  'phi-4-mini': 'phi4-mini',
+  'phi-3-5-mini': 'phi3.5',
+  'granite-3-3-8b': 'granite3.3:8b',
+  'granite-3-3-2b': 'granite3.3:2b',
+  'granite-3-0-8b': 'granite3-dense:8b',
+  'command-a': 'command-a',
+  'command-r-plus': 'command-r-plus',
+  'aya-expanse-32b': 'aya-expanse:32b',
+  'kimi-k2': 'kimi-k2',
+  'glm-4-9b': 'glm4:9b',
+  'yi-1-5-34b': 'yi:34b',
+  'yi-34b': 'yi:34b',
+};
+
+function getOllamaCommand(model: AIModel, repoId: string): { subtitle: string; code: string } {
+  const officialTag = OLLAMA_OFFICIAL_TAGS[model.id];
+  if (officialTag) {
+    return {
+      subtitle: 'Installer Ollama (ollama.com) · Exécution interactive dans le terminal',
+      code: `ollama run ${officialTag}`,
+    };
+  }
+  return {
+    subtitle: 'Installer Ollama (ollama.com) · Chargement direct depuis Hugging Face (GGUF)',
+    code: `ollama run hf.co/${repoId}`,
+  };
+}
+
 export function getImportSnippets(model: AIModel): CodeBlock[] {
   const blocks: CodeBlock[] = [];
   const repoId = getHfRepoId(model);
@@ -421,6 +485,14 @@ export function getImportSnippets(model: AIModel): CodeBlock[] {
           'messages = [{"role": "user", "content": "Explique le protocole MCP en 3 phrases."}]',
           'print(pipe(messages, max_new_tokens=256)[0]["generated_text"][-1]["content"])',
         ].join('\n'),
+      });
+
+      const ollama = getOllamaCommand(model, repoId);
+      blocks.push({
+        title: 'Terminal local · Ollama',
+        subtitle: ollama.subtitle,
+        language: 'bash',
+        code: ollama.code,
       });
 
       blocks.push({
