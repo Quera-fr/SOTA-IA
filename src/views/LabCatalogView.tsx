@@ -231,6 +231,9 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
         </div>
       </section>
 
+      {/* Graphique d'évolution des modèles (hauteur fixe identique à la frame des bulles) avant la liste */}
+      <LabEvolutionChart lab={lab} models={labModels} onNavigate={onNavigate} />
+
       {/* Onglets par catégorie + Filtre cycle de vie */}
       <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg flex-1 flex flex-col">
         <div className="w-full">
@@ -476,9 +479,6 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
           </div>
         </div>
       </section>
-
-      {/* Graphique d'évolution des modèles occupant une frame entière au bas de la page */}
-      <LabEvolutionChart lab={lab} models={labModels} onNavigate={onNavigate} />
     </div>
   );
 };
