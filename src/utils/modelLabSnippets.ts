@@ -1,0 +1,721 @@
+import type { AIModel } from '../types';
+
+export type TestProviderId =
+  | 'openrouter'
+  | 'huggingface'
+  | 'openai'
+  | 'anthropic'
+  | 'google'
+  | 'mistral'
+  | 'deepseek'
+  | 'xai'
+  | 'perplexity'
+  | 'cohere'
+  | 'qwen'
+  | 'moonshot'
+  | 'zhipu'
+  | 'nvidia';
+
+export interface ProviderOption {
+  id: TestProviderId;
+  label: string;
+  envVar: string;
+  endpointUrl: string;
+  defaultModelId: string;
+  keyHint: string;
+  docsUrl: string;
+  isAnthropic?: boolean;
+}
+
+export interface CodeBlock {
+  title: string;
+  subtitle: string;
+  language: 'python' | 'bash' | 'json';
+  code: string;
+}
+
+export interface FineTuningGuide {
+  supported: boolean;
+  mode: 'qlora' | 'diffusers-lora' | 'api' | 'unsupported';
+  methodLabel: string;
+  vramEstimate: string;
+  summary: string;
+  blocks: CodeBlock[];
+}
+
+const PROVIDER_META: Record<
+  TestProviderId,
+  Omit<ProviderOption, 'defaultModelId'>
+> = {
+  openrouter: {
+    id: 'openrouter',
+    label: 'OpenRouter (Multi-modèles)',
+    envVar: 'OPENROUTER_API_KEY',
+    endpointUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    keyHint: 'sk-or-v1-...',
+    docsUrl: 'https://openrouter.ai/keys',
+  },
+  huggingface: {
+    id: 'huggingface',
+    label: 'Hugging Face Router',
+    envVar: 'HF_TOKEN',
+    endpointUrl: 'https://router.huggingface.co/v1/chat/completions',
+    keyHint: 'hf_...',
+    docsUrl: 'https://huggingface.co/settings/tokens',
+  },
+  openai: {
+    id: 'openai',
+    label: 'OpenAI API',
+    envVar: 'OPENAI_API_KEY',
+    endpointUrl: 'https://api.openai.com/v1/chat/completions',
+    keyHint: 'sk-...',
+    docsUrl: 'https://platform.openai.com/api-keys',
+  },
+  anthropic: {
+    id: 'anthropic',
+    label: 'Anthropic API',
+    envVar: 'ANTHROPIC_API_KEY',
+    endpointUrl: 'https://api.anthropic.com/v1/messages',
+    keyHint: 'sk-ant-...',
+    docsUrl: 'https://console.anthropic.com/settings/keys',
+    isAnthropic: true,
+  },
+  google: {
+    id: 'google',
+    label: 'Google Gemini API',
+    envVar: 'GEMINI_API_KEY',
+    endpointUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    keyHint: 'AIza...',
+    docsUrl: 'https://aistudio.google.com/apikey',
+  },
+  mistral: {
+    id: 'mistral',
+    label: 'Mistral La Plateforme',
+    envVar: 'MISTRAL_API_KEY',
+    endpointUrl: 'https://api.mistral.ai/v1/chat/completions',
+    keyHint: 'Clé API Mistral',
+    docsUrl: 'https://console.mistral.ai/api-keys',
+  },
+  deepseek: {
+    id: 'deepseek',
+    label: 'DeepSeek API',
+    envVar: 'DEEPSEEK_API_KEY',
+    endpointUrl: 'https://api.deepseek.com/chat/completions',
+    keyHint: 'sk-...',
+    docsUrl: 'https://platform.deepseek.com/api_keys',
+  },
+  xai: {
+    id: 'xai',
+    label: 'xAI API',
+    envVar: 'XAI_API_KEY',
+    endpointUrl: 'https://api.x.ai/v1/chat/completions',
+    keyHint: 'xai-...',
+    docsUrl: 'https://console.x.ai/',
+  },
+  perplexity: {
+    id: 'perplexity',
+    label: 'Perplexity Sonar API',
+    envVar: 'PERPLEXITY_API_KEY',
+    endpointUrl: 'https://api.perplexity.ai/chat/completions',
+    keyHint: 'pplx-...',
+    docsUrl: 'https://www.perplexity.ai/settings/api',
+  },
+  cohere: {
+    id: 'cohere',
+    label: 'Cohere API',
+    envVar: 'COHERE_API_KEY',
+    endpointUrl: 'https://api.cohere.com/compatibility/v1/chat/completions',
+    keyHint: 'Clé API Cohere',
+    docsUrl: 'https://dashboard.cohere.com/api-keys',
+  },
+  qwen: {
+    id: 'qwen',
+    label: 'Alibaba Model Studio (Qwen)',
+    envVar: 'DASHSCOPE_API_KEY',
+    endpointUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions',
+    keyHint: 'sk-...',
+    docsUrl: 'https://modelstudio.console.alibabacloud.com/',
+  },
+  moonshot: {
+    id: 'moonshot',
+    label: 'Moonshot Kimi API',
+    envVar: 'MOONSHOT_API_KEY',
+    endpointUrl: 'https://api.moonshot.ai/v1/chat/completions',
+    keyHint: 'sk-...',
+    docsUrl: 'https://platform.moonshot.ai/console/api-keys',
+  },
+  zhipu: {
+    id: 'zhipu',
+    label: 'Z.AI / Zhipu API',
+    envVar: 'ZAI_API_KEY',
+    endpointUrl: 'https://api.z.ai/api/paas/v4/chat/completions',
+    keyHint: 'Clé API Z.AI',
+    docsUrl: 'https://open.bigmodel.cn/',
+  },
+  nvidia: {
+    id: 'nvidia',
+    label: 'NVIDIA NIM API',
+    envVar: 'NVIDIA_API_KEY',
+    endpointUrl: 'https://integrate.api.nvidia.com/v1/chat/completions',
+    keyHint: 'nvapi-...',
+    docsUrl: 'https://build.nvidia.com/',
+  },
+};
+
+const LAB_TO_NATIVE_PROVIDER: Partial<Record<string, TestProviderId>> = {
+  openai: 'openai',
+  anthropic: 'anthropic',
+  google: 'google',
+  mistral: 'mistral',
+  deepseek: 'deepseek',
+  xai: 'xai',
+  perplexity: 'perplexity',
+  cohere: 'cohere',
+  qwen: 'qwen',
+  moonshot: 'moonshot',
+  zhipu: 'zhipu',
+  nvidia: 'nvidia',
+};
+
+const OPENROUTER_PREFIX: Record<string, string> = {
+  openai: 'openai',
+  anthropic: 'anthropic',
+  google: 'google',
+  meta: 'meta-llama',
+  xai: 'x-ai',
+  qwen: 'qwen',
+  mistral: 'mistralai',
+  deepseek: 'deepseek',
+  cohere: 'cohere',
+  perplexity: 'perplexity',
+  moonshot: 'moonshotai',
+  zhipu: 'z-ai',
+  microsoft: 'microsoft',
+  nvidia: 'nvidia',
+  amazon: 'amazon',
+  minimax: 'minimax',
+  bytedance: 'bytedance',
+  baidu: 'baidu',
+  ai21: 'ai21',
+  '01ai': '01-ai',
+  ibm: 'ibm-granite',
+};
+
+export function isTextChatTestable(model: AIModel): boolean {
+  return (
+    model.category === 'LLM' ||
+    model.category === 'Raisonnement' ||
+    model.category === 'Omnicanal' ||
+    model.category === 'Code' ||
+    model.category === 'RAG' ||
+    model.category === 'Edge'
+  );
+}
+
+function getHfRepoId(model: AIModel): string {
+  if (model.huggingFaceUrl) {
+    try {
+      const parts = new URL(model.huggingFaceUrl).pathname.split('/').filter(Boolean);
+      if (parts.length >= 2) return `${parts[0]}/${parts[1]}`;
+    } catch {
+      // fallback
+    }
+  }
+  return model.apiId;
+}
+
+function getOpenRouterModelId(model: AIModel): string {
+  if (model.apiId.includes('/')) {
+    return model.apiId.toLowerCase();
+  }
+  const prefix = OPENROUTER_PREFIX[model.labId] ?? model.labId;
+  return `${prefix}/${model.apiId}`;
+}
+
+export function getProviderOptionsForModel(model: AIModel): ProviderOption[] {
+  const options: ProviderOption[] = [];
+  const nativeId = LAB_TO_NATIVE_PROVIDER[model.labId];
+
+  // Pour les modèles open weights texte, Hugging Face Router en tête
+  if (model.openWeights) {
+    const repoId = getHfRepoId(model);
+    options.push({
+      ...PROVIDER_META.huggingface,
+      defaultModelId: repoId,
+    });
+  }
+
+  // Fournisseur natif direct s'il existe
+  if (nativeId) {
+    const nativeModelId =
+      nativeId === 'mistral' && model.apiId.includes('/')
+        ? model.id
+        : model.apiId;
+    options.push({
+      ...PROVIDER_META[nativeId],
+      defaultModelId: nativeModelId,
+    });
+  }
+
+  // OpenRouter disponible en agrégateur multi-modèles
+  options.push({
+    ...PROVIDER_META.openrouter,
+    defaultModelId: getOpenRouterModelId(model),
+  });
+
+  return options;
+}
+
+export function getSamplePromptsForModel(model: AIModel): string[] {
+  switch (model.category) {
+    case 'Code':
+      return [
+        'Écris une fonction TypeScript qui déduplique un tableau d’objets par clé avec complexité O(n).',
+        'Explique la différence entre debounce et throttle avec un exemple court.',
+      ];
+    case 'Raisonnement':
+      return [
+        'Un escargot monte un mur de 10 m : +3 m le jour, -2 m la nuit. En combien de jours atteint-il le sommet ?',
+        'Compare les architectures MoE et Dense en 4 points techniques synthétiques.',
+      ];
+    case 'RAG':
+      return [
+        'Quelles sont les dernières évolutions majeures autour du protocole MCP (Model Context Protocol) ?',
+        'Résume les bonnes pratiques d’une architecture RAG fiable en production.',
+      ];
+    default:
+      return [
+        'Explique en 3 phrases simples la différence entre un modèle Open Weights et un modèle 100 % local.',
+        'Propose un plan structuré en 4 points pour évaluer un modèle IA en entreprise.',
+      ];
+  }
+}
+
+function escapeSingleQuotes(str: string): string {
+  return str.replace(/'/g, `'\\''`);
+}
+
+export function buildCurlCommand(
+  provider: ProviderOption,
+  modelId: string,
+  prompt: string,
+): string {
+  const cleanPrompt = prompt.trim() || 'Bonjour ! Présente-toi en deux phrases.';
+
+  if (provider.isAnthropic) {
+    const payload = JSON.stringify(
+      {
+        model: modelId,
+        max_tokens: 512,
+        messages: [{ role: 'user', content: cleanPrompt }],
+      },
+      null,
+      2,
+    );
+    return [
+      `curl -X POST ${provider.endpointUrl} \\`,
+      `  -H "x-api-key: $${provider.envVar}" \\`,
+      `  -H "anthropic-version: 2023-06-01" \\`,
+      `  -H "content-type: application/json" \\`,
+      `  -d '${escapeSingleQuotes(payload)}'`,
+    ].join('\n');
+  }
+
+  const payload = JSON.stringify(
+    {
+      model: modelId,
+      max_tokens: 512,
+      messages: [{ role: 'user', content: cleanPrompt }],
+    },
+    null,
+    2,
+  );
+
+  return [
+    `curl -X POST ${provider.endpointUrl} \\`,
+    `  -H "Authorization: Bearer $${provider.envVar}" \\`,
+    `  -H "Content-Type: application/json" \\`,
+    `  -d '${escapeSingleQuotes(payload)}'`,
+  ].join('\n');
+}
+
+export function estimateInferenceVram(parametersB?: number): string {
+  if (!parametersB) return 'Inférence cloud (API)';
+  const fp16 = Math.max(1, Math.round(parametersB * 2.1));
+  const int4 = Math.max(1, Math.round(parametersB * 0.65));
+  if (parametersB <= 10) {
+    return `~${int4} Go (4-bit) · ~${fp16} Go (BF16) — Mac / GPU grand public`;
+  }
+  if (parametersB <= 35) {
+    return `~${int4} Go (4-bit) · ~${fp16} Go (BF16) — 1× GPU 24–80 Go`;
+  }
+  if (parametersB <= 125) {
+    return `~${int4} Go (4-bit) · ~${fp16} Go (BF16) — 1 à 4× GPU 80 Go`;
+  }
+  return `~${int4} Go (4-bit) · ~${fp16} Go (BF16) — Cluster multi-GPU H100/B200`;
+}
+
+export function getImportSnippets(model: AIModel): CodeBlock[] {
+  const blocks: CodeBlock[] = [];
+  const repoId = getHfRepoId(model);
+
+  if (model.openWeights) {
+    if (model.category === 'CV') {
+      blocks.push({
+        title: 'Python · Diffusers (Hugging Face)',
+        subtitle: 'pip install diffusers transformers accelerate torch',
+        language: 'python',
+        code: [
+          'import torch',
+          'from diffusers import DiffusionPipeline',
+          '',
+          `pipe = DiffusionPipeline.from_pretrained("${repoId}", torch_dtype=torch.bfloat16)`,
+          'pipe.to("cuda")',
+          'image = pipe("Un bureau minimaliste suisse baigné de lumière naturelle").images[0]',
+          'image.save("output.png")',
+        ].join('\n'),
+      });
+    } else if (model.category === 'Vidéo') {
+      blocks.push({
+        title: 'Python · Diffusers Vidéo (Hugging Face)',
+        subtitle: 'pip install diffusers transformers accelerate torch',
+        language: 'python',
+        code: [
+          'import torch',
+          'from diffusers import DiffusionPipeline',
+          '',
+          `pipe = DiffusionPipeline.from_pretrained("${repoId}", torch_dtype=torch.bfloat16)`,
+          'pipe.enable_model_cpu_offload()',
+          'frames = pipe("Vue aérienne lente sur les Alpes au lever du soleil", num_frames=49).frames[0]',
+        ].join('\n'),
+      });
+    } else if (model.category === 'Audio' || model.category === 'Text-to-Speech') {
+      const isTtsOrAudioGen =
+        model.category === 'Text-to-Speech' ||
+        model.id.includes('audio') ||
+        model.id.includes('bark');
+      const task = isTtsOrAudioGen ? 'text-to-audio' : 'automatic-speech-recognition';
+      const callLine = isTtsOrAudioGen
+        ? 'audio = pipe("Bonjour, bienvenue sur Index IA.")'
+        : 'result = pipe("extrait_audio.mp3")\nprint(result["text"])';
+      blocks.push({
+        title: 'Python · Transformers Audio (Hugging Face)',
+        subtitle: 'pip install transformers torch torchaudio',
+        language: 'python',
+        code: [
+          'from transformers import pipeline',
+          '',
+          `pipe = pipeline("${task}", model="${repoId}", device_map="auto")`,
+          callLine,
+        ].join('\n'),
+      });
+    } else {
+      blocks.push({
+        title: 'Python · Transformers (Hugging Face)',
+        subtitle: 'pip install transformers accelerate torch',
+        language: 'python',
+        code: [
+          'from transformers import pipeline',
+          '',
+          `pipe = pipeline("text-generation", model="${repoId}", device_map="auto")`,
+          'messages = [{"role": "user", "content": "Explique le protocole MCP en 3 phrases."}]',
+          'print(pipe(messages, max_new_tokens=256)[0]["generated_text"][-1]["content"])',
+        ].join('\n'),
+      });
+
+      blocks.push({
+        title: 'Serveur OpenAI-compatible local · vLLM',
+        subtitle: 'pip install vllm  ·  Expose http://localhost:8000/v1',
+        language: 'bash',
+        code: [
+          `vllm serve "${repoId}" \\`,
+          '  --port 8000 \\',
+          '  --trust-remote-code',
+        ].join('\n'),
+      });
+    }
+    return blocks;
+  }
+
+  // Modèles API propriétaires
+  if (model.labId === 'anthropic') {
+    blocks.push({
+      title: 'Python · SDK officiel Anthropic',
+      subtitle: 'pip install anthropic  ·  export ANTHROPIC_API_KEY="..."',
+      language: 'python',
+      code: [
+        'import anthropic',
+        '',
+        'client = anthropic.Anthropic()',
+        'msg = client.messages.create(',
+        `    model="${model.apiId}",`,
+        '    max_tokens=512,',
+        '    messages=[{"role": "user", "content": "Explique le protocole MCP en 3 phrases."}],',
+        ')',
+        'print(msg.content[0].text)',
+      ].join('\n'),
+    });
+  } else if (model.labId === 'google') {
+    blocks.push({
+      title: 'Python · SDK officiel Google GenAI',
+      subtitle: 'pip install google-genai  ·  export GEMINI_API_KEY="..."',
+      language: 'python',
+      code: [
+        'from google import genai',
+        '',
+        'client = genai.Client()',
+        'response = client.models.generate_content(',
+        `    model="${model.apiId}",`,
+        '    contents="Explique le protocole MCP en 3 phrases.",',
+        ')',
+        'print(response.text)',
+      ].join('\n'),
+    });
+  } else if (model.labId === 'elevenlabs') {
+    blocks.push({
+      title: 'Python · SDK officiel ElevenLabs',
+      subtitle: 'pip install elevenlabs  ·  export ELEVENLABS_API_KEY="..."',
+      language: 'python',
+      code: [
+        'from elevenlabs.client import ElevenLabs',
+        '',
+        'client = ElevenLabs()',
+        'audio = client.text_to_speech.convert(',
+        '    text="Bonjour, bienvenue sur Index IA.",',
+        '    voice_id="JBFqnCBsd6RMkjVDRZzb",',
+        `    model_id="${model.apiId}",`,
+        ')',
+      ].join('\n'),
+    });
+  } else {
+    const nativeId = LAB_TO_NATIVE_PROVIDER[model.labId];
+    const provider = nativeId ? PROVIDER_META[nativeId] : PROVIDER_META.openrouter;
+    const baseUrl = provider.endpointUrl.replace(/\/chat\/completions$/, '');
+    const modelArg = nativeId ? model.apiId : getOpenRouterModelId(model);
+    const needsBaseUrl = nativeId !== 'openai';
+    blocks.push({
+      title: `Python · SDK OpenAI (${provider.label})`,
+      subtitle: `pip install openai  ·  export ${provider.envVar}="..."`,
+      language: 'python',
+      code: [
+        'import os',
+        'from openai import OpenAI',
+        '',
+        needsBaseUrl
+          ? `client = OpenAI(api_key=os.environ["${provider.envVar}"], base_url="${baseUrl}")`
+          : 'client = OpenAI()',
+        'res = client.chat.completions.create(',
+        `    model="${modelArg}",`,
+        '    messages=[{"role": "user", "content": "Explique le protocole MCP en 3 phrases."}],',
+        ')',
+        'print(res.choices[0].message.content)',
+      ].join('\n'),
+    });
+  }
+
+  return blocks;
+}
+
+export function getFineTuningGuide(model: AIModel): FineTuningGuide {
+  const repoId = getHfRepoId(model);
+
+  if (model.lifecycle === 'deprecated') {
+    return {
+      supported: false,
+      mode: 'unsupported',
+      methodLabel: 'Modèle archivé',
+      vramEstimate: 'Non recommandé',
+      summary:
+        'Ce modèle est retiré du service actif. Il est recommandé de baser tout nouveau fine-tuning sur son successeur à l’état de l’art.',
+      blocks: [],
+    };
+  }
+
+  // 1. Open weights Texte / Code / Raisonnement / Omnicanal / Edge
+  if (model.openWeights && isTextChatTestable(model)) {
+    const p = model.parametersB ?? 14;
+    let vramEstimate = '1× GPU 16–24 Go (Colab T4/L4, RTX 4090) en QLoRA 4-bit';
+    if (p > 10 && p <= 35) {
+      vramEstimate = '1× GPU 48–80 Go (A100 / H100) en QLoRA 4-bit';
+    } else if (p > 35 && p <= 125) {
+      vramEstimate = '2 à 4× GPU 80 Go (A100 / H100) — FSDP + QLoRA';
+    } else if (p > 125) {
+      vramEstimate = 'Cluster multi-nœuds H100/B200 (ou LoRA managé Together / Fireworks)';
+    }
+
+    return {
+      supported: true,
+      mode: 'qlora',
+      methodLabel: 'QLoRA 4-bit · TRL + PEFT',
+      vramEstimate,
+      summary:
+        'Fine-tuning supervisé (SFT) par adaptateurs LoRA 4-bit : seuls ~1 à 2 % des poids sont entraînés, réduisant fortement le coût GPU tout en conservant les performances du modèle de base.',
+      blocks: [
+        {
+          title: 'Python · Fine-tuning QLoRA (TRL + PEFT)',
+          subtitle: 'pip install trl peft bitsandbytes datasets accelerate transformers',
+          language: 'python',
+          code: [
+            'import torch',
+            'from datasets import load_dataset',
+            'from peft import LoraConfig',
+            'from transformers import AutoModelForCausalLM, BitsAndBytesConfig',
+            'from trl import SFTConfig, SFTTrainer',
+            '',
+            `model_id = "${repoId}"`,
+            'bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)',
+            'model = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=bnb, device_map="auto")',
+            'dataset = load_dataset("json", data_files="train.jsonl", split="train")',
+            '',
+            'lora = LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM")',
+            'trainer = SFTTrainer(',
+            '    model=model,',
+            '    train_dataset=dataset,',
+            '    peft_config=lora,',
+            '    args=SFTConfig(output_dir="./out-lora", num_train_epochs=2, per_device_train_batch_size=2, bf16=True),',
+            ')',
+            'trainer.train()',
+          ].join('\n'),
+        },
+        {
+          title: 'Format de jeu de données attendu · train.jsonl',
+          subtitle: '1 conversation JSON par ligne (format messages standard)',
+          language: 'json',
+          code:
+            '{"messages": [{"role": "user", "content": "Résume cette clause contractuelle..."}, {"role": "assistant", "content": "Points clés : ..."}]}',
+        },
+      ],
+    };
+  }
+
+  // 2. Open weights Image (CV)
+  if (model.openWeights && model.category === 'CV') {
+    const p = model.parametersB ?? 12;
+    return {
+      supported: true,
+      mode: 'diffusers-lora',
+      methodLabel: 'LoRA Visuel · Diffusers / AI-Toolkit',
+      vramEstimate:
+        p <= 8
+          ? '1× GPU 16–24 Go (RTX 4090 / L4)'
+          : '1× GPU 24–48 Go (RTX 4090 / A100) avec offload',
+      summary:
+        'Entraînement d’un adaptateur LoRA visuel sur 15 à 50 images légendées pour spécialiser le modèle sur un style graphique, un produit ou une identité de marque.',
+      blocks: [
+        {
+          title: 'CLI · Diffusers LoRA DreamBooth',
+          subtitle: 'pip install diffusers accelerate peft bitsandbytes',
+          language: 'bash',
+          code: [
+            'accelerate launch train_dreambooth_lora.py \\',
+            `  --pretrained_model_name_or_path="${repoId}" \\`,
+            '  --instance_data_dir="./dataset_images" \\',
+            '  --output_dir="./lora-style" \\',
+            '  --instance_prompt="photo de produit style marque_x" \\',
+            '  --rank=16 --max_train_steps=1000 --learning_rate=1e-4',
+          ].join('\n'),
+        },
+      ],
+    };
+  }
+
+  // 3. API Fine-tuning propriétaire (OpenAI, Mistral, Google, Cohere)
+  if (model.labId === 'openai' && isTextChatTestable(model)) {
+    return {
+      supported: true,
+      mode: 'api',
+      methodLabel: 'API Fine-tuning managé (OpenAI)',
+      vramEstimate: '0 Go local · Exécution 100 % cloud OpenAI',
+      summary:
+        'OpenAI propose le fine-tuning supervisé (SFT) et par renforcement (RFT) directement par API à partir d’un fichier JSONL de conversations.',
+      blocks: [
+        {
+          title: 'Python · Job de Fine-tuning OpenAI',
+          subtitle: 'pip install openai  ·  export OPENAI_API_KEY="..."',
+          language: 'python',
+          code: [
+            'from openai import OpenAI',
+            '',
+            'client = OpenAI()',
+            'file = client.files.create(file=open("train.jsonl", "rb"), purpose="fine-tune")',
+            'job = client.fine_tuning.jobs.create(',
+            '    training_file=file.id,',
+            `    model="${model.apiId}",`,
+            ')',
+            'print(job.id, job.status)',
+          ].join('\n'),
+        },
+      ],
+    };
+  }
+
+  if (model.labId === 'mistral' && isTextChatTestable(model)) {
+    return {
+      supported: true,
+      mode: 'api',
+      methodLabel: 'API Fine-tuning managé (La Plateforme)',
+      vramEstimate: '0 Go local · Hébergement UE Mistral',
+      summary:
+        'Mistral La Plateforme permet de lancer un job de fine-tuning LoRA managé en Europe à partir de vos exemples JSONL.',
+      blocks: [
+        {
+          title: 'Python · Job de Fine-tuning Mistral',
+          subtitle: 'pip install mistralai  ·  export MISTRAL_API_KEY="..."',
+          language: 'python',
+          code: [
+            'import os',
+            'from mistralai import Mistral',
+            '',
+            'client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])',
+            'uploaded = client.files.upload(file={"file_name": "train.jsonl", "content": open("train.jsonl", "rb")}, purpose="fine-tune")',
+            'job = client.fine_tuning.jobs.create(',
+            `    model="${model.apiId}",`,
+            '    training_files=[{"file_id": uploaded.id, "weight": 1}],',
+            '    hyperparameters={"training_steps": 100, "learning_rate": 0.0001},',
+            ')',
+            'print(job.id)',
+          ].join('\n'),
+        },
+      ],
+    };
+  }
+
+  if (model.labId === 'google' && isTextChatTestable(model)) {
+    return {
+      supported: true,
+      mode: 'api',
+      methodLabel: 'Supervised Tuning · Vertex AI / GenAI',
+      vramEstimate: '0 Go local · Exécution cloud Google',
+      summary:
+        'Les modèles Gemini prennent en charge le Supervised Fine-Tuning sur Google Cloud Vertex AI à partir d’exemples JSONL stockés dans Cloud Storage.',
+      blocks: [
+        {
+          title: 'Python · Vertex AI Supervised Tuning',
+          subtitle: 'pip install google-genai',
+          language: 'python',
+          code: [
+            'from google import genai',
+            'from google.genai import types',
+            '',
+            'client = genai.Client(vertexai=True, project="mon-projet-gcp", location="europe-west1")',
+            'job = client.tunings.tune(',
+            `    base_model="${model.apiId}",`,
+            '    training_dataset=types.TuningDataset(gcs_uri="gs://mon-bucket/train.jsonl"),',
+            ')',
+            'print(job.name)',
+          ].join('\n'),
+        },
+      ],
+    };
+  }
+
+  return {
+    supported: false,
+    mode: 'unsupported',
+    methodLabel: 'Non fine-tunable directement',
+    vramEstimate: 'Privilégier Prompting, Skills ou RAG',
+    summary:
+      'Ce modèle propriétaire ne propose pas de fine-tuning public des poids. Pour l’adapter à vos données métier, privilégiez le RAG, les instructions système structurées, les Skills ou un modèle open weights équivalent.',
+    blocks: [],
+  };
+}

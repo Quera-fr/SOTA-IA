@@ -7,6 +7,7 @@ import {
   LifecycleBadge,
   ModelSourceLink,
 } from '../components/ModelSourceLink';
+import { ModelLabDrawer } from '../components/ModelLabDrawer';
 import type { AIModel, BenchmarkScores, Route } from '../types';
 
 interface ModelDetailViewProps {
@@ -34,6 +35,7 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
   const subdued = isSubduedModel(model);
 
   const [copied, setCopied] = useState(false);
+  const [labDrawerOpen, setLabDrawerOpen] = useState(false);
 
   const handleCopyApiId = async () => {
     try {
@@ -106,6 +108,16 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
 
           <div className="flex flex-wrap items-center gap-gutter-sm">
             <ModelSourceLink model={model} variant="pill" />
+            <button
+              type="button"
+              onClick={() => setLabDrawerOpen(true)}
+              className="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary"
+            >
+              <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
+                terminal
+              </span>
+              <span>Tester &amp; Code</span>
+            </button>
             <button
               type="button"
               onClick={() =>
@@ -448,6 +460,14 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
           </div>
         </div>
       </section>
+
+      <ModelLabDrawer
+        model={model}
+        successor={successor}
+        open={labDrawerOpen}
+        onClose={() => setLabDrawerOpen(false)}
+        onNavigate={onNavigate}
+      />
     </div>
   );
 };

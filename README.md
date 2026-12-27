@@ -27,6 +27,21 @@ npm run validate   # Vérifier l'intégrité du catalogue (doublons, liens, para
 npm run build      # Compilation TypeScript + build de production
 ```
 
+## Clés API optionnelles côté serveur (Heroku) pour « Tester & Code »
+
+Le tiroir **Tester & Code** (`03 / Fiche modèle`) fonctionne en **BYOK** (chaque visiteur peut saisir sa propre clé API en session navigateur) **et** prend en charge des clés par défaut côté serveur via `server.mjs` (`GET /api/providers`, `POST /api/test-model`, avec limite de 20 tests / 10 min par IP sur les clés serveur) :
+
+```bash
+# 1 seule clé OpenRouter ou Hugging Face couvre déjà une grande partie du catalogue :
+heroku config:set OPENROUTER_API_KEY=sk-or-v1-... -a sota-ia
+heroku config:set HF_TOKEN=hf_... -a sota-ia
+
+# Clés fournisseurs natifs optionnelles :
+# OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, MISTRAL_API_KEY,
+# DEEPSEEK_API_KEY, XAI_API_KEY, PERPLEXITY_API_KEY, COHERE_API_KEY,
+# DASHSCOPE_API_KEY, MOONSHOT_API_KEY, ZAI_API_KEY, NVIDIA_API_KEY
+```
+
 ---
 
 ## Architecture du projet
