@@ -7,6 +7,7 @@ interface LayoutShellProps {
   metaRight: string;
   rightActionLabel?: string;
   rightActionRoute?: Route;
+  fitViewport?: boolean;
   darkMode: boolean;
   onToggleDarkMode: () => void;
   onNavigate: (route: Route) => void;
@@ -19,6 +20,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
   metaRight,
   rightActionLabel,
   rightActionRoute,
+  fitViewport = false,
   darkMode,
   onToggleDarkMode,
   onNavigate,
@@ -39,7 +41,11 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
   }, []);
 
   return (
-    <div className="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body flex flex-col transition-colors duration-state-change ease-state-change">
+    <div
+      className={`${
+        fitViewport ? 'min-h-screen md:h-screen md:overflow-hidden' : 'min-h-screen'
+      } bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body flex flex-col transition-colors duration-state-change ease-state-change`}
+    >
       {/* Barre supérieure multi-cellules 1px */}
       <header className="w-full border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest sticky top-0 z-30">
         <div className="mx-gutter-md md:mx-gutter-xl border-x border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-12 items-stretch">
@@ -111,7 +117,11 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       </header>
 
       {/* Rails verticaux continus */}
-      <main className="flex-1 mx-gutter-md md:mx-gutter-xl border-x border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+      <main
+        className={`flex-1 ${
+          fitViewport ? 'min-h-0 flex flex-col' : 'flex flex-col'
+        } mx-gutter-md md:mx-gutter-xl border-x border-light-outline-variant dark:border-dark-outline-variant`}
+      >
         {children}
       </main>
 

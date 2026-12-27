@@ -23,21 +23,14 @@ interface BubbleState {
 }
 
 const REF_WIDTH = 1180;
-const REF_HEIGHT = 680;
+const REF_HEIGHT = 640;
 const LIMIT_OPTIONS: LabLimit[] = [10, 15, 20, 30];
 
 function getScaleForVisibleCount(count: number): number {
   if (count <= 10) return 1;
-  if (count <= 15) return 0.87;
-  if (count <= 20) return 0.8;
-  return 0.72;
-}
-
-function getArenaMinHeight(count: number): string {
-  if (count <= 10) return 'min-h-[680px]';
-  if (count <= 15) return 'min-h-[700px]';
-  if (count <= 20) return 'min-h-[740px]';
-  return 'min-h-[840px]';
+  if (count <= 15) return 0.85;
+  if (count <= 20) return 0.76;
+  return 0.66;
 }
 
 export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
@@ -61,8 +54,9 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     [matchingLabs, labLimit],
   );
 
-  const sizeScale = getScaleForVisibleCount(visibleLabs.length);
-  const arenaHeightClass = getArenaMinHeight(visibleLabs.length);
+  const [viewportFactor, setViewportFactor] = useState<number>(1);
+  const countScale = getScaleForVisibleCount(visibleLabs.length);
+  const sizeScale = countScale * viewportFactor;
 
   const layerRef = useRef<HTMLDivElement | null>(null);
   const bubbleElsRef = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -75,29 +69,41 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
   );
   const [hoveredLab, setHoveredLab] = useState<Lab | null>(null);
 
-  // Clear hovered lab if filtered out
   useEffect(() => {
     if (hoveredLab && !visibleLabs.some((l) => l.id === hoveredLab.id)) {
       setHoveredLab(null);
     }
   }, [visibleLabs, hoveredLab]);
 
+  // Adapte finement l'échelle si la hauteur d'écran est compacte (ex. laptop 13")
+  useEffect(() => {
+    const updateFactor = () => {
+      const rect = layerRef.current?.getBoundingClientRect();
+      if (!rect || rect.height <= 0) return;
+      const heightRatio = Math.min(1, Math.max(0.74, rect.height / 620));
+      setViewportFactor((prev) => (Math.abs(prev - heightRatio) > 0.03 ? heightRatio : prev));
+    };
+    updateFactor();
+    window.addEventListener('resize', updateFactor);
+    return () => window.removeEventListener('resize', updateFactor);
+  }, []);
+
   useEffect(() => {
     const layer = layerRef.current;
     if (!layer) return;
 
-    const pad = 20;
+    const pad = 16;
     const prevMap = new Map(stateRef.current.map((s) => [s.lab.id, s]));
 
     const buildStates = () => {
       const rect = layer.getBoundingClientRect();
       const maxW = Math.max(rect.width || REF_WIDTH, 320);
-      const maxH = Math.max(rect.height || REF_HEIGHT, 560);
+      const maxH = Math.max(rect.height || REF_HEIGHT, 420);
       const scaleX = maxW / REF_WIDTH;
       const scaleY = maxH / REF_HEIGHT;
 
       const nextStates: BubbleState[] = visibleLabs.map((lab) => {
-        const size = Math.max(66, Math.round(lab.bubbleSize * sizeScale));
+        const size = Math.max(60, Math.round(lab.bubbleSize * sizeScale));
         const prev = prevMap.get(lab.id);
         const rawX = prev ? prev.x : lab.initialX * scaleX;
         const rawY = prev ? prev.y : lab.initialY * scaleY;
@@ -114,7 +120,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         };
       });
 
-      const gap = visibleLabs.length >= 25 ? 8 : visibleLabs.length >= 16 ? 11 : 14;
+      const gap = visibleLabs.length >= 25 ? 7 : visibleLabs.length >= 16 ? 10 : 14;
       for (let iter = 0; iter < 24; iter++) {
         for (let i = 0; i < nextStates.length; i++) {
           const a = nextStates[i];
@@ -152,7 +158,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     const handleResize = () => {
       const rect = layer.getBoundingClientRect();
       const maxW = Math.max(rect.width || REF_WIDTH, 320);
-      const maxH = Math.max(rect.height || REF_HEIGHT, 560);
+      const maxH = Math.max(rect.height || REF_HEIGHT, 420);
       for (const b of stateRef.current) {
         b.x = Math.min(Math.max(b.x, pad), Math.max(pad, maxW - pad - b.size));
         b.y = Math.min(Math.max(b.y, pad), Math.max(pad, maxH - pad - b.size));
@@ -166,13 +172,13 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     window.addEventListener('resize', handleResize);
 
     let rafId = 0;
-    const minGap = visibleLabs.length >= 25 ? 8 : visibleLabs.length >= 16 ? 12 : 16;
+    const minGap = visibleLabs.length >= 25 ? 7 : visibleLabs.length >= 16 ? 11 : 14;
 
     const tick = () => {
       if (!prefersReducedMotion) {
         const rect = layer.getBoundingClientRect();
         const maxW = Math.max(rect.width || REF_WIDTH, 320);
-        const maxH = Math.max(rect.height || REF_HEIGHT, 560);
+        const maxH = Math.max(rect.height || REF_HEIGHT, 420);
         const items = stateRef.current;
 
         for (let i = 0; i < items.length; i++) {
@@ -258,7 +264,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     if (px >= 145) return 'w-10 h-10';
     if (px >= 120) return 'w-8 h-8';
     if (px >= 96) return 'w-7 h-7';
-    if (px >= 78) return 'w-6 h-6';
+    if (px >= 76) return 'w-6 h-6';
     return 'w-5 h-5';
   };
 
@@ -269,11 +275,11 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col animate-surface-enter">
-      {/* En-tête minimaliste de l'arène — boutons alignés en haut comme sur 02 / 03 / 04 */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div className="flex-1 min-h-0 flex flex-col animate-surface-enter">
+      {/* En-tête compact sur une ligne — boutons alignés en haut comme sur 02 / 03 / 04 */}
+      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
         {/* Barre d'actions supérieure alignée avec les autres vues */}
-        <div className="mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div className="mb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <div className="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
             {/* 1. Nombre de bulles */}
             <div
@@ -345,21 +351,21 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
           </button>
         </div>
 
-        <div className="max-w-2xl">
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance mb-gutter-sm">
+        <div>
+          <h1 className="font-display text-display-lg-mobile md:text-[38px] md:leading-[44px] lg:text-display-lg text-light-on-surface dark:text-dark-on-surface md:whitespace-nowrap mb-gutter-xs">
             L&apos;écosystème IA par popularité
           </h1>
-          <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
             La taille de chaque bulle reflète l&apos;adoption actuelle du laboratoire. Survolez pour figer, cliquez pour explorer l&apos;ensemble de ses modèles sortis.
           </p>
         </div>
       </section>
 
-      {/* Champ cinétique ouvert des bulles flottantes */}
+      {/* Champ cinétique ouvert — occupe exactement le reste du viewport sans scroll */}
       <section
         id="bubble-arena"
         aria-label="Entreprises d'IA populaires"
-        className={`relative flex-1 ${arenaHeightClass} overflow-hidden bg-light-surface dark:bg-dark-surface`}
+        className="relative flex-1 min-h-[480px] md:min-h-0 overflow-hidden bg-light-surface dark:bg-dark-surface"
       >
         {/* Lignes de repère architecturales subtiles 1px */}
         <div
@@ -411,9 +417,9 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         )}
 
         {/* Conteneur des bulles positionnées */}
-        <div ref={layerRef} id="bubbles-layer" className={`relative w-full h-full ${arenaHeightClass}`}>
+        <div ref={layerRef} id="bubbles-layer" className="absolute inset-0 w-full h-full">
           {visibleLabs.map((lab) => {
-            const px = Math.max(66, Math.round(lab.bubbleSize * sizeScale));
+            const px = Math.max(60, Math.round(lab.bubbleSize * sizeScale));
             const matchingCount = getLabMatchingModelCount(lab.id);
             const isHovered = hoveredLab?.id === lab.id;
             const compactLabel = px < 82;

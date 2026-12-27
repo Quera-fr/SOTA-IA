@@ -265,6 +265,7 @@ export const App: React.FC = () => {
           : `${displayedHomeLabsCount} labos · ${CATEGORY_LABELS[homeCategory]}`
       }
       metaRight={`${matchingHomeModelsCount} modèles`}
+      fitViewport
       darkMode={darkMode}
       onToggleDarkMode={toggleDarkMode}
       onNavigate={navigate}
