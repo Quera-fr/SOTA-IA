@@ -1,19 +1,41 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LABS } from '../data/labs';
 import { CATEGORY_LABELS, getAllCategories, getModelsByLab } from '../data/models';
+import { AGENT_CATEGORY_LABELS, AGENTS, getAllAgentCategories } from '../data/agents';
 import { LabLogo } from '../components/LabLogo';
-import type { Lab, LabLimit, ModelCategory, Route } from '../types';
+import { AgentLogo } from '../components/AgentLogo';
+import type { AgentCategory, HomeMode, LabLimit, ModelCategory, Route } from '../types';
 
 interface HomeBubblesViewProps {
+  homeMode: HomeMode;
   labLimit: LabLimit;
   selectedCategory: 'all' | ModelCategory;
+  selectedAgentCategory: 'all' | AgentCategory;
+  onChangeHomeMode: (mode: HomeMode) => void;
   onChangeLabLimit: (limit: LabLimit) => void;
   onChangeCategory: (category: 'all' | ModelCategory) => void;
+  onChangeAgentCategory: (category: 'all' | AgentCategory) => void;
   onNavigate: (route: Route) => void;
 }
 
+interface BubbleDescriptor {
+  id: string;
+  kind: 'lab' | 'agent';
+  name: string;
+  popularity: number;
+  bubbleSize: number;
+  initialX: number;
+  initialY: number;
+  vx: number;
+  vy: number;
+  metaText: string;
+  hoverSummary: string;
+  ariaLabel: string;
+  openSource?: boolean;
+}
+
 interface BubbleState {
-  lab: Lab;
+  item: BubbleDescriptor;
   size: number;
   x: number;
   y: number;
@@ -25,7 +47,7 @@ interface BubbleState {
 }
 
 interface DragState {
-  labId: string;
+  itemId: string;
   pointerId: number;
   startClientX: number;
   startClientY: number;
@@ -54,12 +76,12 @@ function getScaleForVisibleCount(count: number): number {
   return 0.66;
 }
 
-function getBaseBubblePx(lab: Lab, sizeScale: number): number {
-  return Math.max(60, Math.round(lab.bubbleSize * sizeScale));
+function getBaseBubblePx(bubbleSize: number, sizeScale: number): number {
+  return Math.max(60, Math.round(bubbleSize * sizeScale));
 }
 
-function getBoostedBubblePx(lab: Lab, sizeScale: number): number {
-  return Math.round(getBaseBubblePx(lab, sizeScale) * BUBBLE_SIZE_BOOST);
+function getBoostedBubblePx(bubbleSize: number, sizeScale: number): number {
+  return Math.round(getBaseBubblePx(bubbleSize, sizeScale) * BUBBLE_SIZE_BOOST);
 }
 
 /** Taille de logo volontairement basée sur basePx (non majoré) pour ne pas agrandir les logos */
@@ -99,53 +121,109 @@ function getLabelClass(px: number, nameLength: number): string {
 }
 
 export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
+  homeMode,
   labLimit,
   selectedCategory,
+  selectedAgentCategory,
+  onChangeHomeMode,
   onChangeLabLimit,
   onChangeCategory,
+  onChangeAgentCategory,
   onNavigate,
 }) => {
-  const allCategories = useMemo(() => getAllCategories(), []);
+  const allModelCategories = useMemo(() => getAllCategories(), []);
+  const allAgentCategories = useMemo(() => getAllAgentCategories(), []);
 
-  const matchingLabs = useMemo(() => {
-    if (selectedCategory === 'all') return LABS;
-    return LABS.filter((lab) =>
-      getModelsByLab(lab.id).some((m) => m.category === selectedCategory),
-    );
-  }, [selectedCategory]);
+  const visibleItems = useMemo<BubbleDescriptor[]>(() => {
+    if (homeMode === 'models') {
+      const matching =
+        selectedCategory === 'all'
+          ? LABS
+          : LABS.filter((lab) =>
+              getModelsByLab(lab.id).some((m) => m.category === selectedCategory),
+            );
+      return matching.slice(0, labLimit).map((lab) => {
+        const list = getModelsByLab(lab.id);
+        const matchingCount =
+          selectedCategory === 'all'
+            ? list.length
+            : list.filter((m) => m.category === selectedCategory).length;
+        return {
+          id: `lab:${lab.id}`,
+          kind: 'lab' as const,
+          name: lab.name,
+          popularity: lab.popularity,
+          bubbleSize: lab.bubbleSize,
+          initialX: lab.initialX,
+          initialY: lab.initialY,
+          vx: lab.vx,
+          vy: lab.vy,
+          metaText:
+            selectedCategory === 'all'
+              ? `${lab.popularity}/100`
+              : `${matchingCount} ${selectedCategory}`,
+          hoverSummary:
+            selectedCategory === 'all'
+              ? `${lab.countryFlag} ${lab.name} · ${lab.categoriesSummary} · ${matchingCount} modèles`
+              : `${lab.countryFlag} ${lab.name} · ${matchingCount} modèle${
+                  matchingCount > 1 ? 's' : ''
+                } ${CATEGORY_LABELS[selectedCategory]}`,
+          ariaLabel: `${lab.name} — Popularité ${lab.popularity}/100 — ${matchingCount} modèles`,
+        };
+      });
+    }
 
-  const visibleLabs = useMemo(
-    () => matchingLabs.slice(0, labLimit),
-    [matchingLabs, labLimit],
-  );
+    const matchingAgents =
+      selectedAgentCategory === 'all'
+        ? AGENTS
+        : AGENTS.filter((a) => a.category === selectedAgentCategory);
+
+    return matchingAgents.slice(0, labLimit).map((agent) => ({
+      id: `agent:${agent.id}`,
+      kind: 'agent' as const,
+      name: agent.name,
+      popularity: agent.popularity,
+      bubbleSize: agent.bubbleSize,
+      initialX: agent.initialX,
+      initialY: agent.initialY,
+      vx: agent.vx,
+      vy: agent.vy,
+      openSource: agent.sovereignty.openSource,
+      metaText: agent.sovereignty.openSource ? 'Open Source' : `${agent.popularity}/100`,
+      hoverSummary: `${agent.countryFlag} ${agent.name} · ${agent.category} · ${agent.pricingSummary}${
+        agent.sovereignty.openSource ? ' · Open Source' : ''
+      }`,
+      ariaLabel: `${agent.name} (${agent.category}) — Popularité ${agent.popularity}/100 — ${agent.pricingSummary}`,
+    }));
+  }, [homeMode, labLimit, selectedCategory, selectedAgentCategory]);
 
   const [viewportFactor, setViewportFactor] = useState<number>(1);
-  const countScale = getScaleForVisibleCount(visibleLabs.length);
+  const countScale = getScaleForVisibleCount(visibleItems.length);
   const sizeScale = countScale * viewportFactor;
 
   const layerRef = useRef<HTMLDivElement | null>(null);
   const bubbleElsRef = useRef<Record<string, HTMLButtonElement | null>>({});
   const stateRef = useRef<BubbleState[]>([]);
   const dragRef = useRef<DragState | null>(null);
-  const suppressClickLabRef = useRef<string | null>(null);
+  const suppressClickIdRef = useRef<string | null>(null);
 
   const [prefersReducedMotion] = useState<boolean>(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false,
   );
-  const [hoveredLab, setHoveredLab] = useState<Lab | null>(null);
-  const [grabbedLabId, setGrabbedLabId] = useState<string | null>(null);
+  const [hoveredItem, setHoveredItem] = useState<BubbleDescriptor | null>(null);
+  const [grabbedId, setGrabbedId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (hoveredLab && !visibleLabs.some((l) => l.id === hoveredLab.id)) {
-      setHoveredLab(null);
+    if (hoveredItem && !visibleItems.some((item) => item.id === hoveredItem.id)) {
+      setHoveredItem(null);
     }
-    if (grabbedLabId && !visibleLabs.some((l) => l.id === grabbedLabId)) {
+    if (grabbedId && !visibleItems.some((item) => item.id === grabbedId)) {
       dragRef.current = null;
-      setGrabbedLabId(null);
+      setGrabbedId(null);
     }
-  }, [visibleLabs, hoveredLab, grabbedLabId]);
+  }, [visibleItems, hoveredItem, grabbedId]);
 
   // Adapte finement l'échelle si la hauteur d'écran est compacte (ex. laptop 13")
   useEffect(() => {
@@ -165,7 +243,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     if (!layer) return;
 
     const pad = ARENA_PAD;
-    const prevMap = new Map(stateRef.current.map((s) => [s.lab.id, s]));
+    const prevMap = new Map(stateRef.current.map((s) => [s.item.id, s]));
 
     const buildStates = () => {
       const rect = layer.getBoundingClientRect();
@@ -174,28 +252,28 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
       const scaleX = maxW / REF_WIDTH;
       const scaleY = maxH / REF_HEIGHT;
 
-      const nextStates: BubbleState[] = visibleLabs.map((lab) => {
-        const size = getBoostedBubblePx(lab, sizeScale);
-        const prev = prevMap.get(lab.id);
-        const rawX = prev ? prev.x : lab.initialX * scaleX;
-        const rawY = prev ? prev.y : lab.initialY * scaleY;
+      const nextStates: BubbleState[] = visibleItems.map((item) => {
+        const size = getBoostedBubblePx(item.bubbleSize, sizeScale);
+        const prev = prevMap.get(item.id);
+        const rawX = prev ? prev.x : item.initialX * scaleX;
+        const rawY = prev ? prev.y : item.initialY * scaleY;
         const x = Math.min(Math.max(rawX, pad), Math.max(pad, maxW - pad - size));
         const y = Math.min(Math.max(rawY, pad), Math.max(pad, maxH - pad - size));
-        const baseSpeed = Math.max(0.24, Math.hypot(lab.vx, lab.vy));
+        const baseSpeed = Math.max(0.24, Math.hypot(item.vx, item.vy));
         return {
-          lab,
+          item,
           size,
           x,
           y,
-          vx: prev ? prev.vx : lab.vx,
-          vy: prev ? prev.vy : lab.vy,
+          vx: prev ? prev.vx : item.vx,
+          vy: prev ? prev.vy : item.vy,
           baseSpeed,
           frozen: false,
           grabbed: false,
         };
       });
 
-      const gap = visibleLabs.length >= 25 ? 6 : visibleLabs.length >= 16 ? 9 : 13;
+      const gap = visibleItems.length >= 25 ? 6 : visibleItems.length >= 16 ? 9 : 13;
       for (let iter = 0; iter < 30; iter++) {
         for (let i = 0; i < nextStates.length; i++) {
           const a = nextStates[i];
@@ -221,7 +299,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
       stateRef.current = nextStates;
 
       for (const b of stateRef.current) {
-        const el = bubbleElsRef.current[b.lab.id];
+        const el = bubbleElsRef.current[b.item.id];
         if (el) {
           el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
         }
@@ -237,7 +315,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
       for (const b of stateRef.current) {
         b.x = Math.min(Math.max(b.x, pad), Math.max(pad, maxW - pad - b.size));
         b.y = Math.min(Math.max(b.y, pad), Math.max(pad, maxH - pad - b.size));
-        const el = bubbleElsRef.current[b.lab.id];
+        const el = bubbleElsRef.current[b.item.id];
         if (el) {
           el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
         }
@@ -247,8 +325,8 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     window.addEventListener('resize', handleResize);
 
     let rafId = 0;
-    const softMargin = visibleLabs.length >= 25 ? 10 : visibleLabs.length >= 16 ? 14 : 20;
-    const grabRepelMargin = visibleLabs.length >= 25 ? 18 : 26;
+    const softMargin = visibleItems.length >= 25 ? 10 : visibleItems.length >= 16 ? 14 : 20;
+    const grabRepelMargin = visibleItems.length >= 25 ? 18 : 26;
 
     const tick = () => {
       const rect = layer.getBoundingClientRect();
@@ -257,13 +335,11 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
       const items = stateRef.current;
       const activeDrag = dragRef.current;
 
-      // Si l'utilisateur tient la bulle immobile avant de relâcher, amortir la vitesse de lancer
       if (activeDrag && performance.now() - activeDrag.lastTime > 45) {
         activeDrag.vx *= 0.8;
         activeDrag.vy *= 0.8;
       }
 
-      // 1. Intégration du mouvement, amortissement fluide et rebonds sur les bords
       for (let i = 0; i < items.length; i++) {
         const b = items[i];
         if (b.grabbed) continue;
@@ -282,7 +358,6 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         b.x += b.vx;
         b.y += b.vy;
 
-        // Amortissement doux après un lancer ou une poussée jusqu'à retrouver la dérive naturelle
         if (speed > b.baseSpeed * 1.05) {
           const dampedSpeed = Math.max(b.baseSpeed, speed * 0.982);
           const ratio = dampedSpeed / speed;
@@ -319,7 +394,6 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         }
       }
 
-      // 2. Effet répulsif doux et collisions élastiques entre bulles (notamment lors d'un grab)
       for (let i = 0; i < items.length; i++) {
         const a = items[i];
         for (let j = i + 1; j < items.length; j++) {
@@ -346,10 +420,9 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
 
           if (dist >= repelDist) continue;
 
-          const proximity = (repelDist - dist) / margin; // 0..>1
+          const proximity = (repelDist - dist) / margin;
 
           if (involvesGrab) {
-            // La bulle tenue suit le curseur et repousse délicatement celles qu'elle rencontre
             const dragged = a.grabbed ? a : b;
             const other = a.grabbed ? b : a;
             const dirX = a.grabbed ? nx : -nx;
@@ -360,7 +433,6 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
             other.vx += dirX * softImpulse;
             other.vy += dirY * softImpulse;
 
-            // Légère séparation directe si contact proche pour que l'autre bulle s'écarte avec fluidité
             if (dist < touchDist + 6) {
               const sep = (touchDist + 6 - dist) * 0.42;
               other.x = Math.min(
@@ -373,7 +445,6 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
               );
             }
 
-            // Plafonne la vitesse de la bulle repoussée pour garder un ressenti doux et élégant
             const oSpeed = Math.hypot(other.vx, other.vy);
             if (oSpeed > 14) {
               other.vx = (other.vx / oSpeed) * 14;
@@ -382,14 +453,12 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
             continue;
           }
 
-          // Cas libre : léger champ répulsif doux + rebond élastique pondéré par la taille
           const invMassA = 1 / (a.size * a.size);
           const invMassB = 1 / (b.size * b.size);
           const invMassSum = invMassA + invMassB;
           const shareA = invMassA / invMassSum;
           const shareB = invMassB / invMassSum;
 
-          // Répulsion douce dans la zone tampon
           const softForce = 0.085 * Math.min(1.6, proximity);
           if (!a.frozen) {
             a.vx -= nx * softForce * shareA * 2;
@@ -400,7 +469,6 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
             b.vy += ny * softForce * shareB * 2;
           }
 
-          // Contact effectif : séparation + rebond élastique
           if (dist < touchDist + 2) {
             const overlap = touchDist + 2 - dist;
             if (!a.frozen) {
@@ -443,10 +511,9 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         }
       }
 
-      // 3. Application des transforms DOM
       for (let i = 0; i < items.length; i++) {
         const b = items[i];
-        const el = bubbleElsRef.current[b.lab.id];
+        const el = bubbleElsRef.current[b.item.id];
         if (el) {
           el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
         }
@@ -461,26 +528,26 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
     };
-  }, [visibleLabs, sizeScale, prefersReducedMotion]);
+  }, [visibleItems, sizeScale, prefersReducedMotion]);
 
-  const setLabFrozen = (labId: string, isFrozen: boolean) => {
-    const item = stateRef.current.find((b) => b.lab.id === labId);
-    if (item && !item.grabbed) {
-      item.frozen = isFrozen;
+  const setItemFrozen = (itemId: string, isFrozen: boolean) => {
+    const state = stateRef.current.find((b) => b.item.id === itemId);
+    if (state && !state.grabbed) {
+      state.frozen = isFrozen;
     }
     if (isFrozen) {
-      const lab = visibleLabs.find((l) => l.id === labId) ?? null;
-      setHoveredLab(lab);
-    } else if (grabbedLabId !== labId) {
-      setHoveredLab((current) => (current?.id === labId ? null : current));
+      const found = visibleItems.find((i) => i.id === itemId) ?? null;
+      setHoveredItem(found);
+    } else if (grabbedId !== itemId) {
+      setHoveredItem((current) => (current?.id === itemId ? null : current));
     }
   };
 
-  const handlePointerDown = (lab: Lab, e: React.PointerEvent<HTMLButtonElement>) => {
+  const handlePointerDown = (item: BubbleDescriptor, e: React.PointerEvent<HTMLButtonElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const layer = layerRef.current;
-    const item = stateRef.current.find((b) => b.lab.id === lab.id);
-    if (!layer || !item) return;
+    const state = stateRef.current.find((b) => b.item.id === item.id);
+    if (!layer || !state) return;
 
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -489,36 +556,36 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     }
     const layerRect = layer.getBoundingClientRect();
 
-    item.grabbed = true;
-    item.frozen = false;
-    item.vx = 0;
-    item.vy = 0;
+    state.grabbed = true;
+    state.frozen = false;
+    state.vx = 0;
+    state.vy = 0;
 
     dragRef.current = {
-      labId: lab.id,
+      itemId: item.id,
       pointerId: e.pointerId,
       startClientX: e.clientX,
       startClientY: e.clientY,
-      offsetX: e.clientX - layerRect.left - item.x,
-      offsetY: e.clientY - layerRect.top - item.y,
-      lastX: item.x,
-      lastY: item.y,
+      offsetX: e.clientX - layerRect.left - state.x,
+      offsetY: e.clientY - layerRect.top - state.y,
+      lastX: state.x,
+      lastY: state.y,
       lastTime: performance.now(),
       vx: 0,
       vy: 0,
       moved: false,
     };
 
-    setGrabbedLabId(lab.id);
-    setHoveredLab(lab);
+    setGrabbedId(item.id);
+    setHoveredItem(item);
   };
 
-  const handlePointerMove = (lab: Lab, e: React.PointerEvent<HTMLButtonElement>) => {
+  const handlePointerMove = (item: BubbleDescriptor, e: React.PointerEvent<HTMLButtonElement>) => {
     const drag = dragRef.current;
-    if (!drag || drag.labId !== lab.id || drag.pointerId !== e.pointerId) return;
+    if (!drag || drag.itemId !== item.id || drag.pointerId !== e.pointerId) return;
     const layer = layerRef.current;
-    const item = stateRef.current.find((b) => b.lab.id === lab.id);
-    if (!layer || !item) return;
+    const state = stateRef.current.find((b) => b.item.id === item.id);
+    if (!layer || !state) return;
 
     const travel = Math.hypot(e.clientX - drag.startClientX, e.clientY - drag.startClientY);
     if (travel > DRAG_THRESHOLD_PX) {
@@ -529,11 +596,11 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     const pad = ARENA_PAD;
     const nextX = Math.min(
       Math.max(e.clientX - layerRect.left - drag.offsetX, pad),
-      Math.max(pad, layerRect.width - pad - item.size),
+      Math.max(pad, layerRect.width - pad - state.size),
     );
     const nextY = Math.min(
       Math.max(e.clientY - layerRect.top - drag.offsetY, pad),
-      Math.max(pad, layerRect.height - pad - item.size),
+      Math.max(pad, layerRect.height - pad - state.size),
     );
 
     const now = performance.now();
@@ -547,20 +614,20 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     drag.lastY = nextY;
     drag.lastTime = now;
 
-    item.x = nextX;
-    item.y = nextY;
-    item.vx = drag.vx;
-    item.vy = drag.vy;
+    state.x = nextX;
+    state.y = nextY;
+    state.vx = drag.vx;
+    state.vy = drag.vy;
 
-    const el = bubbleElsRef.current[lab.id];
+    const el = bubbleElsRef.current[item.id];
     if (el) {
-      el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0)`;
+      el.style.transform = `translate3d(${state.x.toFixed(1)}px, ${state.y.toFixed(1)}px, 0)`;
     }
   };
 
-  const finishDrag = (lab: Lab, e: React.PointerEvent<HTMLButtonElement>) => {
+  const finishDrag = (item: BubbleDescriptor, e: React.PointerEvent<HTMLButtonElement>) => {
     const drag = dragRef.current;
-    if (!drag || drag.labId !== lab.id || drag.pointerId !== e.pointerId) return;
+    if (!drag || drag.itemId !== item.id || drag.pointerId !== e.pointerId) return;
 
     try {
       if (e.currentTarget.hasPointerCapture(e.pointerId)) {
@@ -570,54 +637,75 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
       // Ignore pour les événements synthétiques
     }
 
-    const item = stateRef.current.find((b) => b.lab.id === lab.id);
-    if (item) {
-      item.grabbed = false;
+    const state = stateRef.current.find((b) => b.item.id === item.id);
+    if (state) {
+      state.grabbed = false;
       if (drag.moved) {
         const rawSpeed = Math.hypot(drag.vx, drag.vy);
         if (rawSpeed > MAX_THROW_SPEED) {
           const factor = MAX_THROW_SPEED / rawSpeed;
-          item.vx = drag.vx * factor;
-          item.vy = drag.vy * factor;
+          state.vx = drag.vx * factor;
+          state.vy = drag.vy * factor;
         } else if (rawSpeed > 0.35) {
-          item.vx = drag.vx;
-          item.vy = drag.vy;
+          state.vx = drag.vx;
+          state.vy = drag.vy;
         } else {
-          // Déposée calmement : reprend doucement sa dérive naturelle
-          item.vx = item.lab.vx;
-          item.vy = item.lab.vy;
+          state.vx = state.item.vx;
+          state.vy = state.item.vy;
         }
-        suppressClickLabRef.current = lab.id;
+        suppressClickIdRef.current = item.id;
         window.setTimeout(() => {
-          if (suppressClickLabRef.current === lab.id) {
-            suppressClickLabRef.current = null;
+          if (suppressClickIdRef.current === item.id) {
+            suppressClickIdRef.current = null;
           }
         }, 120);
       } else {
-        item.vx = item.lab.vx;
-        item.vy = item.lab.vy;
+        state.vx = state.item.vx;
+        state.vy = state.item.vy;
       }
     }
 
     dragRef.current = null;
-    setGrabbedLabId(null);
+    setGrabbedId(null);
   };
 
-  const getLabMatchingModelCount = (labId: string) => {
-    const list = getModelsByLab(labId);
-    if (selectedCategory === 'all') return list.length;
-    return list.filter((m) => m.category === selectedCategory).length;
+  const handleOpenItem = (item: BubbleDescriptor) => {
+    if (item.kind === 'lab') {
+      const labId = item.id.slice('lab:'.length);
+      onNavigate({
+        view: 'lab',
+        labId,
+        initialCategory: selectedCategory === 'all' ? undefined : selectedCategory,
+      });
+    } else {
+      const agentId = item.id.slice('agent:'.length);
+      onNavigate({ view: 'agent', agentId });
+    }
   };
+
+  const activeCategoryLabel =
+    homeMode === 'models'
+      ? selectedCategory === 'all'
+        ? 'Toutes'
+        : CATEGORY_LABELS[selectedCategory]
+      : selectedAgentCategory === 'all'
+        ? 'Toutes'
+        : AGENT_CATEGORY_LABELS[selectedAgentCategory];
+
+  const isCategoryFiltered =
+    homeMode === 'models' ? selectedCategory !== 'all' : selectedAgentCategory !== 'all';
 
   return (
     <div className="flex-1 min-h-0 flex flex-col animate-surface-enter">
       {/* En-tête compact sur une ligne — Index Complet en haut à droite, filtres sous le texte */}
       <section className="px-gutter-lg md:px-gutter-xl pt-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
-        {/* Bouton Index Complet maintenu en haut à droite (même hauteur que sur 03 / Fiche modèle) */}
+        {/* Bouton Index Complet maintenu en haut à droite (adapté au mode actif) */}
         <div className="mb-gutter-sm flex items-center justify-end">
           <button
             type="button"
-            onClick={() => onNavigate({ view: 'index' })}
+            onClick={() =>
+              onNavigate(homeMode === 'models' ? { view: 'index' } : { view: 'agents-index' })
+            }
             className="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary dark:hover:bg-dark-tertiary whitespace-nowrap"
           >
             <span>Index Complet</span>
@@ -627,23 +715,62 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
 
         <div>
           <h1 className="font-display text-display-lg-mobile md:text-[38px] md:leading-[44px] lg:text-display-lg text-light-on-surface dark:text-dark-on-surface md:whitespace-nowrap mb-gutter-xs">
-            L&apos;écosystème IA par popularité
+            {homeMode === 'models'
+              ? "L'écosystème IA par popularité"
+              : 'Les agents & IDE IA par popularité'}
           </h1>
           <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-            La taille de chaque bulle reflète l&apos;adoption du laboratoire. Attrapez et lancez les bulles librement, ou cliquez pour explorer ses modèles.
+            {homeMode === 'models'
+              ? "La taille de chaque bulle reflète l'adoption du laboratoire. Attrapez et lancez les bulles librement, ou cliquez pour explorer ses modèles."
+              : "La taille de chaque bulle reflète l'adoption de l'outil (propriétaire & open source). Attrapez et lancez les bulles, ou cliquez pour ouvrir sa synthèse."}
           </p>
         </div>
 
-        {/* Boutons Labos (10/15/20/30) et filtre Catégorie placés sous le texte */}
+        {/* Bascule Modèles / Agents + Quantité (10/15/20/30) + Catégorie sous le texte */}
         <div className="mt-gutter-md flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
-          {/* 1. Nombre de bulles */}
+          {/* 0. Bascule Modèles / Agents */}
           <div
             role="group"
-            aria-label="Nombre d'entreprises affichées"
+            aria-label="Basculer entre Modèles et Agents"
+            className="inline-flex items-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-full p-0.5"
+          >
+            {(
+              [
+                { id: 'models', label: 'Modèles' },
+                { id: 'agents', label: 'Agents' },
+              ] as const
+            ).map((opt) => {
+              const active = homeMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChangeHomeMode(opt.id)}
+                  className={`px-3.5 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change ease-state-change ${
+                    active
+                      ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                      : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 1. Nombre de bulles (10 / 15 / 20 / 30) */}
+          <div
+            role="group"
+            aria-label={
+              homeMode === 'models'
+                ? "Nombre d'entreprises affichées"
+                : "Nombre d'agents affichés"
+            }
             className="inline-flex items-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-full p-0.5"
           >
             <span className="pl-gutter-sm pr-1.5 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase hidden sm:inline">
-              Labos
+              {homeMode === 'models' ? 'Labos' : 'Agents'}
             </span>
             {LIMIT_OPTIONS.map((count) => {
               const active = labLimit === count;
@@ -665,10 +792,10 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
             })}
           </div>
 
-          {/* 2. Filtre Catégorie */}
+          {/* 2. Filtre Catégorie (adapté au mode actif) */}
           <div
             className={`relative inline-flex items-center gap-1.5 border rounded-full px-gutter-md py-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest cursor-pointer hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ${
-              selectedCategory !== 'all'
+              isCategoryFiltered
                 ? 'border-light-secondary dark:border-dark-secondary'
                 : 'border-light-outline-variant dark:border-dark-outline-variant'
             }`}
@@ -677,7 +804,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
               Catégorie
             </span>
             <span className="inline-flex items-center gap-0.5 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface pointer-events-none">
-              <span>{selectedCategory === 'all' ? 'Toutes' : CATEGORY_LABELS[selectedCategory]}</span>
+              <span>{activeCategoryLabel}</span>
               <span
                 className="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
                 aria-hidden="true"
@@ -685,20 +812,37 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
                 expand_more
               </span>
             </span>
-            <select
-              id="home-category-filter"
-              aria-label="Filtrer par catégorie"
-              value={selectedCategory}
-              onChange={(e) => onChangeCategory(e.target.value as 'all' | ModelCategory)}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            >
-              <option value="all">Toutes</option>
-              {allCategories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {CATEGORY_LABELS[cat]}
-                </option>
-              ))}
-            </select>
+            {homeMode === 'models' ? (
+              <select
+                id="home-category-filter"
+                aria-label="Filtrer par catégorie de modèle"
+                value={selectedCategory}
+                onChange={(e) => onChangeCategory(e.target.value as 'all' | ModelCategory)}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              >
+                <option value="all">Toutes</option>
+                {allModelCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {CATEGORY_LABELS[cat]}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <select
+                id="home-category-filter"
+                aria-label="Filtrer par catégorie d'agent"
+                value={selectedAgentCategory}
+                onChange={(e) => onChangeAgentCategory(e.target.value as 'all' | AgentCategory)}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              >
+                <option value="all">Toutes</option>
+                {allAgentCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {AGENT_CATEGORY_LABELS[cat]}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         </div>
       </section>
@@ -706,7 +850,9 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
       {/* Champ cinétique ouvert — occupe exactement le reste du viewport sans scroll */}
       <section
         id="bubble-arena"
-        aria-label="Entreprises d'IA populaires"
+        aria-label={
+          homeMode === 'models' ? "Entreprises d'IA populaires" : 'Agents & IDE IA populaires'
+        }
         className="relative flex-1 min-h-[480px] md:min-h-0 overflow-hidden bg-light-surface dark:bg-dark-surface"
       >
         {/* Lignes de repère architecturales subtiles 1px */}
@@ -725,16 +871,20 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         </div>
 
         {/* Repère de filtre actif en haut à gauche si une catégorie est filtrée */}
-        {selectedCategory !== 'all' && (
+        {isCategoryFiltered && (
           <div className="absolute top-gutter-md left-gutter-lg z-30 inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
             <span>
-              {CATEGORY_LABELS[selectedCategory]} · {visibleLabs.length} laboratoire
-              {visibleLabs.length > 1 ? 's' : ''}
+              {activeCategoryLabel} · {visibleItems.length}{' '}
+              {homeMode === 'models'
+                ? `laboratoire${visibleItems.length > 1 ? 's' : ''}`
+                : `agent${visibleItems.length > 1 ? 's' : ''}`}
             </span>
             <button
               type="button"
-              onClick={() => onChangeCategory('all')}
+              onClick={() =>
+                homeMode === 'models' ? onChangeCategory('all') : onChangeAgentCategory('all')
+              }
               className="ml-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
               aria-label="Réinitialiser le filtre catégorie"
             >
@@ -744,59 +894,53 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         )}
 
         {/* Repère discret au survol en bas à droite de l'arène */}
-        {hoveredLab && (
+        {hoveredItem && (
           <div
             aria-live="polite"
             className="pointer-events-none absolute bottom-gutter-md right-gutter-lg z-30 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
           >
-            {hoveredLab.name} ·{' '}
-            {selectedCategory === 'all'
-              ? `${hoveredLab.categoriesSummary} · ${getLabMatchingModelCount(hoveredLab.id)} modèles`
-              : `${getLabMatchingModelCount(hoveredLab.id)} modèle${
-                  getLabMatchingModelCount(hoveredLab.id) > 1 ? 's' : ''
-                } ${CATEGORY_LABELS[selectedCategory]}`}
+            {hoveredItem.hoverSummary}
           </div>
         )}
 
         {/* Conteneur des bulles positionnées */}
         <div ref={layerRef} id="bubbles-layer" className="absolute inset-0 w-full h-full">
-          {visibleLabs.map((lab) => {
-            const basePx = getBaseBubblePx(lab, sizeScale);
+          {visibleItems.map((item) => {
+            const basePx = getBaseBubblePx(item.bubbleSize, sizeScale);
             const px = Math.round(basePx * BUBBLE_SIZE_BOOST);
-            const matchingCount = getLabMatchingModelCount(lab.id);
-            const isHovered = hoveredLab?.id === lab.id;
-            const isGrabbed = grabbedLabId === lab.id;
+            const isHovered = hoveredItem?.id === item.id;
+            const isGrabbed = grabbedId === item.id;
             const compactMeta = px < 92;
+            const rawId =
+              item.kind === 'lab'
+                ? item.id.slice('lab:'.length)
+                : item.id.slice('agent:'.length);
 
             return (
               <button
-                key={lab.id}
+                key={item.id}
                 ref={(el) => {
-                  bubbleElsRef.current[lab.id] = el;
+                  bubbleElsRef.current[item.id] = el;
                 }}
                 type="button"
-                onPointerDown={(e) => handlePointerDown(lab, e)}
-                onPointerMove={(e) => handlePointerMove(lab, e)}
-                onPointerUp={(e) => finishDrag(lab, e)}
-                onPointerCancel={(e) => finishDrag(lab, e)}
+                onPointerDown={(e) => handlePointerDown(item, e)}
+                onPointerMove={(e) => handlePointerMove(item, e)}
+                onPointerUp={(e) => finishDrag(item, e)}
+                onPointerCancel={(e) => finishDrag(item, e)}
                 onClick={(e) => {
-                  if (suppressClickLabRef.current === lab.id) {
+                  if (suppressClickIdRef.current === item.id) {
                     e.preventDefault();
-                    suppressClickLabRef.current = null;
+                    suppressClickIdRef.current = null;
                     return;
                   }
-                  onNavigate({
-                    view: 'lab',
-                    labId: lab.id,
-                    initialCategory: selectedCategory === 'all' ? undefined : selectedCategory,
-                  });
+                  handleOpenItem(item);
                 }}
-                onMouseEnter={() => setLabFrozen(lab.id, true)}
-                onMouseLeave={() => setLabFrozen(lab.id, false)}
-                onFocus={() => setLabFrozen(lab.id, true)}
-                onBlur={() => setLabFrozen(lab.id, false)}
+                onMouseEnter={() => setItemFrozen(item.id, true)}
+                onMouseLeave={() => setItemFrozen(item.id, false)}
+                onFocus={() => setItemFrozen(item.id, true)}
+                onBlur={() => setItemFrozen(item.id, false)}
                 style={{ width: `${px}px`, height: `${px}px` }}
-                aria-label={`${lab.name} — Popularité ${lab.popularity}/100 — ${matchingCount} modèles`}
+                aria-label={item.ariaLabel}
                 className={`bubble-node absolute top-0 left-0 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border flex flex-col items-center justify-center text-light-on-surface dark:text-dark-on-surface select-none focus-visible:outline-none ${
                   isGrabbed
                     ? 'is-grabbed z-30 cursor-grabbing border-light-secondary dark:border-dark-secondary shadow-[0_12px_28px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.55)]'
@@ -807,15 +951,19 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
               >
                 <div className="bubble-main flex flex-col items-center justify-center pointer-events-none px-1 text-center max-w-[96%]">
                   <div className="text-light-on-surface dark:text-dark-on-surface flex items-center justify-center leading-none">
-                    <LabLogo labId={lab.id} className={getIconSizeClass(basePx)} />
+                    {item.kind === 'lab' ? (
+                      <LabLogo labId={rawId} className={getIconSizeClass(basePx)} />
+                    ) : (
+                      <AgentLogo agentId={rawId} className={getIconSizeClass(basePx)} />
+                    )}
                   </div>
                   <span
                     className={`font-label text-light-on-surface dark:text-dark-on-surface mt-1.5 leading-tight whitespace-nowrap max-w-full overflow-hidden text-ellipsis ${getLabelClass(
                       px,
-                      lab.name.length,
+                      item.name.length,
                     )}`}
                   >
-                    {lab.name}
+                    {item.name}
                   </span>
                 </div>
                 <span
@@ -823,9 +971,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
                     compactMeta ? 'bottom-1.5 text-[9px]' : 'bottom-3 text-mono-sm'
                   }`}
                 >
-                  {selectedCategory === 'all'
-                    ? `${lab.popularity}/100`
-                    : `${matchingCount} ${selectedCategory}`}
+                  {item.metaText}
                 </span>
               </button>
             );

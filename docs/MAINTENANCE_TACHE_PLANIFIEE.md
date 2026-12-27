@@ -31,6 +31,7 @@ Ce document résume **tout ce qu'une tâche planifiée (agent automatique ou cro
 | Ajouter / mettre à jour un modèle Microsoft, NVIDIA, Amazon, IBM, AI21 | `src/data/models/enterprise_labs.ts` |
 | Ajouter / mettre à jour un modèle Midjourney, BFL, Runway, Stability, Kling, Suno, Luma | `src/data/models/creative_labs.ts` |
 | Ajouter un **nouveau laboratoire** | 1. `src/data/labs.ts` (trié par `popularity` décroissant)<br>2. `src/components/LabLogo.tsx` (logo SVG officiel depuis `@lobehub/icons-static-svg`)<br>3. Nouveau fichier `src/data/models/<labId>.ts` + import dans `src/data/models.ts` + import dans `scripts/validate-catalog.mjs` |
+| Ajouter / mettre à jour un **Agent ou IDE IA** (onglet `Agents`) | 1. `src/data/agents/ide_and_extensions.ts` (`IDE IA`, `Extension IDE`)<br>2. `src/data/agents/cli_agents.ts` (`Agent CLI`)<br>3. `src/data/agents/autonomous_and_builders.ts` (`Agent autonome`, `App Builder`)<br>4. Logo officiel dans `src/components/AgentLogo.tsx` si nouvel agent |
 | Mettre à jour les modèles par défaut du comparateur | `src/App.tsx` et `src/views/CompareView.tsx` |
 
 ---
@@ -145,8 +146,9 @@ Les logos proviennent du package `@lobehub/icons-static-svg` :
 - **MiniMax** : `https://www.minimax.io/platform/document` · `https://huggingface.co/MiniMaxAI`
 - **Baidu ERNIE** : `https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html` · `https://huggingface.co/baidu`
 - **IBM Granite** : `https://www.ibm.com/granite/docs/` · `https://huggingface.co/ibm-granite`
-- **AI21 Labs** : `https://docs.ai21.com/docs/jamba-models` · `https://huggingface.co/ai21labs`
+- **AI21 Labs** : `https://docs.ai21.com/docs/jamba-foundation-models` · `https://huggingface.co/ai21labs`
 - **Midjourney / Runway / Stability / Kling / Suno / Luma / 01.AI** : pages officielles listées dans `src/data/labs.ts`.
+- **Agents & IDE IA** : pages officielles et dépôts GitHub listés dans `src/data/agents/*.ts` (`Cursor`, `Claude Code`, `Antigravity`, `GitHub Copilot`, `Codex`, `Windsurf`, `Cline`, `Gemini CLI`, `OpenCode`, `Hermes Agent`, `OpenClaw`, `Devin`, `Lovable`, `v0`, `Roo Code`, `Kiro`, `Manus`, `Replit Agent`, `OpenHands`, `Trae`, `Kilo Code`, `Goose`, `Amp`, `JetBrains Junie`, `Mistral Vibe`, `Qwen Code`, `Aider`, `Bolt.new`, `Qoder`, `Zencoder`).
 - **Recoupement tarifs & benchmarks** : Artificial Analysis (`artificialanalysis.ai`), OpenRouter (`openrouter.ai/models`), LMSYS Chatbot Arena.
 
 ---
@@ -160,9 +162,10 @@ npm run validate && npm run build
 ```
 
 `npm run validate` vérifie automatiquement :
-- L'absence de doublons d'IDs sur les laboratoires et les modèles ;
+- L'absence de doublons d'IDs sur les laboratoires, les modèles et les agents ;
 - L'ordre décroissant de `popularity` dans `src/data/labs.ts` ;
-- La validité des `category`, `lifecycle`, `releaseDate` (`YYYY-MM`) et `officialUrl` (`https://...`) ;
+- La validité des `category`, `lifecycle`, `releaseDate` (`YYYY-MM`), `country`/`countryFlag` et `officialUrl` (`https://...`) ;
 - La présence obligatoire de `huggingFaceUrl`, `parametersDisplay` et `parametersB` sur **100 %** des modèles `openWeights: true` ;
+- La présence obligatoire de `githubUrl` sur **100 %** des agents `openSource: true`, de 6 capacités valides, des 4 champs d'extensibilité (`MCP`, `Skills/Plugins`, `Hooks/Rules`, `Automations/Cron`), et la validité des liens croisés `featuredModelIds` (vers `MODELS`) et `peerIds` ;
 - L'intégrité de tous les `peerIds` (exactement 2 IDs valides) et `successorId` ;
 - Qu'aucun laboratoire dans `labs.ts` n'est vide.

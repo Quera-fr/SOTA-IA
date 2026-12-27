@@ -7,18 +7,36 @@ import {
   MODELS,
   MODELS_BY_ID,
 } from './data/models';
+import { AGENT_CATEGORY_LABELS, AGENTS, AGENTS_BY_ID } from './data/agents';
 import { LayoutShell } from './components/LayoutShell';
 import { HomeBubblesView } from './views/HomeBubblesView';
 import { LabCatalogView } from './views/LabCatalogView';
 import { ModelDetailView } from './views/ModelDetailView';
 import { FullIndexView } from './views/FullIndexView';
 import { CompareView } from './views/CompareView';
-import type { LabLimit, ModelCategory, Route } from './types';
+import { AgentDetailView } from './views/AgentDetailView';
+import { AgentsIndexView } from './views/AgentsIndexView';
+import type { AgentCategory, HomeMode, LabLimit, ModelCategory, Route } from './types';
 
 const ALL_CATEGORIES = new Set<string>(getAllCategories());
 
 function parseRouteFromLocation(): Route {
   const { pathname, search } = window.location;
+
+  if (pathname === '/agents') {
+    return { view: 'home', mode: 'agents' };
+  }
+
+  if (pathname === '/agents/index') {
+    return { view: 'agents-index' };
+  }
+
+  if (pathname.startsWith('/agent/')) {
+    const agentId = decodeURIComponent(pathname.slice('/agent/'.length));
+    if (AGENTS_BY_ID[agentId]) {
+      return { view: 'agent', agentId };
+    }
+  }
 
   if (pathname.startsWith('/lab/')) {
     const labId = decodeURIComponent(pathname.slice('/lab/'.length));
@@ -52,13 +70,13 @@ function parseRouteFromLocation(): Route {
     return { view: 'compare', modelIds };
   }
 
-  return { view: 'home' };
+  return { view: 'home', mode: 'models' };
 }
 
 function routeToUrl(route: Route): string {
   switch (route.view) {
     case 'home':
-      return '/';
+      return route.mode === 'agents' ? '/agents' : '/';
     case 'lab':
       return route.initialCategory
         ? `/lab/${encodeURIComponent(route.labId)}?cat=${encodeURIComponent(route.initialCategory)}`
@@ -69,12 +87,21 @@ function routeToUrl(route: Route): string {
       return '/index';
     case 'compare':
       return `/compare?models=${encodeURIComponent(route.modelIds.join(','))}`;
+    case 'agent':
+      return `/agent/${encodeURIComponent(route.agentId)}`;
+    case 'agents-index':
+      return '/agents/index';
   }
 }
 
 export const App: React.FC = () => {
   const [route, setRoute] = useState<Route>(() => parseRouteFromLocation());
+  const [homeMode, setHomeMode] = useState<HomeMode>(() => {
+    const initial = parseRouteFromLocation();
+    return initial.view === 'home' && initial.mode === 'agents' ? 'agents' : 'models';
+  });
   const [homeCategory, setHomeCategory] = useState<'all' | ModelCategory>('all');
+  const [homeAgentCategory, setHomeAgentCategory] = useState<'all' | AgentCategory>('all');
   const [labLimit, setLabLimit] = useState<LabLimit>(() => {
     try {
       const saved = Number(window.localStorage.getItem('index-ia-lab-limit'));
@@ -120,7 +147,11 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(parseRouteFromLocation());
+      const parsed = parseRouteFromLocation();
+      setRoute(parsed);
+      if (parsed.view === 'home' && parsed.mode) {
+        setHomeMode(parsed.mode);
+      }
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
     window.addEventListener('popstate', onPopState);
@@ -128,12 +159,24 @@ export const App: React.FC = () => {
   }, []);
 
   const navigate = useCallback((nextRoute: Route) => {
+    if (nextRoute.view === 'home' && nextRoute.mode) {
+      setHomeMode(nextRoute.mode);
+    }
     const targetUrl = routeToUrl(nextRoute);
     if (window.location.pathname + window.location.search !== targetUrl) {
       window.history.pushState(null, '', targetUrl);
     }
     setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const handleChangeHomeMode = useCallback((mode: HomeMode) => {
+    setHomeMode(mode);
+    const targetUrl = mode === 'agents' ? '/agents' : '/';
+    if (window.location.pathname !== targetUrl) {
+      window.history.replaceState(null, '', targetUrl);
+    }
+    setRoute({ view: 'home', mode });
   }, []);
 
   const updateCompareUrl = useCallback((ids: string[]) => {
@@ -144,7 +187,10 @@ export const App: React.FC = () => {
   useEffect(() => {
     switch (route.view) {
       case 'home':
-        document.title = 'Index IA — Comparatif des modèles du marché';
+        document.title =
+          homeMode === 'agents'
+            ? 'Index IA — Comparatif des agents & IDE IA du marché'
+            : 'Index IA — Comparatif des modèles du marché';
         break;
       case 'lab': {
         const lab = LABS_BY_ID[route.labId];
@@ -162,8 +208,16 @@ export const App: React.FC = () => {
       case 'compare':
         document.title = 'Comparateur technique · Index IA';
         break;
+      case 'agent': {
+        const agent = AGENTS_BY_ID[route.agentId];
+        document.title = `${agent?.name ?? 'Agent'} — Fiche Agent · Index IA`;
+        break;
+      }
+      case 'agents-index':
+        document.title = `Index complet Agents (${AGENTS.length} outils) · Index IA`;
+        break;
     }
-  }, [route]);
+  }, [route, homeMode]);
 
   const toggleDarkMode = () => setDarkMode((d) => !d);
 
@@ -175,7 +229,7 @@ export const App: React.FC = () => {
         metaLeft={lab.name}
         metaRight={`${lab.popularity} / 100`}
         rightActionLabel="← Bulles"
-        rightActionRoute={{ view: 'home' }}
+        rightActionRoute={{ view: 'home', mode: 'models' }}
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
         onNavigate={navigate}
@@ -215,7 +269,7 @@ export const App: React.FC = () => {
         metaLeft={`${LABS.length} laboratoires`}
         metaRight={`${MODELS.length} modèles`}
         rightActionLabel="← Bulles"
-        rightActionRoute={{ view: 'home' }}
+        rightActionRoute={{ view: 'home', mode: 'models' }}
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
         onNavigate={navigate}
@@ -246,6 +300,79 @@ export const App: React.FC = () => {
     );
   }
 
+  if (route.view === 'agent') {
+    const agent = AGENTS_BY_ID[route.agentId] ?? AGENTS[0];
+    return (
+      <LayoutShell
+        sectionLabel="02 / Fiche agent & IDE"
+        metaLeft={`${agent.name} · ${agent.category}`}
+        metaRight={`${agent.popularity} / 100`}
+        rightActionLabel="← Bulles"
+        rightActionRoute={{ view: 'home', mode: 'agents' }}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+        onNavigate={navigate}
+      >
+        <AgentDetailView agent={agent} onNavigate={navigate} />
+      </LayoutShell>
+    );
+  }
+
+  if (route.view === 'agents-index') {
+    const openCount = AGENTS.filter((a) => a.sovereignty.openSource).length;
+    return (
+      <LayoutShell
+        sectionLabel="04 / Index complet Agents"
+        metaLeft={`${AGENTS.length} agents & IDE`}
+        metaRight={`${openCount} Open Source`}
+        rightActionLabel="← Bulles"
+        rightActionRoute={{ view: 'home', mode: 'agents' }}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+        onNavigate={navigate}
+      >
+        <AgentsIndexView onNavigate={navigate} />
+      </LayoutShell>
+    );
+  }
+
+  if (homeMode === 'agents') {
+    const matchingAgents =
+      homeAgentCategory === 'all'
+        ? AGENTS
+        : AGENTS.filter((a) => a.category === homeAgentCategory);
+    const displayedAgentsCount = Math.min(labLimit, matchingAgents.length);
+    const openCount = matchingAgents.filter((a) => a.sovereignty.openSource).length;
+
+    return (
+      <LayoutShell
+        sectionLabel="01 / Galerie cinétique · Agents"
+        metaLeft={
+          homeAgentCategory === 'all'
+            ? `${displayedAgentsCount} / ${AGENTS.length} agents & IDE`
+            : `${displayedAgentsCount} outils · ${AGENT_CATEGORY_LABELS[homeAgentCategory]}`
+        }
+        metaRight={`${openCount} Open Source`}
+        fitViewport
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+        onNavigate={navigate}
+      >
+        <HomeBubblesView
+          homeMode="agents"
+          labLimit={labLimit}
+          selectedCategory={homeCategory}
+          selectedAgentCategory={homeAgentCategory}
+          onChangeHomeMode={handleChangeHomeMode}
+          onChangeLabLimit={handleChangeLabLimit}
+          onChangeCategory={setHomeCategory}
+          onChangeAgentCategory={setHomeAgentCategory}
+          onNavigate={navigate}
+        />
+      </LayoutShell>
+    );
+  }
+
   const matchingHomeLabs =
     homeCategory === 'all'
       ? LABS
@@ -271,10 +398,14 @@ export const App: React.FC = () => {
       onNavigate={navigate}
     >
       <HomeBubblesView
+        homeMode="models"
         labLimit={labLimit}
         selectedCategory={homeCategory}
+        selectedAgentCategory={homeAgentCategory}
+        onChangeHomeMode={handleChangeHomeMode}
         onChangeLabLimit={handleChangeLabLimit}
         onChangeCategory={setHomeCategory}
+        onChangeAgentCategory={setHomeAgentCategory}
         onNavigate={navigate}
       />
     </LayoutShell>

@@ -13,6 +13,9 @@ import { PERPLEXITY_MODELS } from '../src/data/models/perplexity.ts';
 import { ASIA_LABS_MODELS } from '../src/data/models/asia_labs.ts';
 import { ENTERPRISE_LABS_MODELS } from '../src/data/models/enterprise_labs.ts';
 import { CREATIVE_LABS_MODELS } from '../src/data/models/creative_labs.ts';
+import { IDE_AND_EXTENSION_AGENTS } from '../src/data/agents/ide_and_extensions.ts';
+import { CLI_AGENTS } from '../src/data/agents/cli_agents.ts';
+import { AUTONOMOUS_AND_BUILDER_AGENTS } from '../src/data/agents/autonomous_and_builders.ts';
 
 const VALID_CATEGORIES = new Set([
   'LLM',
@@ -26,6 +29,26 @@ const VALID_CATEGORIES = new Set([
   'Vidéo',
   'Edge',
 ]);
+
+const VALID_AGENT_CATEGORIES = new Set([
+  'IDE IA',
+  'Agent CLI',
+  'Extension IDE',
+  'Agent autonome',
+  'App Builder',
+]);
+
+const VALID_CAPABILITY_KEYS = new Set([
+  'webBrowsing',
+  'pcControl',
+  'screenVideoAnalysis',
+  'terminalExecution',
+  'multiAgent',
+  'backgroundCloud',
+]);
+
+const VALID_CAPABILITY_SUPPORT = new Set(['native', 'partial', 'none']);
+const VALID_MODEL_FREEDOMS = new Set(['Multi-modèles', 'Éditeur dédié', 'BYOK / Agnostique']);
 
 const VALID_LIFECYCLES = new Set(['sota', 'legacy', 'deprecated']);
 const DATE_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -149,6 +172,93 @@ for (const m of ALL_MODELS) {
 for (const lab of LABS) {
   if (!perLabCount[lab.id]) {
     errors.push(`Laboratoire sans aucun modèle : ${lab.id}`);
+  }
+}
+
+// 4. Vérification du catalogue Agents & IDE IA
+const ALL_AGENTS = [
+  ...IDE_AND_EXTENSION_AGENTS,
+  ...CLI_AGENTS,
+  ...AUTONOMOUS_AND_BUILDER_AGENTS,
+];
+
+const agentsById = new Map();
+stats.agents = ALL_AGENTS.length;
+stats.openSourceAgents = 0;
+stats.localAgents = 0;
+
+for (const a of ALL_AGENTS) {
+  if (agentsById.has(a.id)) {
+    errors.push(`Agent dupliqué : ${a.id}`);
+  }
+  agentsById.set(a.id, a);
+
+  if (!VALID_AGENT_CATEGORIES.has(a.category)) {
+    errors.push(`Catégorie agent invalide pour ${a.id} : ${a.category}`);
+  }
+  if (!VALID_MODEL_FREEDOMS.has(a.modelFreedom)) {
+    errors.push(`modelFreedom invalide pour ${a.id} : ${a.modelFreedom}`);
+  }
+  if (!a.country || !a.countryFlag) {
+    errors.push(`Pays ou drapeau manquant pour l'agent ${a.id}`);
+  }
+  if (!a.officialUrl?.startsWith('https://')) {
+    errors.push(`officialUrl manquant ou invalide pour l'agent ${a.id}`);
+  }
+  if (a.sovereignty?.openSource) {
+    stats.openSourceAgents++;
+    if (!a.githubUrl?.startsWith('https://github.com/')) {
+      errors.push(`githubUrl manquant ou invalide pour l'agent open source ${a.id}`);
+    }
+  }
+  if (a.sovereignty?.localModels) {
+    stats.localAgents++;
+  }
+  if (!Array.isArray(a.featuredModelIds) || a.featuredModelIds.length === 0) {
+    errors.push(`featuredModelIds vide pour l'agent ${a.id}`);
+  } else {
+    for (const modelId of a.featuredModelIds) {
+      if (!modelsById.has(modelId)) {
+        errors.push(`featuredModelId introuvable pour l'agent ${a.id} -> ${modelId}`);
+      }
+    }
+  }
+  if (!Array.isArray(a.capabilities) || a.capabilities.length !== 6) {
+    errors.push(`capabilities doit contenir exactement 6 entrées pour l'agent ${a.id}`);
+  } else {
+    const seenKeys = new Set();
+    for (const cap of a.capabilities) {
+      if (!VALID_CAPABILITY_KEYS.has(cap.key)) {
+        errors.push(`Clé de capacité invalide pour ${a.id} : ${cap.key}`);
+      }
+      if (seenKeys.has(cap.key)) {
+        errors.push(`Clé de capacité dupliquée pour ${a.id} : ${cap.key}`);
+      }
+      seenKeys.add(cap.key);
+      if (!VALID_CAPABILITY_SUPPORT.has(cap.support)) {
+        errors.push(`Support de capacité invalide pour ${a.id}.${cap.key} : ${cap.support}`);
+      }
+    }
+  }
+  for (const extKey of ['mcp', 'skillsPlugins', 'hooksRules', 'automationsCron']) {
+    if (!VALID_CAPABILITY_SUPPORT.has(a.extensibility?.[extKey])) {
+      errors.push(`Extensibilité invalide pour ${a.id}.${extKey}`);
+    }
+  }
+}
+
+for (const a of ALL_AGENTS) {
+  if (!Array.isArray(a.peerIds) || a.peerIds.length !== 2) {
+    errors.push(`peerIds doit contenir exactement 2 IDs pour l'agent ${a.id}`);
+  } else {
+    for (const peerId of a.peerIds) {
+      if (!agentsById.has(peerId)) {
+        errors.push(`peerId introuvable pour l'agent ${a.id} -> ${peerId}`);
+      }
+      if (peerId === a.id) {
+        errors.push(`peerId auto-référent sur l'agent ${a.id}`);
+      }
+    }
   }
 }
 

@@ -7,6 +7,7 @@ import {
   isSubduedModel,
   MODELS,
 } from '../data/models';
+import { AGENTS } from '../data/agents';
 import { LabLogo } from '../components/LabLogo';
 import {
   formatReleaseDate,
@@ -204,7 +205,17 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             <span>Retour aux bulles</span>
           </button>
 
-          <div className="flex items-center gap-gutter-sm">
+          <div className="flex flex-wrap items-center gap-gutter-sm">
+            <button
+              type="button"
+              onClick={() => onNavigate({ view: 'agents-index' })}
+              className="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary"
+            >
+              <span>Index Agents ({AGENTS.length})</span>
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                arrow_forward
+              </span>
+            </button>
             {compareSelection.length > 0 && (
               <button
                 type="button"

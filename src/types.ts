@@ -19,6 +19,89 @@ export type ModelLifecycle = 'sota' | 'legacy' | 'deprecated';
 
 export type LabLimit = 10 | 15 | 20 | 30;
 
+export type HomeMode = 'models' | 'agents';
+
+export type AgentCategory =
+  | 'IDE IA'
+  | 'Agent CLI'
+  | 'Extension IDE'
+  | 'Agent autonome'
+  | 'App Builder';
+
+export type CapabilitySupport = 'native' | 'partial' | 'none';
+
+export type AgentCapabilityKey =
+  | 'webBrowsing'
+  | 'pcControl'
+  | 'screenVideoAnalysis'
+  | 'terminalExecution'
+  | 'multiAgent'
+  | 'backgroundCloud';
+
+export interface AgentCapabilityItem {
+  key: AgentCapabilityKey;
+  label: string;
+  support: CapabilitySupport;
+  detail: string;
+}
+
+export interface AgentExtensibility {
+  mcp: CapabilitySupport;
+  skillsPlugins: CapabilitySupport;
+  hooksRules: CapabilitySupport;
+  automationsCron: CapabilitySupport;
+  rulesFiles: string;
+}
+
+export interface AgentContextMemory {
+  windowDisplay: string;
+  autoCompaction: boolean;
+  persistentMemory: boolean;
+  codebaseIndexing: boolean;
+  summary: string;
+}
+
+export interface AgentSovereignty {
+  openSource: boolean;
+  license: string;
+  byok: boolean;
+  localModels: boolean;
+  zeroDataRetention: boolean;
+  deploymentModes: string[];
+}
+
+export interface AIAgent {
+  id: string;
+  name: string;
+  vendor: string;
+  popularity: number;
+  bubbleSize: number;
+  category: AgentCategory;
+  country: string;
+  countryFlag: string;
+  headquarters: string;
+  officialUrl: string;
+  githubUrl?: string;
+  description: string;
+  defaultModelSummary: string;
+  featuredModelIds: string[];
+  modelFreedom: 'Multi-modèles' | 'Éditeur dédié' | 'BYOK / Agnostique';
+  pricingSummary: string;
+  freeTier: boolean;
+  pricingPlans: AccessPlan[];
+  trendingSkills: string[];
+  contextMemory: AgentContextMemory;
+  capabilities: AgentCapabilityItem[];
+  extensibility: AgentExtensibility;
+  sovereignty: AgentSovereignty;
+  platforms: string[];
+  peerIds: [string, string];
+  initialX: number;
+  initialY: number;
+  vx: number;
+  vy: number;
+}
+
 export interface Lab {
   id: string;
   name: string;
@@ -97,8 +180,10 @@ export interface AIModel {
 }
 
 export type Route =
-  | { view: 'home' }
+  | { view: 'home'; mode?: HomeMode }
   | { view: 'lab'; labId: string; initialCategory?: ModelCategory }
   | { view: 'model'; modelId: string }
   | { view: 'index' }
-  | { view: 'compare'; modelIds: string[] };
+  | { view: 'compare'; modelIds: string[] }
+  | { view: 'agent'; agentId: string }
+  | { view: 'agents-index' };
