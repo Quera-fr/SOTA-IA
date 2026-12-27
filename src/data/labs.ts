@@ -15,8 +15,10 @@ export const LABS: Lab[] = [
     description:
       'Modèles généralistes, raisonnement avancé, vision, génération vidéo, open weights (gpt-oss) et synthèse vocale temps réel.',
     headquarters: 'San Francisco, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://openai.com',
-    modelsDocUrl: 'https://platform.openai.com/docs/models',
+    modelsDocUrl: 'https://developers.openai.com/api/docs/models',
     huggingFaceOrgUrl: 'https://huggingface.co/openai',
     initialX: 340,
     initialY: 180,
@@ -32,8 +34,10 @@ export const LABS: Lab[] = [
     description:
       'Famille Claude orientée fiabilité, ingénierie logicielle agentique, réflexion adaptative et contextes longs jusqu’à 1M de tokens.',
     headquarters: 'San Francisco, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://www.anthropic.com',
-    modelsDocUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    modelsDocUrl: 'https://platform.claude.com/docs/en/models/overview',
     initialX: 620,
     initialY: 140,
     vx: -0.24,
@@ -48,8 +52,10 @@ export const LABS: Lab[] = [
     description:
       'Architectures Gemini multimodales natives, modèles ouverts Gemma, génération vidéo Veo, images Imagen et audio Lyria.',
     headquarters: 'Londres & Mountain View',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://deepmind.google',
-    modelsDocUrl: 'https://ai.google.dev/gemini-api/docs/models',
+    modelsDocUrl: 'https://aistudio.google.com/docs/models',
     huggingFaceOrgUrl: 'https://huggingface.co/google',
     initialX: 840,
     initialY: 260,
@@ -65,6 +71,8 @@ export const LABS: Lab[] = [
     description:
       'Gamme Llama en poids ouverts (de Llama 1 aux architectures MoE multimodales Llama 4) pour l’auto-hébergement et le fine-tuning.',
     headquarters: 'Menlo Park, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://ai.meta.com/llama/',
     modelsDocUrl: 'https://www.llama.com/docs/overview/',
     huggingFaceOrgUrl: 'https://huggingface.co/meta-llama',
@@ -82,8 +90,10 @@ export const LABS: Lab[] = [
     description:
       'Modèles Grok entraînés sur clusters haute densité, orientés raisonnement multi-agents, code et veille temps réel.',
     headquarters: 'Palo Alto, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://x.ai',
-    modelsDocUrl: 'https://docs.x.ai/docs/models',
+    modelsDocUrl: 'https://docs.grok.com/developers/models',
     huggingFaceOrgUrl: 'https://huggingface.co/xai-org',
     initialX: 520,
     initialY: 360,
@@ -99,6 +109,8 @@ export const LABS: Lab[] = [
     description:
       'Écosystème open source de référence (Qwen 2.5, QwQ, Qwen 3, Qwen 3.5 & Qwen 4) couvrant texte, code, multimodal, audio et embeddings.',
     headquarters: 'Hangzhou, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://qwenlm.github.io',
     modelsDocUrl: 'https://qwen.readthedocs.io/en/latest/',
     huggingFaceOrgUrl: 'https://huggingface.co/Qwen',
@@ -116,8 +128,10 @@ export const LABS: Lab[] = [
     description:
       'Laboratoire européen spécialisé dans les modèles MoE efficients, le code, l’OCR documentaire, la voix (Voxtral) et l’edge.',
     headquarters: 'Paris, France',
+    country: 'France',
+    countryFlag: '🇫🇷',
     website: 'https://mistral.ai',
-    modelsDocUrl: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+    modelsDocUrl: 'https://docs.mistral.ai/models/',
     huggingFaceOrgUrl: 'https://huggingface.co/mistralai',
     initialX: 740,
     initialY: 470,
@@ -133,6 +147,8 @@ export const LABS: Lab[] = [
     description:
       'Architectures Mixture-of-Experts open weights sous licence MIT à très faible coût d’inférence et raisonnement de pointe.',
     headquarters: 'Hangzhou, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://www.deepseek.com',
     modelsDocUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
     huggingFaceOrgUrl: 'https://huggingface.co/deepseek-ai',
@@ -150,8 +166,10 @@ export const LABS: Lab[] = [
     description:
       'Synthèse vocale expressive multilingue (v4/v3), agents vocaux temps réel, transcription Scribe et génération musicale.',
     headquarters: 'New York & Londres',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://elevenlabs.io',
-    modelsDocUrl: 'https://elevenlabs.io/docs/models',
+    modelsDocUrl: 'https://elevenlabs.io/docs/overview/models',
     initialX: 380,
     initialY: 500,
     vx: 0.24,
@@ -166,8 +184,10 @@ export const LABS: Lab[] = [
     description:
       'Gamme Sonar connectée au web temps réel avec recherche approfondie (Deep Research), citations structurées et modèle ouvert R1-1776.',
     headquarters: 'San Francisco, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://www.perplexity.ai',
-    modelsDocUrl: 'https://docs.perplexity.ai/models/model-cards',
+    modelsDocUrl: 'https://docs.perplexity.ai/docs/agent-api/models',
     huggingFaceOrgUrl: 'https://huggingface.co/perplexity-ai',
     initialX: 150,
     initialY: 140,
@@ -185,6 +205,8 @@ export const LABS: Lab[] = [
     description:
       'Laboratoire indépendant de référence pour la synthèse d’images esthétiques, photoréalistes et la direction artistique (v7 / v8).',
     headquarters: 'San Francisco, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://www.midjourney.com',
     modelsDocUrl: 'https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version',
     initialX: 500,
@@ -201,6 +223,8 @@ export const LABS: Lab[] = [
     description:
       'Division recherche IA de ByteDance derrière Doubao, Seed-Thinking, UI-TARS et les modèles vidéo audiovisuels Seedance.',
     headquarters: 'Pékin & Singapour',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://seed.bytedance.com',
     modelsDocUrl: 'https://seed.bytedance.com/en/special/seed_models',
     huggingFaceOrgUrl: 'https://huggingface.co/ByteDance-Seed',
@@ -218,6 +242,8 @@ export const LABS: Lab[] = [
     description:
       'Gamme open source Phi (MIT) de petits modèles denses à fort raisonnement conçus pour l’edge, le mobile et l’entreprise.',
     headquarters: 'Redmond, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://azure.microsoft.com/en-us/products/phi',
     modelsDocUrl: 'https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/models-featured',
     huggingFaceOrgUrl: 'https://huggingface.co/microsoft',
@@ -235,6 +261,8 @@ export const LABS: Lab[] = [
     description:
       'Modèles ouverts Nemotron (hybrides Mamba/Transformer MoE), modèles du monde physique Cosmos et ASR haute vitesse Parakeet.',
     headquarters: 'Santa Clara, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://build.nvidia.com',
     modelsDocUrl: 'https://build.nvidia.com/explore/discover',
     huggingFaceOrgUrl: 'https://huggingface.co/nvidia',
@@ -252,6 +280,8 @@ export const LABS: Lab[] = [
     description:
       'Modèles d’entreprise Command A (texte & vision), embeddings multimodaux Embed 4 et Rerank pour la recherche augmentée privée.',
     headquarters: 'Toronto, Canada',
+    country: 'Canada',
+    countryFlag: '🇨🇦',
     website: 'https://cohere.com',
     modelsDocUrl: 'https://docs.cohere.com/docs/models',
     huggingFaceOrgUrl: 'https://huggingface.co/CohereLabs',
@@ -271,6 +301,8 @@ export const LABS: Lab[] = [
     description:
       'Créateur de Kimi K2 (MoE 1 trillion de paramètres en poids ouverts) spécialisé dans les agents autonomes, le code et les longs contextes.',
     headquarters: 'Pékin, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://www.moonshot.ai',
     modelsDocUrl: 'https://platform.moonshot.ai/docs/overview',
     huggingFaceOrgUrl: 'https://huggingface.co/moonshotai',
@@ -288,6 +320,8 @@ export const LABS: Lab[] = [
     description:
       'Éditeur de la famille open weights GLM-4.5 / GLM-4.7 orientée code et agents, ainsi que des modèles vidéo CogVideoX.',
     headquarters: 'Pékin, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://z.ai',
     modelsDocUrl: 'https://docs.z.ai/guides/overview/concept-param',
     huggingFaceOrgUrl: 'https://huggingface.co/zai-org',
@@ -305,6 +339,8 @@ export const LABS: Lab[] = [
     description:
       'Fondateurs de Latent Diffusion créant la gamme FLUX (FLUX.1 & FLUX.2) pour la génération et l’édition d’images haute fidélité.',
     headquarters: 'Fribourg, Allemagne',
+    country: 'Allemagne',
+    countryFlag: '🇩🇪',
     website: 'https://bfl.ai',
     modelsDocUrl: 'https://docs.bfl.ai/',
     huggingFaceOrgUrl: 'https://huggingface.co/black-forest-labs',
@@ -322,6 +358,8 @@ export const LABS: Lab[] = [
     description:
       'Pionnier de la vidéo générative cinématographique avec Gen-4 et Gen-4.5 centrés sur la cohérence de scène et de personnages.',
     headquarters: 'New York, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://runwayml.com',
     modelsDocUrl: 'https://docs.dev.runwayml.com/',
     initialX: 600,
@@ -338,6 +376,8 @@ export const LABS: Lab[] = [
     description:
       'Gamme de modèles de fondation AWS (Nova Premier, Pro, Lite, Micro, Canvas et Reel) intégrés nativement dans Amazon Bedrock.',
     headquarters: 'Seattle, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://aws.amazon.com/ai/generative-ai/nova/',
     modelsDocUrl: 'https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html',
     initialX: 90,
@@ -356,6 +396,8 @@ export const LABS: Lab[] = [
     description:
       'Écosystème Hunyuan alliant LLM MoE (Hunyuan-Large, T1, TurboS), génération vidéo open source (HunyuanVideo) et synthèse 3D.',
     headquarters: 'Shenzhen, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://hunyuan.tencent.com',
     modelsDocUrl: 'https://hunyuan.tencent.com/',
     huggingFaceOrgUrl: 'https://huggingface.co/tencent',
@@ -373,6 +415,8 @@ export const LABS: Lab[] = [
     description:
       'Créateur historique de Stable Diffusion (SDXL, SD 3.5) et Stable Audio Open pour l’écosystème créatif open weights.',
     headquarters: 'Londres, Royaume-Uni',
+    country: 'Royaume-Uni',
+    countryFlag: '🇬🇧',
     website: 'https://stability.ai',
     modelsDocUrl: 'https://platform.stability.ai/docs/api-reference',
     huggingFaceOrgUrl: 'https://huggingface.co/stabilityai',
@@ -390,6 +434,8 @@ export const LABS: Lab[] = [
     description:
       'Modèles vidéo haute fidélité de Kuaishou (Kling 2.1 / 3.0) réputés pour le réalisme physique et le contrôle de caméra.',
     headquarters: 'Pékin, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://klingai.com',
     modelsDocUrl: 'https://app.klingai.com/global/dev/document-api',
     initialX: 480,
@@ -406,6 +452,8 @@ export const LABS: Lab[] = [
     description:
       'Créateur de MiniMax-M1 (456B open weights à contexte 1M), de la plateforme vidéo Hailuo et des modèles vocaux Speech-02.',
     headquarters: 'Shanghai, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://www.minimax.io',
     modelsDocUrl: 'https://www.minimax.io/platform/document',
     huggingFaceOrgUrl: 'https://huggingface.co/MiniMaxAI',
@@ -423,6 +471,8 @@ export const LABS: Lab[] = [
     description:
       'Plateforme de référence en génération musicale complète (voix et instruments) avec Suno v4.5 / v6 et le modèle ouvert Bark.',
     headquarters: 'Cambridge, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://suno.com',
     modelsDocUrl: 'https://help.suno.com/',
     huggingFaceOrgUrl: 'https://huggingface.co/suno',
@@ -440,6 +490,8 @@ export const LABS: Lab[] = [
     description:
       'Famille ERNIE (4.5 et X1) ouverte en poids libres sous Apache 2.0, spécialisée en raisonnement et multimodalité.',
     headquarters: 'Pékin, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://yiyan.baidu.com',
     modelsDocUrl: 'https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html',
     huggingFaceOrgUrl: 'https://huggingface.co/baidu',
@@ -457,6 +509,8 @@ export const LABS: Lab[] = [
     description:
       'Modèles d’entreprise Granite (Apache 2.0) entraînés sur corpus audités et gouvernés pour texte, vision, code et parole.',
     headquarters: 'Armonk, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://www.ibm.com/granite',
     modelsDocUrl: 'https://www.ibm.com/granite/docs/',
     huggingFaceOrgUrl: 'https://huggingface.co/ibm-granite',
@@ -474,6 +528,8 @@ export const LABS: Lab[] = [
     description:
       'Créateur des modèles vidéo Ray 2 / Dream Machine et du générateur d’images Photon à contrôle physique et cinématique.',
     headquarters: 'Palo Alto, USA',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
     website: 'https://lumalabs.ai',
     modelsDocUrl: 'https://docs.lumalabs.ai/',
     initialX: 40,
@@ -490,6 +546,8 @@ export const LABS: Lab[] = [
     description:
       'Laboratoire fondé par Kai-Fu Lee éditeur de la lignée open weights Yi (Yi-1.5, Yi-VL) et du modèle haute vitesse Yi-Lightning.',
     headquarters: 'Pékin, Chine',
+    country: 'Chine',
+    countryFlag: '🇨🇳',
     website: 'https://www.01.ai',
     modelsDocUrl: 'https://platform.lingyiwanwu.com/docs',
     huggingFaceOrgUrl: 'https://huggingface.co/01-ai',
@@ -507,8 +565,10 @@ export const LABS: Lab[] = [
     description:
       'Pionnier de l’architecture hybride SSM-Transformer (Mamba) avec la famille open weights Jamba 1.6 à haut débit et faible mémoire.',
     headquarters: 'Tel Aviv, Israël',
+    country: 'Israël',
+    countryFlag: '🇮🇱',
     website: 'https://www.ai21.com',
-    modelsDocUrl: 'https://docs.ai21.com/docs/jamba-models',
+    modelsDocUrl: 'https://docs.ai21.com/docs/jamba-foundation-models',
     huggingFaceOrgUrl: 'https://huggingface.co/ai21labs',
     initialX: 540,
     initialY: 610,

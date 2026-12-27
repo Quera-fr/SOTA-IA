@@ -14,7 +14,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire / Déploiement VPC',
-    officialUrl: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+    officialUrl: 'https://docs.mistral.ai/models/mistral-large-4-0',
     description:
       'Modèle phare européen MoE (~1T total / 52B actifs) à contexte 1M, optimisé pour l’ingénierie logicielle agentique, la cybersécurité et le multilingue RGPD.',
     contextDisplay: '1M',
@@ -56,7 +56,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '422B (24B act.)',
     parametersB: 422,
     license: 'Apache 2.0',
-    officialUrl: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+    officialUrl: 'https://docs.mistral.ai/models/mistral-5-flash',
     huggingFaceUrl: 'https://huggingface.co/mistralai',
     description:
       'Architecture MoE ouverte de 5e génération (422B total / 24B actifs) à contexte 1M pour les workloads agents et code haute vitesse.',
@@ -98,7 +98,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '95B (7B act.)',
     parametersB: 95,
     license: 'Apache 2.0',
-    officialUrl: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+    officialUrl: 'https://docs.mistral.ai/models/mistral-5-nano',
     huggingFaceUrl: 'https://huggingface.co/mistralai',
     description:
       'MoE ultra-rapide (95B total / 7B actifs) optimisé pour les pipelines haute volumétrie, le routage et les tâches basse latence.',
@@ -139,7 +139,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '24B / MoE',
     parametersB: 24,
     license: 'Apache 2.0',
-    officialUrl: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+    officialUrl: 'https://docs.mistral.ai/models/mistral-small-4-0-26-03',
     huggingFaceUrl: 'https://huggingface.co/mistralai',
     description:
       'Modèle unifié Apache 2.0 fusionnant instruction rapide, raisonnement hybride (héritier de Magistral), code (Devstral) et vision native.',
@@ -181,7 +181,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '14B',
     parametersB: 14,
     license: 'Apache 2.0',
-    officialUrl: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+    officialUrl: 'https://docs.mistral.ai/models/ministral-3-14b-25-12',
     huggingFaceUrl: 'https://huggingface.co/mistralai',
     description:
       'Famille compacte edge (déclinée en 3B, 8B et 14B) avec compréhension visuelle native et mode raisonnement pour exécution locale.',
@@ -221,7 +221,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '24B',
     parametersB: 24,
     license: 'Apache 2.0',
-    officialUrl: 'https://docs.mistral.ai/capabilities/audio/',
+    officialUrl: 'https://docs.mistral.ai/models/voxtral-small-transcribe-3-1',
     huggingFaceUrl: 'https://huggingface.co/mistralai/Voxtral-Small-24B-2507',
     description:
       'Suite audio ouverte de Mistral gérant compréhension vocale multilingue (50+ langues), transcription temps réel, diarisation et synthèse vocale.',
@@ -260,7 +260,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.mistral.ai/capabilities/OCR/document_ai_overview/',
+    officialUrl: 'https://docs.mistral.ai/models/ocr-4-1',
     description:
       'Moteur spécialisé d’intelligence documentaire extrayant PDF complexes, tableaux, formules LaTeX et boîtes englobantes structurées.',
     contextDisplay: '1000 p.',
@@ -296,7 +296,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.mistral.ai/capabilities/code_generation/',
+    officialUrl: 'https://docs.mistral.ai/models/codestral-25-01',
     description:
       'Modèle spécialisé Fill-in-the-Middle (FIM) à très faible latence dédié à l’autocomplétion IDE sur plus de 80 langages.',
     contextDisplay: '256K',
@@ -338,7 +338,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '675B (MoE)',
     parametersB: 675,
     license: 'Apache 2.0',
-    officialUrl: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+    officialUrl: 'https://mistral.ai/news/mistral-3/',
     huggingFaceUrl: 'https://huggingface.co/mistralai',
     successorId: 'mistral-large-4',
     description:
@@ -420,7 +420,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '24B',
     parametersB: 24,
     license: 'Apache 2.0',
-    officialUrl: 'https://mistral.ai/news/magistral',
+    officialUrl: 'https://docs.mistral.ai/models/magistral-small',
     huggingFaceUrl: 'https://huggingface.co/mistralai/Magistral-Small-2506',
     successorId: 'mistral-small-4',
     description:
@@ -585,7 +585,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '123B',
     parametersB: 123,
     license: 'MRL (Recherche)',
-    officialUrl: 'https://docs.mistral.ai/getting-started/models/models_overview/',
+    officialUrl: 'https://mistral.ai/news/mistral-large-2407/',
     huggingFaceUrl: 'https://huggingface.co/mistralai/Mistral-Large-Instruct-2411',
     successorId: 'mistral-large-4',
     description:
@@ -705,7 +705,7 @@ export const MISTRAL_MODELS: AIModel[] = [
     parametersDisplay: '7.3B',
     parametersB: 7.3,
     license: 'Apache 2.0',
-    officialUrl: 'https://mistral.ai/news/announcing-mistral-7b/',
+    officialUrl: 'https://docs.mistral.ai/models/mistral-7b',
     huggingFaceUrl: 'https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3',
     successorId: 'ministral-3-14b',
     description:

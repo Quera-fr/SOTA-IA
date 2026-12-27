@@ -14,7 +14,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra',
     description:
       'Modèle phare de génération 6 combinant raisonnement adaptatif profond, exécution agentique longue durée et multimodalité native texte/image/audio/vidéo.',
     contextDisplay: '1M',
@@ -54,7 +54,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-6.2-sol',
     description:
       'Modèle de production principal d’OpenAI offrant un compromis optimal entre intelligence de frontière, débit rapide et maîtrise budgétaire.',
     contextDisplay: '1M',
@@ -93,7 +93,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-6-luna',
     description:
       'Modèle compact haute vélocité conçu pour le routage d’agents, la classification à grande échelle et les tâches structurées à coût minimal.',
     contextDisplay: '400K',
@@ -135,7 +135,7 @@ export const OPENAI_MODELS: AIModel[] = [
     parametersDisplay: '117B (5.1B act.)',
     parametersB: 117,
     license: 'Apache 2.0',
-    officialUrl: 'https://openai.com/index/introducing-gpt-oss/',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-oss-120b',
     huggingFaceUrl: 'https://huggingface.co/openai/gpt-oss-120b',
     description:
       'Modèle MoE open weights d’OpenAI (117B total / 5.1B actifs) sous licence Apache 2.0 conçu pour tourner sur un seul GPU H100 avec raisonnement configurable.',
@@ -178,7 +178,7 @@ export const OPENAI_MODELS: AIModel[] = [
     parametersDisplay: '21B (3.6B act.)',
     parametersB: 21,
     license: 'Apache 2.0',
-    officialUrl: 'https://openai.com/index/introducing-gpt-oss/',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-oss-20b',
     huggingFaceUrl: 'https://huggingface.co/openai/gpt-oss-20b',
     description:
       'Déclinaison compacte open weights (21B total / 3.6B actifs) tenant dans 16 Go de mémoire pour l’exécution locale sur poste développeur ou edge.',
@@ -217,7 +217,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/gpt-5',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-5',
     description:
       'Première architecture unifiée d’OpenAI fusionnant la lignée GPT et le raisonnement profond o-series avec routage automatique de réflexion.',
     contextDisplay: '400K',
@@ -256,7 +256,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/gpt-5-mini',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-5-mini',
     description:
       'Version allégée de GPT-5 offrant un raisonnement rapide, des sorties structurées fiables et un tarif très compétitif.',
     contextDisplay: '400K',
@@ -293,7 +293,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/gpt-realtime',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-realtime',
     description:
       'Pipeline parole-à-parole natif via WebRTC/SIP permettant des conversations vocales interruptibles sub-seconde avec appels d’outils.',
     contextDisplay: '128K',
@@ -333,7 +333,7 @@ export const OPENAI_MODELS: AIModel[] = [
     parametersDisplay: '1.55B',
     parametersB: 1.55,
     license: 'MIT',
-    officialUrl: 'https://platform.openai.com/docs/guides/speech-to-text',
+    officialUrl: 'https://developers.openai.com/api/docs/models/whisper-1',
     huggingFaceUrl: 'https://huggingface.co/openai/whisper-large-v3',
     description:
       'Référence open source MIT de reconnaissance vocale multilingue (99 langues) et de traduction audio auto-hébergeable.',
@@ -374,7 +374,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/gpt-4.1',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-4.1',
     successorId: 'gpt-6-2-sol',
     description:
       'Modèle non-raisonnant 1M de contexte conçu pour le suivi strict d’instructions et le code, remplacé par la génération GPT-5 / GPT-6.',
@@ -412,7 +412,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/o3',
+    officialUrl: 'https://developers.openai.com/api/docs/models/o3',
     successorId: 'gpt-6-3-astra',
     description:
       'Modèle phare historique de la série o capable de raisonner avec outils et images ; désormais supplanté par GPT-5 et GPT-6 Astra.',
@@ -450,7 +450,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/o4-mini',
+    officialUrl: 'https://developers.openai.com/api/docs/models/o4-mini',
     successorId: 'gpt-5-mini',
     description:
       'Modèle de raisonnement rapide successeur d’o3-mini, remplacé par le mode de réflexion intégré de GPT-5 mini et GPT-6 Luna.',
@@ -487,7 +487,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/gpt-4o',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-4o',
     successorId: 'gpt-6-2-sol',
     description:
       'Premier modèle omnicanal natif d’OpenAI (texte, image, audio) ; figure historique désormais surpassée par GPT-5 et GPT-6 Sol.',
@@ -525,7 +525,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/gpt-4o-mini',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-4o-mini',
     successorId: 'gpt-6-luna',
     description:
       'Modèle léger de génération 4 remplacé au même tarif par GPT-6 Luna, nettement supérieur en raisonnement et contexte.',
@@ -562,7 +562,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/models/tts-1-hd',
+    officialUrl: 'https://developers.openai.com/api/docs/models/tts-1-hd',
     successorId: 'gpt-4o-realtime',
     description:
       'Moteur de synthèse vocale première génération (9 voix), dépassé en expressivité par les modèles vocaux GPT Audio / ElevenLabs v4.',
@@ -599,7 +599,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://openai.com/sora/',
+    officialUrl: 'https://openai.com/index/sora/',
     successorId: 'veo-3',
     description:
       'Premier modèle de génération vidéo d’OpenAI (jusqu’à 20 secondes en 1080p) ; endpoints API progressivement retirés ou remplacés.',
@@ -638,7 +638,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/deprecations',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-4.5-preview',
     successorId: 'gpt-6-2-sol',
     description:
       'Préversion de recherche (nom de code Orion) retirée de l’API après la sortie de GPT-4.1 et GPT-5 en raison de son coût d’inférence élevé.',
@@ -675,7 +675,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/deprecations',
+    officialUrl: 'https://developers.openai.com/api/docs/models/o1',
     successorId: 'gpt-6-3-astra',
     description:
       'Premier modèle commercial de raisonnement par apprentissage par renforcement d’OpenAI ; retiré au profit de o3 puis de la famille GPT-6.',
@@ -712,7 +712,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/deprecations',
+    officialUrl: 'https://developers.openai.com/api/docs/models/o3-mini',
     successorId: 'gpt-5-mini',
     description:
       'Premier modèle STEM compact de la gamme o3, rapidement remplacé par o4-mini puis retiré au profit de GPT-5 mini.',
@@ -749,7 +749,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/deprecations',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-4-turbo',
     successorId: 'gpt-6-2-sol',
     description:
       'Version étendue à 128K de GPT-4 ayant introduit la vision et le mode JSON ; dépréciée depuis la généralisation de GPT-4o puis GPT-5.',
@@ -786,7 +786,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/deprecations',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-4',
     successorId: 'gpt-6-2-sol',
     description:
       'Modèle fondateur de 2023 ayant marqué l’essor des LLM modernes (contexte 8K/32K), retiré de ChatGPT et déprécié sur l’API.',
@@ -823,7 +823,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/deprecations',
+    officialUrl: 'https://developers.openai.com/api/docs/models/gpt-3.5-turbo',
     successorId: 'gpt-6-luna',
     description:
       'Modèle emblématique du lancement de ChatGPT fin 2022 ; obsolète face aux modèles compacts modernes plus rapides et moins chers.',
@@ -860,7 +860,7 @@ export const OPENAI_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://platform.openai.com/docs/deprecations',
+    officialUrl: 'https://developers.openai.com/api/docs/models/dall-e-3',
     successorId: 'gpt-6-2-sol',
     description:
       'Générateur d’images dédié d’OpenAI remplacé par la génération d’images native intégrée dans GPT Image / GPT-5 / GPT-6.',

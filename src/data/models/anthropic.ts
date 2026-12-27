@@ -14,7 +14,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://platform.claude.com/docs/en/models/fable-5-2/overview',
     description:
       'Modèle de frontière ultime d’Anthropic pour le raisonnement multi-étapes exigeant, la planification autonome à long horizon et l’analyse complexe.',
     contextDisplay: '1M',
@@ -53,7 +53,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://platform.claude.com/docs/en/models/opus-5-6/overview',
     description:
       'Référence d’Anthropic pour le génie logiciel agentique de longue haleine, la synthèse documentaire massive et les tâches d’entreprise exigeantes.',
     contextDisplay: '1M',
@@ -91,7 +91,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://platform.claude.com/docs/en/models/sonnet-5-6/overview',
     description:
       'Équilibre optimal vitesse / intelligence d’Anthropic pour le développement logiciel quotidien, les agents outils et le Computer Use.',
     contextDisplay: '1M',
@@ -129,7 +129,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://platform.claude.com/docs/en/models/haiku-5-5/overview',
     description:
       'Modèle compact haute vitesse d’Anthropic pensé pour les sous-agents parallèles, le routage instantané et l’extraction à fort volume.',
     contextDisplay: '200K',
@@ -168,7 +168,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://platform.claude.com/docs/en/models/opus-4-6/overview',
     successorId: 'claude-opus-5-6',
     description:
       'Itération majeure de la génération 4 avant le passage à l’architecture Claude 5 ; toujours supportée en production héritée.',
@@ -205,7 +205,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://platform.claude.com/docs/en/models/sonnet-4-6/overview',
     successorId: 'claude-sonnet-5-6',
     description:
       'Modèle polyvalent de fin de cycle Claude 4 surpassé au même tarif par Claude Sonnet 5.6.',
@@ -242,7 +242,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://platform.claude.com/docs/en/models/haiku-4-5/overview',
     successorId: 'claude-haiku-5-5',
     description:
       'Modèle rapide de génération 4.5 ayant introduit le mode réflexion sur la gamme Haiku ; remplacé par Haiku 5.5.',
@@ -279,7 +279,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://www.anthropic.com/news/claude-4',
     successorId: 'claude-opus-5-6',
     description:
       'Premier modèle phare de la génération 4 (mai 2025), pionnier des sessions de codage autonome prolongées ; dépassé par Opus 5.6.',
@@ -316,7 +316,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    officialUrl: 'https://www.anthropic.com/news/claude-4',
     successorId: 'claude-sonnet-5-6',
     description:
       'Modèle polyvalent initial de la lignée Claude 4, remplacé par Sonnet 4.6 puis Sonnet 5.6.',
@@ -355,7 +355,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/resources/model-deprecations',
+    officialUrl: 'https://www.anthropic.com/news/claude-3-7-sonnet',
     successorId: 'claude-sonnet-5-6',
     description:
       'Premier modèle à réflexion hybride d’Anthropic (Extended Thinking) ; retiré de l’API directe après les cycles Claude 4 et 5.',
@@ -392,7 +392,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/resources/model-deprecations',
+    officialUrl: 'https://www.anthropic.com/news/claude-3-5-sonnet',
     successorId: 'claude-sonnet-5-6',
     description:
       'Modèle phare de 2024 ayant inauguré Artifacts et Computer Use ; retiré de l’API en faveur des générations ultérieures.',
@@ -429,7 +429,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/resources/model-deprecations',
+    officialUrl: 'https://www.anthropic.com/news/3-5-models-and-computer-use',
     successorId: 'claude-haiku-5-5',
     description:
       'Modèle compact texte de la génération 3.5 retiré en faveur de Claude Haiku 4.5 puis Haiku 5.5.',
@@ -466,7 +466,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/resources/model-deprecations',
+    officialUrl: 'https://www.anthropic.com/news/claude-3-family',
     successorId: 'claude-opus-5-6',
     description:
       'Modèle phare historique de la génération 3, retiré de l’API (préservé en archive de recherche par Anthropic).',
@@ -503,7 +503,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/resources/model-deprecations',
+    officialUrl: 'https://www.anthropic.com/news/claude-3-haiku',
     successorId: 'claude-haiku-5-5',
     description:
       'Premier modèle ultra-rapide multimodal de la famille Claude 3 ; obsolète et retiré au profit de Haiku 5.5.',
@@ -540,7 +540,7 @@ export const ANTHROPIC_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.anthropic.com/en/docs/resources/model-deprecations',
+    officialUrl: 'https://www.anthropic.com/news/claude-2-1',
     successorId: 'claude-sonnet-5-6',
     description:
       'Modèle historique ayant introduit la fenêtre de contexte de 200K tokens ; définitivement retiré de l’API.',

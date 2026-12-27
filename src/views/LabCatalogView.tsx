@@ -189,6 +189,13 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
                   {lab.name}
                 </h1>
                 <span
+                  title={`${lab.country} (${lab.headquarters})`}
+                  aria-label={`Pays : ${lab.country}`}
+                  className="inline-flex items-center justify-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-2.5 py-gutter-xs text-[16px] leading-none select-none"
+                >
+                  <span aria-hidden="true">{lab.countryFlag}</span>
+                </span>
+                <span
                   role="status"
                   className="inline-flex items-center justify-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
                 >

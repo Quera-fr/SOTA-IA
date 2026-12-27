@@ -19,7 +19,8 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '14.7B',
     parametersB: 14.7,
     license: 'MIT',
-    officialUrl: 'https://azure.microsoft.com/en-us/products/phi',
+    officialUrl:
+      'https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-phi-4-microsoft%E2%80%99s-newest-small-language-model-specializing-in-comple/4357090',
     huggingFaceUrl: 'https://huggingface.co/microsoft/phi-4',
     description:
       'Petit modèle dense 14.7B sous licence MIT entraîné sur données synthétiques haute qualité, exceptionnel en mathématiques et raisonnement STEM.',
@@ -61,7 +62,8 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '5.6B',
     parametersB: 5.6,
     license: 'MIT',
-    officialUrl: 'https://azure.microsoft.com/en-us/products/phi',
+    officialUrl:
+      'https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/',
     huggingFaceUrl: 'https://huggingface.co/microsoft/Phi-4-multimodal-instruct',
     description:
       'Architecture compacte 5.6B MIT traitant texte, vision et parole/audio simultanément via un mélange d’adaptateurs LoRA pour l’edge.',
@@ -101,7 +103,8 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '3.8B',
     parametersB: 3.8,
     license: 'MIT',
-    officialUrl: 'https://azure.microsoft.com/en-us/products/phi',
+    officialUrl:
+      'https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/',
     huggingFaceUrl: 'https://huggingface.co/microsoft/Phi-4-mini-instruct',
     description:
       'SLM ultra-léger 3.8B MIT à fenêtre 128K optimisé pour le déploiement sur CPU, smartphones et navigateurs WebGPU.',
@@ -141,7 +144,8 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '3.8B',
     parametersB: 3.8,
     license: 'MIT',
-    officialUrl: 'https://azure.microsoft.com/en-us/products/phi',
+    officialUrl:
+      'https://news.microsoft.com/source/features/ai/the-phi-3-small-language-models-with-big-potential/',
     huggingFaceUrl: 'https://huggingface.co/microsoft/Phi-3.5-mini-instruct',
     successorId: 'phi-4-mini',
     description:
@@ -184,7 +188,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '550B (55B act.)',
     parametersB: 550,
     license: 'NVIDIA Open Model License',
-    officialUrl: 'https://build.nvidia.com/explore/discover',
+    officialUrl: 'https://build.nvidia.com/nvidia/nvidia-nemotron-3-ultra',
     huggingFaceUrl: 'https://huggingface.co/nvidia',
     description:
       'Architecture hybride LatentMoE Mamba-2 + Attention (550B total / 55B actifs) taillée pour les workflows agentiques longs et le débit sur Blackwell.',
@@ -265,7 +269,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '0.6B',
     parametersB: 0.6,
     license: 'CC-BY-4.0',
-    officialUrl: 'https://build.nvidia.com/explore/discover',
+    officialUrl: 'https://build.nvidia.com/nvidia/parakeet-tdt-0.6b-v2',
     huggingFaceUrl: 'https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2',
     description:
       'Modèle ASR open source ultra-rapide de 600M paramètres transcrivant 1 heure d’audio en ~1 seconde sur GPU avec horodatage précis.',
@@ -304,7 +308,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '340B',
     parametersB: 340,
     license: 'NVIDIA Open Model License',
-    officialUrl: 'https://build.nvidia.com/',
+    officialUrl: 'https://build.nvidia.com/nvidia/nemotron-4-340b-instruct',
     huggingFaceUrl: 'https://huggingface.co/nvidia/Nemotron-4-340B-Instruct',
     successorId: 'nemotron-3-ultra-550b',
     description:
@@ -345,7 +349,8 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire (AWS Bedrock)',
-    officialUrl: 'https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html',
+    officialUrl:
+      'https://aws.amazon.com/blogs/aws/amazon-nova-premier-our-most-capable-model-for-complex-tasks-and-teacher-for-model-distillation/',
     description:
       'Modèle multimodal le plus capable d’AWS (texte, image, vidéo, PDF) à fenêtre 1M conçu pour l’orchestration d’agents et la distillation Bedrock.',
     contextDisplay: '1M',
@@ -382,7 +387,8 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire (AWS Bedrock)',
-    officialUrl: 'https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html',
+    officialUrl:
+      'https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/',
     description:
       'Modèle multimodal polyvalent d’AWS alliant faible coût, compréhension vidéo/documentaire et intégration RAG Knowledge Bases.',
     contextDisplay: '300K',
@@ -418,7 +424,8 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire (AWS Bedrock)',
-    officialUrl: 'https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html',
+    officialUrl:
+      'https://aws.amazon.com/blogs/aws/introducing-amazon-nova-frontier-intelligence-and-industry-leading-price-performance/',
     description:
       'Modèle multimodal ultra-économique d’AWS à 300K de contexte pour le traitement par lots d’images, PDF et textes.',
     contextDisplay: '300K',
@@ -496,7 +503,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '8B',
     parametersB: 8,
     license: 'Apache 2.0',
-    officialUrl: 'https://www.ibm.com/granite/docs/',
+    officialUrl: 'https://www.ibm.com/granite/docs/models/granite/',
     huggingFaceUrl: 'https://huggingface.co/ibm-granite/granite-3.3-8b-instruct',
     description:
       'Modèle d’entreprise open source Apache 2.0 (8B) à raisonnement activable, FIM code et corpus d’entraînement audité avec indemnisation IP IBM.',
@@ -537,7 +544,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '2.5B',
     parametersB: 2.5,
     license: 'Apache 2.0',
-    officialUrl: 'https://www.ibm.com/granite/docs/',
+    officialUrl: 'https://www.ibm.com/granite/docs/models/granite/',
     huggingFaceUrl: 'https://huggingface.co/ibm-granite/granite-3.3-2b-instruct',
     description:
       'Modèle ultra-compact 2.5B Apache 2.0 à fenêtre 128K dédié au routage, à la synthèse et au RAG léger sur CPU.',
@@ -577,7 +584,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '8B',
     parametersB: 8,
     license: 'Apache 2.0',
-    officialUrl: 'https://www.ibm.com/granite/docs/',
+    officialUrl: 'https://www.ibm.com/granite/docs/models/granite/',
     huggingFaceUrl: 'https://huggingface.co/ibm-granite/granite-speech-3.3-8b',
     description:
       'Modèle parole-langage open source Apache 2.0 performant sur la transcription ASR et la traduction vocale directe.',
@@ -617,7 +624,8 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '8B',
     parametersB: 8,
     license: 'Apache 2.0',
-    officialUrl: 'https://www.ibm.com/granite/docs/',
+    officialUrl:
+      'https://www.ibm.com/new/announcements/ibm-granite-3-0-open-state-of-the-art-enterprise-models',
     huggingFaceUrl: 'https://huggingface.co/ibm-granite/granite-3.0-8b-instruct',
     successorId: 'granite-3-3-8b',
     description:
@@ -660,7 +668,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '398B (94B act.)',
     parametersB: 398,
     license: 'Jamba Open Model License',
-    officialUrl: 'https://docs.ai21.com/docs/jamba-models',
+    officialUrl: 'https://docs.ai21.com/docs/jamba-foundation-models',
     huggingFaceUrl: 'https://huggingface.co/ai21labs/AI21-Jamba-Large-1.6',
     description:
       'Architecture hybride SSM-Mamba + Transformer (398B total / 94B actifs) divisant l’empreinte KV-cache sur longs contextes 256K en déploiement privé.',
@@ -701,7 +709,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '52B (12B act.)',
     parametersB: 52,
     license: 'Jamba Open Model License',
-    officialUrl: 'https://docs.ai21.com/docs/jamba-models',
+    officialUrl: 'https://docs.ai21.com/docs/jamba-foundation-models',
     huggingFaceUrl: 'https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.6',
     description:
       'Modèle hybride Mamba-MoE léger (52B total / 12B actifs) tenant sur un seul GPU tout en maintenant un contexte réel de 256K tokens.',
@@ -739,7 +747,7 @@ export const ENTERPRISE_LABS_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.ai21.com/docs/jamba-models',
+    officialUrl: 'https://www.ai21.com/blog/introducing-j2/',
     successorId: 'jamba-1-6-large',
     description:
       'Ancienne famille Transformer d’AI21 (2023) définitivement retirée en faveur de l’architecture hybride Jamba.',

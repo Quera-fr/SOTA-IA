@@ -97,7 +97,7 @@ export const COHERE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.cohere.com/docs/cohere-embed',
+    officialUrl: 'https://cohere.com/blog/embed-4',
     description:
       'Premier modèle d’embeddings multimodal de Cohere (texte, images, PDF mixtes) à contexte 128K, 100+ langues et vecteurs Matryoshka.',
     contextDisplay: '128K',
@@ -133,7 +133,7 @@ export const COHERE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.cohere.com/docs/rerank-2',
+    officialUrl: 'https://cohere.com/blog/rerank-3pt5',
     description:
       'Modèle cross-encoder multilingue de référence réordonnançant passages vectoriels, JSON et code pour maximiser la précision RAG.',
     contextDisplay: '4K',
@@ -294,7 +294,7 @@ export const COHERE_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.cohere.com/docs/cohere-embed',
+    officialUrl: 'https://cohere.com/blog/introducing-embed-v3',
     successorId: 'embed-4',
     description:
       'Modèle d’embeddings texte 512 tokens très répandu ; remplacé par Embed 4 multimodal à fenêtre 128K.',

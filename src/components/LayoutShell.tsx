@@ -52,15 +52,24 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
           <button
             type="button"
             onClick={() => onNavigate({ view: 'home' })}
-            className="col-span-6 md:col-span-3 px-gutter-md md:px-gutter-lg py-gutter-md border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change"
+            className="col-span-6 md:col-span-3 px-gutter-md md:px-gutter-lg py-gutter-md border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change"
           >
-            <span
-              role="status"
-              aria-label="Index actif"
-              className="inline-block w-2 h-2 rounded-full bg-accent shrink-0"
-            />
-            <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tracking-widest uppercase">
-              Index IA
+            <span className="inline-flex items-center gap-gutter-sm min-w-0">
+              <span
+                role="status"
+                aria-label="Index actif"
+                className="inline-block w-2 h-2 rounded-full bg-accent shrink-0"
+              />
+              <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tracking-widest uppercase truncate">
+                Index IA
+              </span>
+            </span>
+            <span className="h-5 flex items-center shrink-0" aria-hidden="true">
+              <img
+                src="/favicon.png"
+                alt=""
+                className="h-6 w-6 object-contain dark:invert opacity-90"
+              />
             </span>
           </button>
 

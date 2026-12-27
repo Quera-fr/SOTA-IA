@@ -99,7 +99,7 @@ export const DEEPSEEK_MODELS: AIModel[] = [
     parametersDisplay: '671B (37B act.)',
     parametersB: 671,
     license: 'MIT',
-    officialUrl: 'https://api-docs.deepseek.com/',
+    officialUrl: 'https://api-docs.deepseek.com/news/news250821/',
     huggingFaceUrl: 'https://huggingface.co/deepseek-ai/DeepSeek-V3.1',
     description:
       'Modèle MoE 671B (37B actifs) hybride Think / Non-Think dans un unique checkpoint MIT, combinant vitesse conversationnelle et raisonnement profond.',
@@ -345,7 +345,7 @@ export const DEEPSEEK_MODELS: AIModel[] = [
     parametersDisplay: '236B (21B act.)',
     parametersB: 236,
     license: 'DeepSeek Model License',
-    officialUrl: 'https://api-docs.deepseek.com/',
+    officialUrl: 'https://api-docs.deepseek.com/news/news0905/',
     huggingFaceUrl: 'https://huggingface.co/deepseek-ai/DeepSeek-V2.5',
     successorId: 'deepseek-v4',
     description:

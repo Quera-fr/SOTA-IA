@@ -67,6 +67,9 @@ for (let i = 0; i < LABS.length; i++) {
   if (!lab.modelsDocUrl?.startsWith('https://')) {
     errors.push(`URL docs officielle invalide pour le labo ${lab.id}`);
   }
+  if (!lab.country || !lab.countryFlag) {
+    errors.push(`Pays ou drapeau manquant pour le labo ${lab.id}`);
+  }
 }
 
 // 2. Indexation et détection des doublons de modèles

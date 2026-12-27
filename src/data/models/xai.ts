@@ -14,7 +14,7 @@ export const XAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.x.ai/docs/models',
+    officialUrl: 'https://docs.grok.com/developers/models/grok-4.20',
     description:
       'Modèle phare multi-agents de xAI conjuguant raisonnement parallèle collaboratif, vision native, code avancé et recherche web/X en temps réel.',
     contextDisplay: '256K',
@@ -53,7 +53,7 @@ export const XAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.x.ai/docs/models',
+    officialUrl: 'https://x.ai/news/grok-4-1-fast',
     description:
       'Modèle à très haut débit et fenêtre étendue de la famille Grok 4 optimisé pour les agents rapides et la recherche web à bas coût.',
     contextDisplay: '2M',
@@ -90,7 +90,7 @@ export const XAI_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.x.ai/docs/models',
+    officialUrl: 'https://x.ai/news/grok-4',
     description:
       'Modèle de raisonnement natif de génération 4 entraîné par RL à grande échelle sur le supercalculateur Colossus.',
     contextDisplay: '256K',
@@ -129,7 +129,7 @@ export const XAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.x.ai/docs/models',
+    officialUrl: 'https://x.ai/news/grok-3',
     successorId: 'grok-4-20',
     description:
       'Modèle phare de début 2025 sur Colossus ; supplanté au même prix par Grok 4 et Grok 4.20.',
@@ -166,7 +166,7 @@ export const XAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.x.ai/docs/models',
+    officialUrl: 'https://x.ai/news/grok-3',
     successorId: 'grok-4-1-fast',
     description:
       'Modèle léger de raisonnement de génération 3 exposant sa trace de pensée ; remplacé par Grok 4.1 Fast.',
@@ -203,7 +203,7 @@ export const XAI_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.x.ai/docs/models',
+    officialUrl: 'https://x.ai/news/grok-2',
     successorId: 'grok-4-20',
     description:
       'Modèle dédié à la compréhension visuelle de la génération 2 (32K), dépassé par la multimodalité native de Grok 4.20.',
@@ -240,7 +240,7 @@ export const XAI_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.x.ai/docs/models',
+    officialUrl: 'https://x.ai/news/grok-2',
     successorId: 'grok-4-20',
     description:
       'Modèle généraliste de 2024 marquant l’ouverture de l’API publique xAI ; retiré au profit de Grok 3 et Grok 4.',

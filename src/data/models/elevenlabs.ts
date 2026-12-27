@@ -14,7 +14,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/models',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models#eleven-v4',
     description:
       'Moteur vocal phare de 4e génération offrant 90+ langues, contrôle émotionnel fin par balises audio et contexte étendu à 100 000 caractères.',
     contextDisplay: '100K car.',
@@ -52,7 +52,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/models',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models#eleven-v4-turbo',
     description:
       'Version basse latence (~90 ms) d’Eleven v4 conçue pour le streaming temps réel et la génération vocale en masse à coût réduit.',
     contextDisplay: '100K car.',
@@ -88,7 +88,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/conversational-ai/overview',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models#eleven-v3-conversational',
     description:
       'Moteur conversationnel vocal basse latence (~165 ms) avec prise de parole naturelle, gestion des interruptions et connecteurs LLM/SIP.',
     contextDisplay: 'Temps réel',
@@ -124,7 +124,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/capabilities/speech-to-text',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models#scribe-v3',
     description:
       'Modèle Speech-to-Text de 3e génération sur 99+ langues avec mode Live streaming, traduction simultanée, diarisation et événements sonores.',
     contextDisplay: '10h / Live',
@@ -160,7 +160,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/music',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models#eleven-music',
     description:
       'Modèle génératif musical studio produisant morceaux instrumentaux ou chantés à partir de prompts textuels avec droits commerciaux.',
     contextDisplay: '4 min.',
@@ -198,7 +198,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/models',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models#eleven-v3',
     successorId: 'eleven-v4',
     description:
       'Première version ayant introduit les balises émotionnelles et 70+ langues ; remplacée par Eleven v4 au contexte multiplié.',
@@ -235,7 +235,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/models',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models#flash-v25',
     successorId: 'eleven-v4-turbo',
     description:
       'Modèle vocal rapide (~75 ms) sur 32 langues ; remplacé par Eleven v4 Turbo qui couvre 90+ langues avec une meilleure prosodie.',
@@ -272,7 +272,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/models',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models#multilingual-v2',
     successorId: 'eleven-v4',
     description:
       'Modèle historique très stable sur 29 langues pour les livres audio longs ; dépassé en naturel et langues par Eleven v4.',
@@ -309,7 +309,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/models',
+    officialUrl: 'https://elevenlabs.io/blog/meet-scribe',
     successorId: 'scribe-v3',
     description:
       'Première version batch-only du moteur de transcription Scribe ; remplacée par Scribe v3 temps réel.',
@@ -348,7 +348,7 @@ export const ELEVENLABS_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://elevenlabs.io/docs/models',
+    officialUrl: 'https://elevenlabs.io/docs/overview/models',
     successorId: 'eleven-v4',
     description:
       'Tout premier modèle vocal anglais lancé par ElevenLabs début 2023 ; déprécié et retiré au profit des modèles multilingues.',

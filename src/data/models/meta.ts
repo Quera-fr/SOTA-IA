@@ -16,7 +16,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '400B (17B act.)',
     parametersB: 400,
     license: 'Llama 4 Community License',
-    officialUrl: 'https://ai.meta.com/blog/llama-4-multimodal-intelligence/',
+    officialUrl: 'https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct',
     description:
       'Modèle MoE multimodal natif (400B total / 17B actifs, 128 experts) fusionnant vision et texte avec contexte 1M et coût d’inférence très réduit.',
@@ -59,7 +59,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '109B (17B act.)',
     parametersB: 109,
     license: 'Llama 4 Community License',
-    officialUrl: 'https://ai.meta.com/blog/llama-4-multimodal-intelligence/',
+    officialUrl: 'https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct',
     description:
       'Architecture MoE efficiente (109B total / 17B actifs, 16 experts) tenant sur un seul GPU H100 avec une fenêtre record de 10 millions de tokens.',
@@ -143,7 +143,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '70.6B',
     parametersB: 70.6,
     license: 'Llama 3.3 Community License',
-    officialUrl: 'https://www.llama.com/models/llama-3/',
+    officialUrl: 'https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_3',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct',
     successorId: 'llama-4-scout',
     description:
@@ -185,7 +185,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '90B',
     parametersB: 90,
     license: 'Llama 3.2 Community License',
-    officialUrl: 'https://www.llama.com/models/llama-3/',
+    officialUrl: 'https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_2',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-3.2-90B-Vision-Instruct',
     successorId: 'llama-4-maverick',
     description:
@@ -226,7 +226,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '11B',
     parametersB: 11,
     license: 'Llama 3.2 Community License',
-    officialUrl: 'https://www.llama.com/models/llama-3/',
+    officialUrl: 'https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_2',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct',
     successorId: 'gemma-4',
     description:
@@ -267,7 +267,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '3.2B',
     parametersB: 3.2,
     license: 'Llama 3.2 Community License',
-    officialUrl: 'https://www.llama.com/models/llama-3/',
+    officialUrl: 'https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_2',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct',
     successorId: 'ministral-3-14b',
     description:
@@ -308,7 +308,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '405B',
     parametersB: 405,
     license: 'Llama 3.1 Community License',
-    officialUrl: 'https://www.llama.com/models/llama-3/',
+    officialUrl: 'https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_1',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct',
     successorId: 'llama-4-maverick',
     description:
@@ -349,7 +349,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '8B',
     parametersB: 8,
     license: 'Llama 3.1 Community License',
-    officialUrl: 'https://www.llama.com/models/llama-3/',
+    officialUrl: 'https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_1',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct',
     successorId: 'llama-4-scout',
     description:
@@ -473,7 +473,7 @@ export const META_MODELS: AIModel[] = [
     parametersDisplay: '70B',
     parametersB: 70,
     license: 'Llama 2 License',
-    officialUrl: 'https://ai.meta.com/llama/',
+    officialUrl: 'https://ai.meta.com/blog/llama-2/',
     huggingFaceUrl: 'https://huggingface.co/meta-llama/Llama-2-70b-chat-hf',
     successorId: 'llama-4-maverick',
     description:

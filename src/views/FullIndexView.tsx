@@ -20,7 +20,16 @@ interface FullIndexViewProps {
   onNavigate: (route: Route) => void;
 }
 
-type SortKey = 'default' | 'name' | 'lab' | 'date' | 'params' | 'context' | 'price' | 'mmlu';
+type SortKey =
+  | 'default'
+  | 'name'
+  | 'lab'
+  | 'country'
+  | 'date'
+  | 'params'
+  | 'context'
+  | 'price'
+  | 'mmlu';
 type LifecycleFilter = 'all' | 'sota' | 'archived';
 type SizeFilter = 'all' | '<2' | '<10' | '<30' | '<50' | '50+';
 
@@ -67,9 +76,11 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
         if (sizeFilter === '50+' && !(m.parametersB >= 50)) return false;
       }
       if (q) {
-        const labName = LABS_BY_ID[m.labId]?.name.toLowerCase() ?? '';
+        const lab = LABS_BY_ID[m.labId];
+        const labName = lab?.name.toLowerCase() ?? '';
+        const country = lab?.country.toLowerCase() ?? '';
         const haystack =
-          `${m.name} ${m.apiId} ${labName} ${m.category} ${m.description} ${m.license ?? ''} ${m.parametersDisplay ?? ''}`.toLowerCase();
+          `${m.name} ${m.apiId} ${labName} ${country} ${m.category} ${m.description} ${m.license ?? ''} ${m.parametersDisplay ?? ''}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
@@ -93,6 +104,11 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
           const labA = LABS_BY_ID[a.labId]?.name ?? '';
           const labB = LABS_BY_ID[b.labId]?.name ?? '';
           return labA.localeCompare(labB) * mul;
+        }
+        case 'country': {
+          const cA = LABS_BY_ID[a.labId]?.country ?? '';
+          const cB = LABS_BY_ID[b.labId]?.country ?? '';
+          return cA.localeCompare(cB, 'fr') * mul;
         }
         case 'date':
           return a.releaseDate.localeCompare(b.releaseDate) * mul;
@@ -124,7 +140,9 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
       setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
     } else {
       setSortKey(key);
-      setSortDir(key === 'name' || key === 'lab' || key === 'price' ? 'asc' : 'desc');
+      setSortDir(
+        key === 'name' || key === 'lab' || key === 'country' || key === 'price' ? 'asc' : 'desc',
+      );
     }
   };
 
@@ -450,6 +468,15 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
                       Labo{renderSortArrow('lab')}
                     </button>
                   </th>
+                  <th scope="col" className="py-gutter-sm px-gutter-sm text-center">
+                    <button
+                      type="button"
+                      onClick={() => toggleSort('country')}
+                      className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                    >
+                      Pays{renderSortArrow('country')}
+                    </button>
+                  </th>
                   <th scope="col" className="py-gutter-sm px-gutter-sm">
                     <button
                       type="button"
@@ -564,6 +591,18 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
                           <LabLogo labId={lab.id} className="w-4 h-4 shrink-0" />
                           <span>{lab.name}</span>
                         </button>
+                      </td>
+                      <td
+                        className="py-gutter-md px-gutter-sm text-center whitespace-nowrap"
+                        title={`${lab.country} (${lab.headquarters})`}
+                      >
+                        <span
+                          className="text-[16px] leading-none select-none"
+                          role="img"
+                          aria-label={lab.country}
+                        >
+                          {lab.countryFlag}
+                        </span>
                       </td>
                       <td className="py-gutter-md px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
                         {formatReleaseDate(model.releaseDate)}

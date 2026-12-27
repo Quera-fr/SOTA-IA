@@ -14,7 +14,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/models',
+    officialUrl: 'https://aistudio.google.com/docs/models/gemini-4-neon',
     description:
       'Modèle de frontière de la génération Gemini 4 dédié à la planification longue durée, au génie logiciel agentique et à la multimodalité native 2M tokens.',
     contextDisplay: '2M',
@@ -54,7 +54,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/models',
+    officialUrl: 'https://aistudio.google.com/docs/models/gemini-4-carbon',
     description:
       'Modèle de production équilibré de la famille Gemini 4 conjuguant haut raisonnement, vitesse soutenue et coût API compétitif.',
     contextDisplay: '2M',
@@ -91,7 +91,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/models',
+    officialUrl: 'https://aistudio.google.com/docs/models/gemini-3.8-flash',
     description:
       'Modèle Flash ultra-rapide à débit massif avec audio temps réel natif, traduction en direct et fenêtre 1M de tokens à bas coût.',
     contextDisplay: '1M',
@@ -132,7 +132,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     parametersDisplay: '31B / MoE',
     parametersB: 31,
     license: 'Gemma Terms',
-    officialUrl: 'https://deepmind.google/models/gemma/',
+    officialUrl: 'https://deepmind.google/models/gemma/gemma-4/',
     huggingFaceUrl: 'https://huggingface.co/google',
     description:
       'Quatrième génération open weights multimodale de Google DeepMind déclinée de l’edge embarqué jusqu’aux variantes MoE haute performance.',
@@ -171,7 +171,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://deepmind.google/models/veo/',
+    officialUrl: 'https://aistudio.google.com/docs/models/veo-3',
     description:
       'Modèle de génération vidéo haute définition avec synthèse audio native synchronisée (dialogues, bruitages, ambiances).',
     contextDisplay: '8 sec.',
@@ -209,7 +209,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://deepmind.google/models/imagen/',
+    officialUrl: 'https://aistudio.google.com/docs/models/imagen-4',
     description:
       'Générateur d’images photoréalistes 2K à rendu typographique précis, textures fines et respect fidèle des compositions.',
     contextDisplay: '480 tok.',
@@ -245,7 +245,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://deepmind.google/models/lyria/',
+    officialUrl: 'https://aistudio.google.com/docs/models/lyria-4',
     description:
       'Modèle de génération musicale et de pistes audio haute fidélité contrôlable en temps réel par style, tempo et instrumentation.',
     contextDisplay: 'Streaming',
@@ -281,7 +281,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/embeddings',
+    officialUrl: 'https://aistudio.google.com/docs/models/gemini-embedding-2',
     description:
       'Modèle d’embeddings multimodaux (texte, image, code) à dimensions Matryoshka configurables pour moteurs RAG et recherche sémantique.',
     contextDisplay: '8K',
@@ -319,7 +319,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/models',
+    officialUrl: 'https://aistudio.google.com/docs/models/gemini-3.1-pro-preview',
     successorId: 'gemini-4-neon',
     description:
       'Modèle phare de la génération 3 ayant popularisé le raisonnement multimodal avancé ; dépassé par la famille Gemini 4.',
@@ -397,7 +397,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://deepmind.google/models/veo/',
+    officialUrl: 'https://aistudio.google.com/docs/models/veo-2',
     successorId: 'veo-3',
     description:
       'Générateur vidéo sans piste audio native, supplanté par Veo 3 qui intègre son, dialogues et bruitages.',
@@ -434,7 +434,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://deepmind.google/models/imagen/',
+    officialUrl: 'https://aistudio.google.com/docs/models/imagen-3',
     successorId: 'imagen-4',
     description:
       'Modèle de génération d’images de génération précédente, remplacé par Imagen 4 plus fin sur la typographie et le 2K.',
@@ -473,7 +473,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    officialUrl: 'https://aistudio.google.com/docs/models/gemini-2.5-pro',
     successorId: 'gemini-4-neon',
     description:
       'Modèle phare de 2025 à réflexion intégrée et contexte 2M ; cycle API achevé en faveur des générations Gemini 3 et 4.',
@@ -510,7 +510,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    officialUrl: 'https://aistudio.google.com/docs/models/gemini-2.0-flash',
     successorId: 'gemini-3-8-flash',
     description:
       'Modèle multimodal rapide de fin 2024 ayant introduit l’API Live ; déprécié et remplacé par Gemini 3.8 Flash.',
@@ -547,7 +547,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    officialUrl: 'https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/',
     successorId: 'gemini-4-neon',
     description:
       'Pionnier mondial des fenêtres de contexte 2 millions de tokens multimodales ; retiré définitivement de l’API Gemini.',
@@ -587,7 +587,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     parametersDisplay: '27B',
     parametersB: 27,
     license: 'Gemma Terms',
-    officialUrl: 'https://deepmind.google/models/gemma/gemma-2/',
+    officialUrl: 'https://aistudio.google.com/docs/models/gemma-2-27b-it',
     huggingFaceUrl: 'https://huggingface.co/google/gemma-2-27b-it',
     successorId: 'gemma-4',
     description:
@@ -625,7 +625,7 @@ export const GOOGLE_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    officialUrl: 'https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/',
     successorId: 'gemini-3-8-flash',
     description:
       'Premier modèle de la famille Gemini lancé fin 2023 pour succéder à PaLM 2 ; définitivement arrêté en 2025.',

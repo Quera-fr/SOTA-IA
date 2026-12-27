@@ -14,7 +14,7 @@ export const PERPLEXITY_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.perplexity.ai/models/model-cards',
+    officialUrl: 'https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview',
     description:
       'Moteur de recherche autonome multi-boucles exécutant des dizaines de requêtes web, vérifiant les contradictions et synthétisant des rapports sourcés.',
     contextDisplay: '128K',
@@ -52,7 +52,7 @@ export const PERPLEXITY_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.perplexity.ai/models/model-cards',
+    officialUrl: 'https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview',
     description:
       'API de recherche générative connectée au web temps réel délivrant deux fois plus de citations vérifiées par réponse.',
     contextDisplay: '200K',
@@ -90,7 +90,7 @@ export const PERPLEXITY_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.perplexity.ai/models/model-cards',
+    officialUrl: 'https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview',
     description:
       'Moteur de raisonnement CoT augmenté par la recherche web temps réel Perplexity et hébergé sur infrastructure US.',
     contextDisplay: '128K',
@@ -126,7 +126,7 @@ export const PERPLEXITY_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.perplexity.ai/models/model-cards',
+    officialUrl: 'https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview',
     description:
       'Modèle léger et économique connecté au web en temps réel pour réponses factuelles rapides et sourcées en un seul appel API.',
     contextDisplay: '128K',
@@ -205,7 +205,7 @@ export const PERPLEXITY_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.perplexity.ai/models/model-cards',
+    officialUrl: 'https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview',
     successorId: 'sonar-reasoning-pro',
     description:
       'Version initiale de Sonar Reasoning consolidée dans Sonar Reasoning Pro.',

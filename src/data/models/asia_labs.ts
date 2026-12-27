@@ -17,7 +17,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://seed.bytedance.com/en/special/seed_models',
+    officialUrl: 'https://seed.bytedance.com/en/tech/seedance',
     description:
       'Générateur vidéo audiovisuel natif 4K (dialogues, effets sonores et musique en une seule passe) avec cohérence multi-images.',
     contextDisplay: '10 sec.',
@@ -53,7 +53,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://seed.bytedance.com/en/special/seed_models',
+    officialUrl: 'https://seed.bytedance.com/en/tech/seed1_5_thinking',
     description:
       'Modèle MoE de raisonnement (200B total / 20B actifs) optimisé pour les mathématiques, le code et la vision scientifique.',
     contextDisplay: '128K',
@@ -92,7 +92,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '7B',
     parametersB: 7,
     license: 'Apache 2.0',
-    officialUrl: 'https://seed.bytedance.com/en/special/seed_models',
+    officialUrl: 'https://github.com/bytedance/UI-TARS',
     huggingFaceUrl: 'https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B',
     description:
       'Modèle open source Apache 2.0 spécialisé dans le pilotage d’interfaces graphiques (GUI Agent desktop, web et mobile).',
@@ -129,7 +129,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://seed.bytedance.com/',
+    officialUrl: 'https://seed.bytedance.com/en/special/doubao_1_5_pro',
     successorId: 'seed-thinking-1-5',
     description:
       'Modèle généraliste rapide de début 2025 remplacé par les variantes Thinking Pro et Seed 2.',
@@ -171,7 +171,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '1T (32B act.)',
     parametersB: 1000,
     license: 'Modified MIT',
-    officialUrl: 'https://platform.moonshot.ai/docs/overview',
+    officialUrl: 'https://moonshotai.github.io/Kimi-K2/',
     huggingFaceUrl: 'https://huggingface.co/moonshotai/Kimi-K2-Instruct',
     description:
       'Modèle MoE open weights d’1 trillion de paramètres (32B actifs) entraîné avec l’optimiseur Muon, référence open source pour les agents et le code.',
@@ -210,7 +210,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://www.moonshot.ai',
+    officialUrl: 'https://github.com/MoonshotAI/Kimi-k1.5',
     successorId: 'kimi-k2',
     description:
       'Modèle multimodal de raisonnement long-contexte publié début 2025, dépassé par la famille Kimi K2.',
@@ -289,7 +289,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '355B (32B act.)',
     parametersB: 355,
     license: 'MIT',
-    officialUrl: 'https://docs.z.ai/',
+    officialUrl: 'https://docs.z.ai/guides/llm/glm-4.7',
     huggingFaceUrl: 'https://huggingface.co/zai-org/GLM-4.7',
     description:
       'Modèle MoE open weights MIT de Zhipu AI (Z.ai) spécialisé dans le codage agentique, l’orchestration d’outils et le raisonnement hybride.',
@@ -330,7 +330,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '355B (32B act.)',
     parametersB: 355,
     license: 'MIT',
-    officialUrl: 'https://docs.z.ai/',
+    officialUrl: 'https://docs.z.ai/guides/llm/glm-4.5',
     huggingFaceUrl: 'https://huggingface.co/zai-org/GLM-4.5',
     successorId: 'glm-4-7',
     description:
@@ -370,7 +370,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '9B',
     parametersB: 9,
     license: 'GLM-4 License',
-    officialUrl: 'https://docs.z.ai/',
+    officialUrl: 'https://github.com/zai-org/GLM-4',
     huggingFaceUrl: 'https://huggingface.co/zai-org/glm-4-9b-chat',
     successorId: 'glm-4-7',
     description:
@@ -411,7 +411,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://hunyuan.tencent.com/',
+    officialUrl: 'https://llm.hunyuan.tencent.com/',
     description:
       'Modèle hybride Mamba-Transformer de raisonnement profond développé par Tencent pour la logique avancée et les tâches longues.',
     contextDisplay: '128K',
@@ -450,7 +450,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '389B (52B act.)',
     parametersB: 389,
     license: 'Tencent Hunyuan License',
-    officialUrl: 'https://hunyuan.tencent.com/',
+    officialUrl: 'https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-Large',
     huggingFaceUrl: 'https://huggingface.co/tencent/Tencent-Hunyuan-Large',
     successorId: 'hunyuan-t1',
     description:
@@ -533,7 +533,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '456B (45.9B act.)',
     parametersB: 456,
     license: 'Apache 2.0',
-    officialUrl: 'https://www.minimax.io/platform/document',
+    officialUrl: 'https://github.com/MiniMax-AI/MiniMax-M1',
     huggingFaceUrl: 'https://huggingface.co/MiniMaxAI/MiniMax-M1-80k',
     description:
       'Premier modèle de raisonnement open weights Apache 2.0 à attention linéaire hybride (Lightning Attention) et fenêtre 1M tokens.',
@@ -574,7 +574,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '456B (45.9B act.)',
     parametersB: 456,
     license: 'MiniMax Open License',
-    officialUrl: 'https://www.minimax.io/',
+    officialUrl: 'https://github.com/MiniMax-AI/MiniMax-01',
     huggingFaceUrl: 'https://huggingface.co/MiniMaxAI/MiniMax-Text-01',
     successorId: 'minimax-m1',
     description:
@@ -617,7 +617,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '300B (47B act.)',
     parametersB: 300,
     license: 'Apache 2.0',
-    officialUrl: 'https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html',
+    officialUrl: 'https://github.com/PaddlePaddle/ERNIE',
     huggingFaceUrl: 'https://huggingface.co/baidu',
     description:
       'Famille ERNIE 4.5 passée en poids ouverts Apache 2.0 (jusqu’à 300B MoE / 47B actifs) avec compréhension multimodale avancée.',
@@ -734,7 +734,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '34.4B',
     parametersB: 34.4,
     license: 'Apache 2.0',
-    officialUrl: 'https://www.01.ai',
+    officialUrl: 'https://github.com/01-ai/Yi-1.5',
     huggingFaceUrl: 'https://huggingface.co/01-ai/Yi-1.5-34B-Chat',
     successorId: 'yi-lightning',
     description:
@@ -774,7 +774,7 @@ export const ASIA_LABS_MODELS: AIModel[] = [
     parametersDisplay: '34.4B',
     parametersB: 34.4,
     license: 'Yi License',
-    officialUrl: 'https://www.01.ai',
+    officialUrl: 'https://github.com/01-ai/Yi',
     huggingFaceUrl: 'https://huggingface.co/01-ai/Yi-34B-Chat',
     successorId: 'yi-1-5-34b',
     description:

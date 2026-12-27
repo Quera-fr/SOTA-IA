@@ -27,6 +27,8 @@ export interface Lab {
   categoriesSummary: string;
   description: string;
   headquarters: string;
+  country: string;
+  countryFlag: string;
   website: string;
   modelsDocUrl: string;
   huggingFaceOrgUrl?: string;

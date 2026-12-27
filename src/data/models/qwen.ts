@@ -14,7 +14,7 @@ export const QWEN_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire (Alibaba Cloud)',
-    officialUrl: 'https://qwen.readthedocs.io/en/latest/',
+    officialUrl: 'https://www.alibabacloud.com/help/en/model-studio/models',
     description:
       'Modèle phare multimodal d’Alibaba Cloud combinant vision native, raisonnement hybride et fenêtre de contexte 1M pour les agents complexes.',
     contextDisplay: '1M',
@@ -55,7 +55,7 @@ export const QWEN_MODELS: AIModel[] = [
     parametersDisplay: '2.4T (95B act.)',
     parametersB: 2400,
     license: 'Apache 2.0',
-    officialUrl: 'https://qwen.readthedocs.io/en/latest/',
+    officialUrl: 'https://qwen.ai/blog',
     huggingFaceUrl: 'https://huggingface.co/Qwen',
     description:
       'Architecture MoE colossale en poids ouverts Apache 2.0 (2.4 trillions total / 95B actifs) destinée au raisonnement et au code de frontière.',
@@ -95,7 +95,7 @@ export const QWEN_MODELS: AIModel[] = [
     parametersDisplay: '397B (17B act.)',
     parametersB: 397,
     license: 'Apache 2.0',
-    officialUrl: 'https://qwen.readthedocs.io/en/latest/',
+    officialUrl: 'https://qwen.ai/blog?id=qwen3.5',
     huggingFaceUrl: 'https://huggingface.co/Qwen',
     description:
       'Modèle MoE multimodal natif (397B total / 17B actifs) combinant attention linéaire hybride (Gated Delta Networks) et haute vitesse agentique.',

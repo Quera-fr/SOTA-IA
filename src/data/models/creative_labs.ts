@@ -134,7 +134,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '32B',
     parametersB: 32,
     license: 'FLUX Non-Commercial / API Pro',
-    officialUrl: 'https://docs.bfl.ai/',
+    officialUrl: 'https://docs.bfl.ai/flux_2/flux2_overview',
     huggingFaceUrl: 'https://huggingface.co/black-forest-labs',
     description:
       'Rectified Flow Transformer 32B open weights pour génération photoréaliste 4MP et édition multi-références de haute précision.',
@@ -176,7 +176,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '4B',
     parametersB: 4,
     license: 'Apache 2.0',
-    officialUrl: 'https://docs.bfl.ai/',
+    officialUrl: 'https://docs.bfl.ai/flux_2/flux2_klein_training',
     huggingFaceUrl: 'https://huggingface.co/black-forest-labs',
     description:
       'Déclinaison compacte 4B sous Apache 2.0 conçue pour la génération et l’édition sub-seconde sur GPU grand public (~13 Go VRAM).',
@@ -216,7 +216,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '12B',
     parametersB: 12,
     license: 'FLUX.1 Non-Commercial',
-    officialUrl: 'https://bfl.ai/',
+    officialUrl: 'https://bfl.ai/blog/24-08-01-bfl',
     huggingFaceUrl: 'https://huggingface.co/black-forest-labs/FLUX.1-dev',
     successorId: 'flux-2-dev',
     description:
@@ -257,7 +257,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '12B',
     parametersB: 12,
     license: 'Apache 2.0',
-    officialUrl: 'https://bfl.ai/',
+    officialUrl: 'https://bfl.ai/blog/24-08-01-bfl',
     huggingFaceUrl: 'https://huggingface.co/black-forest-labs/FLUX.1-schnell',
     successorId: 'flux-2-klein-4b',
     description:
@@ -298,7 +298,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.dev.runwayml.com/',
+    officialUrl: 'https://runway.com/research/introducing-runway-gen-4.5',
     description:
       'Modèle vidéo cinématographique de Runway assurant une cohérence stricte des personnages, décors et éclairages sur plusieurs plans.',
     contextDisplay: '10 sec.',
@@ -335,7 +335,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.dev.runwayml.com/',
+    officialUrl: 'https://runway.com/research/introducing-runway-gen-4',
     successorId: 'runway-gen-4-5',
     description:
       'Première version de la génération 4 introduisant la persistance de personnage ; supplantée par Gen-4.5.',
@@ -372,7 +372,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.dev.runwayml.com/',
+    officialUrl: 'https://runway.com/research/introducing-gen-3-alpha',
     successorId: 'runway-gen-4-5',
     description:
       'Modèle vidéo de 2024 ayant inauguré le contrôle de caméra Motion Brush ; remplacé par la série Gen-4.',
@@ -495,7 +495,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     parametersDisplay: '3.5B',
     parametersB: 3.5,
     license: 'CreativeML Open RAIL++-M',
-    officialUrl: 'https://stability.ai/',
+    officialUrl: 'https://stability.ai/news-updates/stable-diffusion-sdxl-1-announcement',
     huggingFaceUrl: 'https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0',
     successorId: 'sd-3-5-large',
     description:
@@ -536,7 +536,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://app.klingai.com/global/dev/document-api',
+    officialUrl: 'https://kling.ai/quickstart/kling-3-model-user-guide',
     description:
       'Moteur vidéo de pointe de Kuaishou combinant physique réaliste, storyboard multi-images, contrôle fin du mouvement et audio synchronisé.',
     contextDisplay: '10 sec.',
@@ -573,7 +573,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Ancienne gén.',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://app.klingai.com/global/dev/document-api',
+    officialUrl: 'https://kling.ai/quickstart/kling-2-1-model-user-guide',
     successorId: 'kling-3-0',
     description:
       'Modèle phare 2025 de Kling pour le respect strict des mouvements complexes ; remplacé par Kling 3.0.',
@@ -613,7 +613,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://help.suno.com/',
+    officialUrl: 'https://suno.com/blog/introducing-v4-5',
     description:
       'Générateur musical complet produisant chansons jusqu’à 8 minutes, pistes séparées (Add Vocals / Add Instrumentals) et mastering studio.',
     contextDisplay: '8 min.',
@@ -693,7 +693,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.lumalabs.ai/',
+    officialUrl: 'https://lumalabs.ai/ray',
     description:
       'Modèle vidéo de Luma Labs (variantes Ray 2 et Ray 2 Flash) spécialisé dans les mouvements naturels, la physique réaliste et le contrôle de caméra.',
     contextDisplay: '9 sec.',
@@ -729,7 +729,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Actif',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.lumalabs.ai/',
+    officialUrl: 'https://lumalabs.ai/photon',
     description:
       'Générateur d’images haute efficacité avec références de style, de personnage et itération conversationnelle rapide.',
     contextDisplay: 'Prompt',
@@ -765,7 +765,7 @@ export const CREATIVE_LABS_MODELS: AIModel[] = [
     status: 'Hors service',
     openWeights: false,
     license: 'Propriétaire',
-    officialUrl: 'https://docs.lumalabs.ai/',
+    officialUrl: 'https://docs.lumalabs.ai/docs/video-generation',
     successorId: 'luma-ray-2',
     description:
       'Première génération vidéo de Luma AI (Ray 1.6) ; dépassée et remplacée par Ray 2.',
