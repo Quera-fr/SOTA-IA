@@ -9,6 +9,7 @@ import {
   MODELS,
 } from '../data/models';
 import { HuggingFaceIcon, LabLogo } from '../components/LabLogo';
+import { LabEvolutionChart } from '../components/LabEvolutionChart';
 import {
   formatReleaseDate,
   getRowSurfaceClasses,
@@ -475,6 +476,9 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Graphique d'évolution des modèles occupant une frame entière au bas de la page */}
+      <LabEvolutionChart lab={lab} models={labModels} onNavigate={onNavigate} />
     </div>
   );
 };

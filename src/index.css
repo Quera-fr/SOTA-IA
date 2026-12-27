@@ -25,9 +25,11 @@
 /* Kinetic bubble transitions */
 .bubble-node {
   will-change: transform;
+  touch-action: none;
   transition:
     border-color 150ms cubic-bezier(0.2, 0, 0, 1),
-    background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .bubble-node .bubble-main {
@@ -35,6 +37,7 @@
 }
 
 .bubble-node.is-frozen .bubble-main,
+.bubble-node.is-grabbed .bubble-main,
 .bubble-node:hover .bubble-main,
 .bubble-node:focus-visible .bubble-main {
   transform: translateY(-8px);
@@ -49,6 +52,7 @@
 }
 
 .bubble-node.is-frozen .bubble-meta,
+.bubble-node.is-grabbed .bubble-meta,
 .bubble-node:hover .bubble-meta,
 .bubble-node:focus-visible .bubble-meta {
   opacity: 1;
