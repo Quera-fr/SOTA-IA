@@ -92,7 +92,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
   return (
     <div className="flex-1 flex flex-col animate-surface-enter">
       {/* En-tête du comparateur */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
           <button
             type="button"
@@ -128,7 +128,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
       </section>
 
       {/* Sélecteurs de modèles en colonnes */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div
           className={`grid grid-cols-1 ${
             models.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
@@ -218,7 +218,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
       </section>
 
       {/* Matrice API, Contexte & Latence */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-lg">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
             01 · Spécifications &amp; Tarifs API
@@ -360,7 +360,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
       </section>
 
       {/* Benchmarks comparés */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-lg">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
             02 · Benchmarks comparés
@@ -450,7 +450,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
       </section>
 
       {/* Simulateur de coût mensuel API */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-lg">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
             03 · Estimation de coût mensuel API

@@ -17,6 +17,7 @@ import { CompareView } from './views/CompareView';
 import { AgentDetailView } from './views/AgentDetailView';
 import { AgentsIndexView } from './views/AgentsIndexView';
 import { GlossaryView } from './views/GlossaryView';
+import { LegalView } from './views/LegalView';
 import { GLOSSARY_TERMS } from './data/glossary';
 import type { AgentCategory, HomeMode, LabLimit, ModelCategory, Route } from './types';
 
@@ -35,6 +36,10 @@ function parseRouteFromLocation(): Route {
 
   if (pathname === '/glossaire') {
     return { view: 'glossary' };
+  }
+
+  if (pathname === '/mentions-legales') {
+    return { view: 'legal' };
   }
 
   if (pathname.startsWith('/agent/')) {
@@ -99,6 +104,8 @@ function routeToUrl(route: Route): string {
       return '/agents/index';
     case 'glossary':
       return '/glossaire';
+    case 'legal':
+      return '/mentions-legales';
   }
 }
 
@@ -226,6 +233,9 @@ export const App: React.FC = () => {
         break;
       case 'glossary':
         document.title = `Glossaire (${GLOSSARY_TERMS.length} définitions) · Index IA`;
+        break;
+      case 'legal':
+        document.title = 'Mentions légales & Confidentialité · Index IA · Quera';
         break;
     }
   }, [route, homeMode]);
@@ -360,6 +370,23 @@ export const App: React.FC = () => {
         onNavigate={navigate}
       >
         <GlossaryView onNavigate={navigate} />
+      </LayoutShell>
+    );
+  }
+
+  if (route.view === 'legal') {
+    return (
+      <LayoutShell
+        sectionLabel="07 / Mentions légales"
+        metaLeft="Quera · LCEN & RGPD"
+        metaRight="sota-ia.quera.fr"
+        rightActionLabel="← Bulles"
+        rightActionRoute={{ view: 'home', mode: homeMode }}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+        onNavigate={navigate}
+      >
+        <LegalView onNavigate={navigate} />
       </LayoutShell>
     );
   }

@@ -123,7 +123,7 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
   return (
     <div className="flex-1 flex flex-col animate-surface-enter">
       {/* Fil d'Ariane et identité laboratoire */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
           <button
             type="button"
@@ -179,9 +179,9 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
-          <div className="lg:col-span-8 flex items-center gap-gutter-lg">
-            <div className="w-16 h-16 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex items-center justify-center shrink-0 text-light-on-surface dark:text-dark-on-surface">
-              <LabLogo labId={lab.id} className="w-9 h-9" />
+          <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-center gap-gutter-md sm:gap-gutter-lg">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex items-center justify-center shrink-0 text-light-on-surface dark:text-dark-on-surface">
+              <LabLogo labId={lab.id} className="w-8 h-8 sm:w-9 sm:h-9" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-gutter-md mb-gutter-xs">
@@ -242,13 +242,13 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
       <LabEvolutionChart lab={lab} models={labModels} onNavigate={onNavigate} />
 
       {/* Onglets par catégorie + Filtre cycle de vie */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg flex-1 flex flex-col">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-lg flex-1 flex flex-col">
         <div className="w-full">
           <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
             <div
               role="tablist"
               aria-label="Catégories de modèles"
-              className="flex flex-wrap items-center gap-gutter-lg md:gap-gutter-xl"
+              className="flex items-center gap-gutter-md md:gap-gutter-xl overflow-x-auto max-w-full"
             >
               {tabItems.map((tab, idx) => {
                 const active = selectedCategory === tab.id;
@@ -301,9 +301,94 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
             </div>
           </div>
 
-          {/* Liste tabulaire épurée des modèles */}
+          {/* Liste cartes mobile (< md) + tableau complet (md+) */}
           <div role="tabpanel" className="py-gutter-lg">
-            <div className="w-full overflow-x-auto">
+            {/* Cartes mobiles sans scroll horizontal */}
+            <div className="md:hidden divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
+              {filteredModels.map((model: AIModel) => {
+                const subdued = isSubduedModel(model);
+                return (
+                  <article
+                    key={model.id}
+                    onClick={() => onNavigate({ view: 'model', modelId: model.id })}
+                    className={`p-3.5 space-y-2.5 cursor-pointer transition-colors ${getRowSurfaceClasses(
+                      model.lifecycle,
+                    )}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <span
+                          className={`font-title text-title-md ${
+                            subdued
+                              ? 'text-[#444A4E] dark:text-[#9AA0A4]'
+                              : 'text-light-on-surface dark:text-dark-on-surface'
+                          }`}
+                        >
+                          {model.name}
+                        </span>
+                        <LifecycleBadge model={model} />
+                      </div>
+                      <span className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">
+                        {formatReleaseDate(model.releaseDate)}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-[11px]">
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          Catégorie
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface">
+                          {model.category}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          {model.parametersDisplay ? 'Paramètres' : 'Contexte'}
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                          {model.parametersDisplay ?? model.contextDisplay}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          Tarif
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                          {model.priceTableDisplay}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          MMLU-Pro
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                          {model.benchmarks.mmluPro !== null
+                            ? `${model.benchmarks.mmluPro.toFixed(1)}%`
+                            : '—'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="pt-1 flex items-center justify-between gap-2">
+                      <ModelSourceLink model={model} variant="compact" />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onNavigate({ view: 'model', modelId: model.id });
+                        }}
+                        className="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary"
+                      >
+                        Ouvrir →
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="hidden md:block w-full overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-light-outline-variant dark:border-dark-outline-variant">

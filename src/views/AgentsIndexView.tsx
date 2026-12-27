@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AGENT_CATEGORY_LABELS, AGENTS, getAllAgentCategories } from '../data/agents';
+import { MODELS } from '../data/models';
 import { AgentLogo, GitHubIcon } from '../components/AgentLogo';
 import type { AgentCategory, AIAgent, Route } from '../types';
 
@@ -164,7 +165,7 @@ export const AgentsIndexView: React.FC<AgentsIndexViewProps> = ({ onNavigate }) 
   return (
     <div className="flex-1 flex flex-col animate-surface-enter">
       {/* En-tête de l'index Agents */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
           <button
             type="button"
@@ -182,7 +183,7 @@ export const AgentsIndexView: React.FC<AgentsIndexViewProps> = ({ onNavigate }) 
             onClick={() => onNavigate({ view: 'index' })}
             className="inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary"
           >
-            <span>Index Modèles (204) →</span>
+            <span>Index Modèles ({MODELS.length}) →</span>
           </button>
         </div>
 
@@ -346,8 +347,8 @@ export const AgentsIndexView: React.FC<AgentsIndexViewProps> = ({ onNavigate }) 
         </div>
       </section>
 
-      {/* Tableau complet des 30 agents */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-lg flex-1">
+      {/* Tableau complet des 30 agents (md+) + cartes mobiles (< md) */}
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-lg flex-1">
         {filteredAgents.length === 0 ? (
           <div className="py-section text-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
             <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mb-gutter-sm">
@@ -364,8 +365,110 @@ export const AgentsIndexView: React.FC<AgentsIndexViewProps> = ({ onNavigate }) 
             )}
           </div>
         ) : (
-          <div className="w-full overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+          <>
+            {/* Cartes mobiles (< md) sans scroll horizontal */}
+            <div className="md:hidden divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
+              {filteredAgents.map((agent) => {
+                const capBadges = getCapBadges(agent);
+                const isOpen = agent.sovereignty.openSource && Boolean(agent.githubUrl);
+                return (
+                  <article
+                    key={agent.id}
+                    onClick={() => onNavigate({ view: 'agent', agentId: agent.id })}
+                    className="p-3.5 space-y-2.5 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low cursor-pointer transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <AgentLogo agentId={agent.id} className="w-5 h-5 shrink-0" />
+                        <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">
+                          {agent.name}
+                        </span>
+                        {agent.sovereignty.openSource && (
+                          <span className="inline-flex items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-2 py-0.5 font-label text-[10px] text-light-secondary dark:text-dark-secondary uppercase shrink-0">
+                            Open
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[16px] leading-none shrink-0" aria-label={agent.country}>
+                        {agent.countryFlag}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-[11px]">
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          Catégorie
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface">
+                          {agent.category}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          Modèles
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface">
+                          {agent.modelFreedom}
+                        </span>
+                      </div>
+                      <div className="col-span-2">
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          Tarif
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface">
+                          {agent.pricingSummary}
+                        </span>
+                      </div>
+                    </div>
+
+                    {capBadges.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {capBadges.map((b) => (
+                          <span
+                            key={b}
+                            className="inline-flex items-center rounded-full border border-light-outline-variant/80 dark:border-dark-outline-variant px-2 py-0.5 font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                          >
+                            {b}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="pt-1 flex items-center justify-between gap-2">
+                      <a
+                        href={isOpen ? agent.githubUrl! : agent.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant/80 dark:border-dark-outline-variant px-2.5 py-0.5 font-mono text-[11px] text-light-on-surface dark:text-dark-on-surface"
+                      >
+                        {isOpen ? (
+                          <>
+                            <GitHubIcon className="w-3.5 h-3.5" />
+                            <span>GitHub ↗</span>
+                          </>
+                        ) : (
+                          <span>Officiel ↗</span>
+                        )}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onNavigate({ view: 'agent', agentId: agent.id });
+                        }}
+                        className="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary"
+                      >
+                        Ouvrir →
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="hidden md:block w-full overflow-x-auto">
+              <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-light-outline-variant dark:border-dark-outline-variant">
                   <th scope="col" className="py-gutter-sm pl-gutter-sm pr-gutter-md">
@@ -523,7 +626,8 @@ export const AgentsIndexView: React.FC<AgentsIndexViewProps> = ({ onNavigate }) 
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </section>
     </div>

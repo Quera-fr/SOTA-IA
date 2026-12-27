@@ -25,9 +25,18 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
-const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt']);
+const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.xml']);
+
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
 
 /**
  * Liste blanche stricte des fournisseurs autorisés pour /api/test-model (protection SSRF).
@@ -148,9 +157,9 @@ function getClientIp(req) {
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
   res.writeHead(status, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
   });
   res.end(body);
 }
@@ -382,10 +391,9 @@ function sendFile(req, res, filePath, isIndexFallback = false) {
     }
 
     const headers = {
+      ...SECURITY_HEADERS,
       'Content-Type': contentType,
       'Cache-Control': cacheControl,
-      'X-Content-Type-Options': 'nosniff',
-      'Referrer-Policy': 'strict-origin-when-cross-origin',
     };
 
     if (shouldGzip) {
@@ -411,6 +419,18 @@ function sendFile(req, res, filePath, isIndexFallback = false) {
 }
 
 const server = http.createServer((req, res) => {
+  // Redirection HTTP -> HTTPS en production (Heroku routeur)
+  const forwardedProto = req.headers['x-forwarded-proto'];
+  const host = req.headers.host;
+  if (forwardedProto === 'http' && host) {
+    res.writeHead(301, {
+      ...SECURITY_HEADERS,
+      Location: `https://${host}${req.url || '/'}`,
+    });
+    res.end();
+    return;
+  }
+
   let pathname = '/';
   try {
     pathname = decodeURIComponent(new URL(req.url || '/', 'http://localhost').pathname);

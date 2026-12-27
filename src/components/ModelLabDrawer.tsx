@@ -274,7 +274,7 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
       {/* Panneau latéral 1px */}
       <div className="relative z-10 w-full max-w-2xl h-full bg-light-surface dark:bg-dark-surface border-l border-light-outline-variant dark:border-dark-outline-variant flex flex-col shadow-2xl">
         {/* En-tête du Drawer */}
-        <div className="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex items-center justify-between gap-gutter-md shrink-0">
+        <div className="px-4 sm:px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex items-center justify-between gap-gutter-md shrink-0">
           <div className="min-w-0">
             <div className="font-mono text-[11px] uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Laboratoire · Tester &amp; Code
@@ -316,7 +316,7 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-gutter-sm py-gutter-sm flex items-center justify-center gap-1.5 font-label text-label-sm uppercase transition-colors ${
+                className={`px-2 sm:px-gutter-sm py-gutter-sm flex items-center justify-center gap-1 sm:gap-1.5 font-label text-[11px] sm:text-label-sm uppercase transition-colors ${
                   idx < 2
                     ? 'border-r border-light-outline-variant dark:border-dark-outline-variant'
                     : ''
@@ -326,7 +326,7 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low'
                 }`}
               >
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                <span className="material-symbols-outlined text-[16px] hidden sm:inline-block" aria-hidden="true">
                   {tab.icon}
                 </span>
                 <span className="truncate">{tab.label}</span>
@@ -336,7 +336,7 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
         </div>
 
         {/* Contenu défilable */}
-        <div className="flex-1 overflow-y-auto px-gutter-lg py-gutter-lg space-y-gutter-lg">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-gutter-lg py-gutter-lg space-y-gutter-lg">
           {model.lifecycle === 'deprecated' && (
             <div className="p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant bg-[#E4E8EB] dark:bg-[#1B2023] text-body-sm text-light-on-surface dark:text-dark-on-surface flex flex-col gap-gutter-xs">
               <div className="font-label text-label-sm uppercase">Modèle hors service</div>

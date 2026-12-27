@@ -89,7 +89,7 @@ export const AgentDetailView: React.FC<AgentDetailViewProps> = ({ agent, onNavig
   return (
     <div className="flex-1 flex flex-col animate-surface-enter">
       {/* En-tête fiche agent */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
           <button
             type="button"
@@ -211,7 +211,7 @@ export const AgentDetailView: React.FC<AgentDetailViewProps> = ({ agent, onNavig
       </section>
 
       {/* Bloc 01 : Synthèse, Modèles actifs & Skills tendance */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-lg">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
             01 · Synthèse, Modèles actifs &amp; Skills tendance
@@ -330,7 +330,7 @@ export const AgentDetailView: React.FC<AgentDetailViewProps> = ({ agent, onNavig
       </section>
 
       {/* Bloc 02 : Matrice des Capacités */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-lg">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
             02 · Capacités &amp; Contrôle de l&apos;environnement
@@ -340,7 +340,24 @@ export const AgentDetailView: React.FC<AgentDetailViewProps> = ({ agent, onNavig
           </span>
         </div>
 
-        <div className="w-full overflow-x-auto">
+        {/* Cartes mobiles (< md) sans scroll horizontal */}
+        <div className="md:hidden divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
+          {agent.capabilities.map((cap) => (
+            <div key={cap.key} className="py-3.5 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                  {cap.label}
+                </span>
+                <SupportBadge support={cap.support} />
+              </div>
+              <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                {cap.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:block w-full overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-light-outline-variant dark:border-dark-outline-variant">
@@ -387,7 +404,7 @@ export const AgentDetailView: React.FC<AgentDetailViewProps> = ({ agent, onNavig
       </section>
 
       {/* Bloc 03 : Contexte, Mémoire & Extensibilité */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
         <div className="lg:col-span-6 lg:pr-gutter-xl lg:border-r border-light-outline-variant dark:border-dark-outline-variant">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-gutter-md">
             03 · Contexte &amp; Mémoire des conversations
@@ -457,7 +474,7 @@ export const AgentDetailView: React.FC<AgentDetailViewProps> = ({ agent, onNavig
       </section>
 
       {/* Bloc 05 & 06 : Tarification, Souveraineté & Alternatives similaires */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
         <div className="lg:col-span-6 lg:pr-gutter-xl lg:border-r border-light-outline-variant dark:border-dark-outline-variant">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-gutter-lg">
             05 · Tarification &amp; Abonnements

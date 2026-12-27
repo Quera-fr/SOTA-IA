@@ -197,7 +197,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
   return (
     <div className="flex-1 flex flex-col animate-surface-enter">
       {/* En-tête de l'index complet */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
           <button
             type="button"
@@ -457,8 +457,8 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Tableau complet */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-lg flex-1">
+      {/* Tableau complet (md+) + cartes mobiles (< md) */}
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-lg flex-1">
         {filteredModels.length === 0 ? (
           <div className="py-section text-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
             <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mb-gutter-sm">
@@ -475,8 +475,119 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             )}
           </div>
         ) : (
-          <div className="w-full overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+          <>
+            {/* Vue cartes mobiles (< md) sans scroll horizontal */}
+            <div className="md:hidden divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
+              {filteredModels.map((model) => {
+                const lab = LABS_BY_ID[model.labId];
+                const isChecked = compareSelection.includes(model.id);
+                const subdued = isSubduedModel(model);
+
+                return (
+                  <article
+                    key={model.id}
+                    onClick={() => onNavigate({ view: 'model', modelId: model.id })}
+                    className={`p-3.5 space-y-2.5 cursor-pointer transition-colors ${getRowSurfaceClasses(
+                      model.lifecycle,
+                      isChecked,
+                    )}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`font-title text-title-md ${
+                              subdued
+                                ? 'text-[#444A4E] dark:text-[#9AA0A4]'
+                                : 'text-light-on-surface dark:text-dark-on-surface'
+                            }`}
+                          >
+                            {model.name}
+                          </span>
+                          <LifecycleBadge model={model} />
+                        </div>
+                        <div className="mt-1 flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                          <LabLogo labId={lab.id} className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{lab.name}</span>
+                          <span aria-label={lab.country}>{lab.countryFlag}</span>
+                          <span>·</span>
+                          <span className="font-mono text-[11px] tabular-nums">
+                            {formatReleaseDate(model.releaseDate)}
+                          </span>
+                        </div>
+                      </div>
+                      <label
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 shrink-0 py-0.5 font-mono text-[10px] uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => toggleCompare(model.id)}
+                          aria-label={`Sélectionner ${model.name} pour comparaison`}
+                          className="w-4 h-4 rounded-sm accent-accent cursor-pointer"
+                        />
+                        <span>Cmp</span>
+                      </label>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-[11px]">
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          {model.parametersDisplay ? 'Paramètres' : 'Catégorie'}
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                          {model.parametersDisplay ?? model.category}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          Contexte
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                          {model.contextDisplay}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          Tarif
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                          {model.priceTableDisplay}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase block text-[10px]">
+                          MMLU-Pro
+                        </span>
+                        <span className="text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                          {model.benchmarks.mmluPro !== null
+                            ? `${model.benchmarks.mmluPro.toFixed(1)}%`
+                            : '—'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="pt-1 flex items-center justify-between gap-2">
+                      <ModelSourceLink model={model} variant="compact" />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onNavigate({ view: 'model', modelId: model.id });
+                        }}
+                        className="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary"
+                      >
+                        Ouvrir →
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="hidden md:block w-full overflow-x-auto">
+              <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-light-outline-variant dark:border-dark-outline-variant">
                   <th
@@ -687,7 +798,8 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
 
         {/* Légende discrète des états */}

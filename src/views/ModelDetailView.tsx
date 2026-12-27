@@ -59,7 +59,7 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
       {subdued && (
         <div
           role="note"
-          className={`px-gutter-lg md:px-gutter-xl py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm ${
+          className={`px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm ${
             model.lifecycle === 'deprecated'
               ? 'bg-[#D8DDE1] dark:bg-[#171B1E] text-[#3F4448] dark:text-[#9CA2A6]'
               : 'bg-[#E4E8EB] dark:bg-[#1B2023] text-[#454A4E] dark:text-[#A4AAAE]'
@@ -89,7 +89,7 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
 
       {/* En-tête de fiche modèle */}
       <section
-        className={`px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant ${
+        className={`px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant ${
           subdued ? 'bg-[#ECEFF1]/60 dark:bg-[#161A1D]/60' : ''
         }`}
       >
@@ -193,7 +193,7 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
       </section>
 
       {/* Bloc 1 : API, Prix & Limites techniques */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-lg">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
             01 · API, Prix &amp; Limites techniques
@@ -272,7 +272,7 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
       </section>
 
       {/* Bloc 2 : Benchmarks & Performances */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-lg">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
             02 · Benchmarks &amp; Performances
@@ -283,8 +283,75 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
         </div>
 
         {hasAnyBenchmark ? (
-          <div className="w-full overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+          <>
+            {/* Vue cartes mobiles (< sm) sans scroll horizontal */}
+            <div className="sm:hidden divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
+              {BENCHMARK_ROWS.map((row) => {
+                const scores = [
+                  model.benchmarks[row.key],
+                  ...peers.map((p) => p.benchmarks[row.key]),
+                ];
+                const validScores = scores.filter((v): v is number => v !== null);
+                const bestScore = validScores.length > 0 ? Math.max(...validScores) : null;
+                const selfVal = model.benchmarks[row.key];
+
+                return (
+                  <div key={row.key} className="py-3 space-y-2">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                        {row.label}
+                      </span>
+                      <span className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {row.domain}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                      <div className="p-2 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                        <span className="block text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                          {model.name}
+                        </span>
+                        <span
+                          className={`tabular-nums ${
+                            selfVal !== null && selfVal === bestScore
+                              ? 'text-light-secondary dark:text-dark-secondary font-medium'
+                              : 'text-light-on-surface dark:text-dark-on-surface'
+                          }`}
+                        >
+                          {selfVal !== null ? `${selfVal.toFixed(1)}%` : '—'}
+                        </span>
+                      </div>
+                      {peers.map((peer) => {
+                        const val = peer.benchmarks[row.key];
+                        return (
+                          <button
+                            key={peer.id}
+                            type="button"
+                            onClick={() => onNavigate({ view: 'model', modelId: peer.id })}
+                            className="text-left p-2 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest"
+                          >
+                            <span className="block text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                              {peer.name}
+                            </span>
+                            <span
+                              className={`tabular-nums ${
+                                val !== null && val === bestScore
+                                  ? 'text-light-on-surface dark:text-dark-on-surface font-medium'
+                                  : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
+                              }`}
+                            >
+                              {val !== null ? `${val.toFixed(1)}%` : '—'}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="hidden sm:block w-full overflow-x-auto">
+              <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-light-outline-variant dark:border-dark-outline-variant">
                   <th
@@ -376,7 +443,8 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         ) : (
           <div className="border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
             <div>
@@ -406,7 +474,7 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({ model, onNavig
       </section>
 
       {/* Bloc 3 & 4 : Cas d'usage & Abonnements */}
-      <section className="px-gutter-lg md:px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
         <div className="lg:col-span-6 lg:pr-gutter-xl lg:border-r border-light-outline-variant dark:border-dark-outline-variant">
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-gutter-lg">
             03 · Cas d&apos;usage recommandés

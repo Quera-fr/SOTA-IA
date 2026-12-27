@@ -18,6 +18,7 @@ interface LetterGroup {
 export const GlossaryView: React.FC<GlossaryViewProps> = ({ onNavigate }) => {
   const [query, setQuery] = useState('');
   const [activeId, setActiveId] = useState<string>(GLOSSARY_TERMS[0]?.id ?? '');
+  const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
 
   const filteredTerms = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -93,6 +94,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ onNavigate }) => {
   }, []);
 
   const scrollToTerm = (id: string) => {
+    setMobileIndexOpen(false);
     if (query) {
       setQuery('');
       requestAnimationFrame(() => {
@@ -119,7 +121,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ onNavigate }) => {
   return (
     <div className="flex-1 flex flex-col animate-surface-enter">
       {/* En-tête de la page Glossaire */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-lg pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="mb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <button
             type="button"
@@ -218,8 +220,25 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ onNavigate }) => {
             )}
           </div>
 
+          {/* Bouton dépliable sur mobile pour ne pas bloquer la lecture des définitions */}
+          <button
+            type="button"
+            onClick={() => setMobileIndexOpen((o) => !o)}
+            aria-expanded={mobileIndexOpen}
+            className="lg:hidden px-gutter-md py-2.5 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+          >
+            <span>Sommaire alphabétique ({GLOSSARY_TERMS.length} termes)</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              {mobileIndexOpen ? 'expand_less' : 'expand_more'}
+            </span>
+          </button>
+
           {/* Liste complète A -> Z */}
-          <div className="overflow-y-auto max-h-72 lg:max-h-none flex-1 px-gutter-md py-gutter-md">
+          <div
+            className={`${
+              mobileIndexOpen ? 'block max-h-72' : 'hidden'
+            } lg:block lg:max-h-none overflow-y-auto flex-1 px-gutter-md py-gutter-md`}
+          >
             <div className="space-y-gutter-md">
               {allGroups.map((group) => (
                 <div key={group.letter}>
@@ -261,7 +280,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ onNavigate }) => {
         {/* Colonne principale : définitions complètes séparées par un long trait ----- */}
         <section
           aria-label="Définitions du glossaire"
-          className="lg:col-span-8 xl:col-span-9 px-gutter-lg md:px-gutter-xl py-gutter-xl"
+          className="lg:col-span-8 xl:col-span-9 px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-xl"
         >
           {filteredGroups.length === 0 ? (
             <div className="py-gutter-2xl text-center">

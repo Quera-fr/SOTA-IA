@@ -613,7 +613,7 @@ export const LabEvolutionChart: React.FC<LabEvolutionChartProps> = ({
     <section
       id="lab-evolution-chart"
       aria-label={`Évolution des modèles ${lab.name}`}
-      className="flex flex-col border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-lg md:px-gutter-xl py-gutter-lg"
+      className="flex flex-col border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 sm:px-gutter-lg md:px-gutter-xl py-gutter-lg"
     >
       {/* En-tête de la frame graphique */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
@@ -692,7 +692,7 @@ export const LabEvolutionChart: React.FC<LabEvolutionChartProps> = ({
       {/* Zone graphique à hauteur fixe identique à la frame des bulles de la Home */}
       <div
         ref={containerRef}
-        className="relative h-[480px] md:h-[600px] my-gutter-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden"
+        className="relative h-[340px] sm:h-[460px] md:h-[600px] my-gutter-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden"
       >
         <svg
           width={layout.w}

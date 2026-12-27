@@ -228,13 +228,15 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     }
   }, [visibleItems, hoveredItem, grabbedId]);
 
-  // Adapte finement l'échelle si la hauteur d'écran est compacte (ex. laptop 13")
+  // Adapte finement l'échelle sur mobile (largeur étroite) et laptop compact (hauteur réduite)
   useEffect(() => {
     const updateFactor = () => {
       const rect = layerRef.current?.getBoundingClientRect();
-      if (!rect || rect.height <= 0) return;
+      if (!rect || rect.height <= 0 || rect.width <= 0) return;
       const heightRatio = Math.min(1, Math.max(0.74, rect.height / 620));
-      setViewportFactor((prev) => (Math.abs(prev - heightRatio) > 0.03 ? heightRatio : prev));
+      const widthRatio = Math.min(1, Math.max(0.56, rect.width / 700));
+      const nextRatio = Math.min(heightRatio, widthRatio);
+      setViewportFactor((prev) => (Math.abs(prev - nextRatio) > 0.03 ? nextRatio : prev));
     };
     updateFactor();
     window.addEventListener('resize', updateFactor);
@@ -701,7 +703,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
   return (
     <div className="flex-1 min-h-0 flex flex-col animate-surface-enter">
       {/* En-tête compact sur une ligne — Index Complet en haut à droite, filtres sous le texte */}
-      <section className="px-gutter-lg md:px-gutter-xl pt-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+      <section className="px-4 sm:px-gutter-lg md:px-gutter-xl pt-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
         {/* Bouton Index Complet maintenu en haut à droite (adapté au mode actif) */}
         <div className="mb-gutter-sm flex items-center justify-end">
           <button
@@ -850,13 +852,13 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         </div>
       </section>
 
-      {/* Champ cinétique ouvert — occupe exactement le reste du viewport sans scroll */}
+      {/* Champ cinétique ouvert — occupe exactement le reste du viewport sans scroll sur desktop */}
       <section
         id="bubble-arena"
         aria-label={
           homeMode === 'models' ? "Entreprises d'IA populaires" : 'Agents & IDE IA populaires'
         }
-        className="relative flex-1 min-h-[480px] md:min-h-0 overflow-hidden bg-light-surface dark:bg-dark-surface"
+        className="relative flex-1 min-h-[440px] sm:min-h-[480px] md:min-h-0 overflow-hidden bg-light-surface dark:bg-dark-surface"
       >
         {/* Lignes de repère architecturales subtiles 1px */}
         <div
@@ -900,7 +902,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         {hoveredItem && (
           <div
             aria-live="polite"
-            className="pointer-events-none absolute bottom-gutter-md right-gutter-lg z-30 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
+            className="pointer-events-none absolute bottom-3 left-3 right-3 sm:left-auto sm:bottom-gutter-md sm:right-gutter-lg z-30 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 px-gutter-md py-gutter-xs font-mono text-[11px] sm:text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums truncate text-center sm:text-left"
           >
             {hoveredItem.hoverSummary}
           </div>
