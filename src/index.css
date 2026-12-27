@@ -26,37 +26,35 @@
 .bubble-node {
   will-change: transform;
   touch-action: none;
+}
+
+.bubble-shell {
   transition:
+    width 180ms cubic-bezier(0.2, 0, 0, 1),
+    height 180ms cubic-bezier(0.2, 0, 0, 1),
     border-color 150ms cubic-bezier(0.2, 0, 0, 1),
     background-color 150ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.bubble-node .bubble-main {
-  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.bubble-node.is-frozen .bubble-main,
-.bubble-node.is-grabbed .bubble-main,
-.bubble-node:hover .bubble-main,
-.bubble-node:focus-visible .bubble-main {
-  transform: translateY(-8px);
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .bubble-node .bubble-meta {
+  max-height: 0;
   opacity: 0;
-  transform: translateY(4px);
+  margin-top: 0;
+  overflow: hidden;
   transition:
+    max-height 180ms cubic-bezier(0.2, 0, 0, 1),
     opacity 150ms cubic-bezier(0.2, 0, 0, 1),
-    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+    margin-top 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .bubble-node.is-frozen .bubble-meta,
 .bubble-node.is-grabbed .bubble-meta,
 .bubble-node:hover .bubble-meta,
 .bubble-node:focus-visible .bubble-meta {
+  max-height: 22px;
   opacity: 1;
-  transform: translateY(0);
+  margin-top: 4px;
 }
 
 /* Subtle surface fade-in */

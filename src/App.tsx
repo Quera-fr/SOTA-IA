@@ -369,7 +369,8 @@ export const App: React.FC = () => {
       homeAgentCategory === 'all'
         ? AGENTS
         : AGENTS.filter((a) => a.category === homeAgentCategory);
-    const displayedAgentsCount = Math.min(labLimit, matchingAgents.length);
+    const displayedAgentsCount =
+      labLimit === 30 ? matchingAgents.length : Math.min(labLimit, matchingAgents.length);
     const openCount = matchingAgents.filter((a) => a.sovereignty.openSource).length;
 
     return (
@@ -405,7 +406,8 @@ export const App: React.FC = () => {
     homeCategory === 'all'
       ? LABS
       : LABS.filter((l) => getModelsByLab(l.id).some((m) => m.category === homeCategory));
-  const displayedHomeLabsCount = Math.min(labLimit, matchingHomeLabs.length);
+  const displayedHomeLabsCount =
+    labLimit === 30 ? matchingHomeLabs.length : Math.min(labLimit, matchingHomeLabs.length);
   const matchingHomeModelsCount =
     homeCategory === 'all'
       ? MODELS.length

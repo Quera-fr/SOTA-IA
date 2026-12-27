@@ -5,6 +5,7 @@ import {
   estimateInferenceVram,
   getFineTuningGuide,
   getImportSnippets,
+  getOllamaModelUrl,
   getProviderOptionsForModel,
   getSamplePromptsForModel,
   isTextChatTestable,
@@ -114,6 +115,7 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
     () => estimateInferenceVram(model.parametersB),
     [model.parametersB],
   );
+  const ollamaUrl = useMemo(() => getOllamaModelUrl(model), [model]);
 
   const [activeTab, setActiveTab] = useState<DrawerTab>('python');
   const [serverProviders, setServerProviders] = useState<Record<string, boolean>>({});
@@ -638,16 +640,31 @@ export const ModelLabDrawer: React.FC<ModelLabDrawerProps> = ({
                     {inferenceVram}
                   </span>
                 </div>
-                {model.openWeights && model.huggingFaceUrl && (
-                  <a
-                    href={model.huggingFaceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 font-mono text-[11px] text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary"
-                  >
-                    <span>Ouvrir sur Hugging Face</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
+                {model.openWeights && (model.huggingFaceUrl || ollamaUrl) && (
+                  <div className="flex flex-wrap items-center gap-gutter-xs">
+                    {model.huggingFaceUrl && (
+                      <a
+                        href={model.huggingFaceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 font-mono text-[11px] text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors"
+                      >
+                        <span>Ouvrir sur Hugging Face</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {ollamaUrl && (
+                      <a
+                        href={ollamaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 font-mono text-[11px] text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors"
+                      >
+                        <span>Ouvrir sur Ollama</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
 

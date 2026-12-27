@@ -224,7 +224,7 @@ export const AgentsIndexView: React.FC<AgentsIndexViewProps> = ({ onNavigate }) 
 
           <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
-              Cat.
+              Catégorie
             </span>
             <span className="inline-flex items-center gap-0.5 min-w-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface pointer-events-none">
               <span className="truncate">

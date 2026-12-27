@@ -142,7 +142,8 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
           : LABS.filter((lab) =>
               getModelsByLab(lab.id).some((m) => m.category === selectedCategory),
             );
-      return matching.slice(0, labLimit).map((lab) => {
+      const limited = labLimit === 30 ? matching : matching.slice(0, labLimit);
+      return limited.map((lab) => {
         const list = getModelsByLab(lab.id);
         const matchingCount =
           selectedCategory === 'all'
@@ -178,7 +179,9 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
         ? AGENTS
         : AGENTS.filter((a) => a.category === selectedAgentCategory);
 
-    return matchingAgents.slice(0, labLimit).map((agent) => ({
+    const limitedAgents =
+      labLimit === 30 ? matchingAgents : matchingAgents.slice(0, labLimit);
+    return limitedAgents.map((agent) => ({
       id: `agent:${agent.id}`,
       kind: 'agent' as const,
       name: agent.name,
@@ -786,7 +789,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
                       : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
                   }`}
                 >
-                  {count}
+                  {count === 30 ? '30+' : count}
                 </button>
               );
             })}
@@ -910,7 +913,11 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
             const px = Math.round(basePx * BUBBLE_SIZE_BOOST);
             const isHovered = hoveredItem?.id === item.id;
             const isGrabbed = grabbedId === item.id;
-            const compactMeta = px < 92;
+            const isExpanded = isHovered || isGrabbed;
+            const minHoverPx = item.name.length >= 14 ? 152 : item.name.length >= 10 ? 138 : 126;
+            const shellPx = isExpanded
+              ? Math.max(Math.round(px * 1.24), minHoverPx)
+              : px;
             const rawId =
               item.kind === 'lab'
                 ? item.id.slice('lab:'.length)
@@ -941,37 +948,48 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
                 onBlur={() => setItemFrozen(item.id, false)}
                 style={{ width: `${px}px`, height: `${px}px` }}
                 aria-label={item.ariaLabel}
-                className={`bubble-node absolute top-0 left-0 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border flex flex-col items-center justify-center text-light-on-surface dark:text-dark-on-surface select-none focus-visible:outline-none ${
+                className={`bubble-node absolute top-0 left-0 rounded-full select-none focus-visible:outline-none ${
                   isGrabbed
-                    ? 'is-grabbed z-30 cursor-grabbing border-light-secondary dark:border-dark-secondary shadow-[0_12px_28px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.55)]'
+                    ? 'is-grabbed z-40 cursor-grabbing'
                     : isHovered
-                      ? 'is-frozen z-20 cursor-grab border-light-primary dark:border-dark-primary'
-                      : 'z-10 cursor-grab border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary focus-visible:border-light-primary dark:focus-visible:border-dark-primary'
+                      ? 'is-frozen z-30 cursor-grab'
+                      : 'z-10 cursor-grab'
                 }`}
               >
-                <div className="bubble-main flex flex-col items-center justify-center pointer-events-none px-1 text-center max-w-[96%]">
-                  <div className="text-light-on-surface dark:text-dark-on-surface flex items-center justify-center leading-none">
+                <span
+                  style={{ width: `${shellPx}px`, height: `${shellPx}px` }}
+                  className={`bubble-shell pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border flex flex-col items-center justify-center text-light-on-surface dark:text-dark-on-surface px-3 text-center ${
+                    isGrabbed
+                      ? 'border-light-secondary dark:border-dark-secondary shadow-[0_14px_32px_-8px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_32px_-8px_rgba(0,0,0,0.6)]'
+                      : isHovered
+                        ? 'border-light-primary dark:border-dark-primary shadow-[0_10px_26px_-8px_rgba(0,0,0,0.14)] dark:shadow-[0_10px_26px_-8px_rgba(0,0,0,0.48)]'
+                        : 'border-light-outline-variant dark:border-dark-outline-variant'
+                  }`}
+                >
+                  <span className="text-light-on-surface dark:text-dark-on-surface flex items-center justify-center leading-none shrink-0">
                     {item.kind === 'lab' ? (
                       <LabLogo labId={rawId} className={getIconSizeClass(basePx)} />
                     ) : (
                       <AgentLogo agentId={rawId} className={getIconSizeClass(basePx)} />
                     )}
-                  </div>
+                  </span>
                   <span
-                    className={`font-label text-light-on-surface dark:text-dark-on-surface mt-1.5 leading-tight whitespace-nowrap max-w-full overflow-hidden text-ellipsis ${getLabelClass(
-                      px,
-                      item.name.length,
-                    )}`}
+                    className={`font-label text-light-on-surface dark:text-dark-on-surface mt-1.5 leading-tight max-w-full ${
+                      isExpanded
+                        ? item.name.length >= 15
+                          ? 'text-[10.5px] whitespace-normal break-words'
+                          : 'text-label-sm whitespace-nowrap'
+                        : `whitespace-nowrap overflow-hidden text-ellipsis ${getLabelClass(
+                            px,
+                            item.name.length,
+                          )}`
+                    }`}
                   >
                     {item.name}
                   </span>
-                </div>
-                <span
-                  className={`bubble-meta pointer-events-none absolute left-0 right-0 text-center font-mono text-light-secondary dark:text-dark-secondary tabular-nums ${
-                    compactMeta ? 'bottom-1.5 text-[9px]' : 'bottom-3 text-mono-sm'
-                  }`}
-                >
-                  {item.metaText}
+                  <span className="bubble-meta max-w-full truncate font-mono text-[10px] text-light-secondary dark:text-dark-secondary tabular-nums leading-tight">
+                    {item.metaText}
+                  </span>
                 </span>
               </button>
             );

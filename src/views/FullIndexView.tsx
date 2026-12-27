@@ -55,6 +55,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
   const [lifecycleFilter, setLifecycleFilter] = useState<LifecycleFilter>('all');
   const [sizeFilter, setSizeFilter] = useState<SizeFilter>('all');
   const [openWeightsOnly, setOpenWeightsOnly] = useState(false);
+  const [referenceOnly, setReferenceOnly] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>('default');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [compareSelection, setCompareSelection] = useState<string[]>([]);
@@ -66,6 +67,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
       if (selectedLab !== 'all' && m.labId !== selectedLab) return false;
       if (selectedCategory !== 'all' && m.category !== selectedCategory) return false;
       if (openWeightsOnly && !m.openWeights) return false;
+      if (referenceOnly && m.badge !== 'Référence') return false;
       if (lifecycleFilter === 'sota' && m.lifecycle !== 'sota') return false;
       if (lifecycleFilter === 'archived' && m.lifecycle === 'sota') return false;
       if (sizeFilter !== 'all') {
@@ -132,6 +134,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
     lifecycleFilter,
     sizeFilter,
     openWeightsOnly,
+    referenceOnly,
     sortKey,
     sortDir,
   ]);
@@ -175,6 +178,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
     setLifecycleFilter('all');
     setSizeFilter('all');
     setOpenWeightsOnly(false);
+    setReferenceOnly(false);
     setSortKey('default');
     setSortDir('desc');
   };
@@ -185,7 +189,8 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
     selectedCategory !== 'all' ||
     lifecycleFilter !== 'all' ||
     sizeFilter !== 'all' ||
-    openWeightsOnly;
+    openWeightsOnly ||
+    referenceOnly;
 
   const archivedTotal = counts.legacy + counts.deprecated;
 
@@ -271,8 +276,8 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
 
       {/* Barre de filtres architecturale 1px */}
       <section className="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-        <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-          <label className="md:col-span-3 px-gutter-lg py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm cursor-text hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-within:bg-light-surface-container-low/60 dark:focus-within:bg-dark-surface-container-low/60 transition-colors duration-state-change">
+        <div className="flex flex-col lg:flex-row lg:items-stretch">
+          <label className="lg:flex-[1.3] lg:min-w-[175px] px-gutter-md py-gutter-md border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm cursor-text hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-within:bg-light-surface-container-low/60 dark:focus-within:bg-dark-surface-container-low/60 transition-colors duration-state-change">
             <span
               className="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
               aria-hidden="true"
@@ -289,7 +294,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             />
           </label>
 
-          <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
+          <div className="relative lg:flex-1 lg:min-w-[140px] px-gutter-md py-gutter-md border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
               Labo
             </span>
@@ -322,9 +327,9 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
+          <div className="relative lg:flex-[1.2] lg:min-w-[175px] px-gutter-md py-gutter-md border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
-              Cat.
+              Catégorie
             </span>
             <span className="inline-flex items-center gap-0.5 min-w-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface pointer-events-none">
               <span className="truncate">
@@ -355,7 +360,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
+          <div className="relative lg:flex-1 lg:min-w-[140px] px-gutter-md py-gutter-md border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
               État
             </span>
@@ -387,7 +392,7 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <div className="relative md:col-span-2 px-gutter-md py-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
+          <div className="relative lg:flex-[0.85] lg:min-w-[125px] px-gutter-md py-gutter-md border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-within:bg-light-surface-container-low dark:focus-within:bg-dark-surface-container-low transition-colors duration-state-change">
             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 pointer-events-none">
               Taille
             </span>
@@ -416,20 +421,39 @@ export const FullIndexView: React.FC<FullIndexViewProps> = ({ onNavigate }) => {
             </select>
           </div>
 
-          <label
-            title="Afficher uniquement les modèles Open Weights"
-            className="md:col-span-1 px-gutter-sm py-gutter-md flex items-center justify-center gap-1.5 cursor-pointer select-none hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change"
-          >
-            <input
-              type="checkbox"
-              checked={openWeightsOnly}
-              onChange={(e) => setOpenWeightsOnly(e.target.checked)}
-              className="w-4 h-4 rounded-sm border-light-outline-variant dark:border-dark-outline-variant text-light-secondary focus:ring-0 accent-accent cursor-pointer"
-            />
-            <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">
-              Open
-            </span>
-          </label>
+          <div className="grid grid-cols-2 lg:flex lg:shrink-0 items-stretch">
+            <label
+              title="Afficher uniquement les modèles Open Weights"
+              className="px-gutter-md py-gutter-md border-r border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-1.5 cursor-pointer select-none hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change whitespace-nowrap"
+            >
+              <input
+                id="filter-open"
+                type="checkbox"
+                checked={openWeightsOnly}
+                onChange={(e) => setOpenWeightsOnly(e.target.checked)}
+                className="w-4 h-4 rounded-sm border-light-outline-variant dark:border-dark-outline-variant text-light-secondary focus:ring-0 accent-accent cursor-pointer"
+              />
+              <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">
+                Open
+              </span>
+            </label>
+
+            <label
+              title="Afficher uniquement les modèles phares (Référence) de chaque laboratoire"
+              className="px-gutter-md py-gutter-md flex items-center justify-center gap-1.5 cursor-pointer select-none hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change whitespace-nowrap"
+            >
+              <input
+                id="filter-reference"
+                type="checkbox"
+                checked={referenceOnly}
+                onChange={(e) => setReferenceOnly(e.target.checked)}
+                className="w-4 h-4 rounded-sm border-light-outline-variant dark:border-dark-outline-variant text-light-secondary focus:ring-0 accent-accent cursor-pointer"
+              />
+              <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">
+                Référence
+              </span>
+            </label>
+          </div>
         </div>
       </section>
 

@@ -372,6 +372,7 @@ const OLLAMA_OFFICIAL_TAGS: Record<string, string> = {
   'llama-3-70b': 'llama3:70b',
   'code-llama-70b': 'codellama:70b',
   'llama-2-70b': 'llama2:70b',
+  'qwen-3-5-397b': 'qwen3.5:397b',
   'qwen-3-235b-a22b': 'qwen3:235b',
   'qwen-3-30b-a3b': 'qwen3:30b',
   'qwen-2-5-72b': 'qwen2.5:72b',
@@ -400,6 +401,7 @@ const OLLAMA_OFFICIAL_TAGS: Record<string, string> = {
   'command-r-plus': 'command-r-plus',
   'aya-expanse-32b': 'aya-expanse:32b',
   'kimi-k2': 'kimi-k2',
+  'glm-4-7': 'glm-4.7',
   'glm-4-9b': 'glm4:9b',
   'yi-1-5-34b': 'yi:34b',
   'yi-34b': 'yi:34b',
@@ -417,6 +419,18 @@ function getOllamaCommand(model: AIModel, repoId: string): { subtitle: string; c
     subtitle: 'Installer Ollama (ollama.com) · Chargement direct depuis Hugging Face (GGUF)',
     code: `ollama run hf.co/${repoId}`,
   };
+}
+
+export function getOllamaModelUrl(model: AIModel): string | null {
+  if (!model.openWeights || !isTextChatTestable(model)) {
+    return null;
+  }
+  const officialTag = OLLAMA_OFFICIAL_TAGS[model.id];
+  if (officialTag) {
+    const baseName = officialTag.split(':')[0];
+    return `https://ollama.com/library/${baseName}`;
+  }
+  return `https://ollama.com/search?q=${encodeURIComponent(model.name)}`;
 }
 
 export function getImportSnippets(model: AIModel): CodeBlock[] {
