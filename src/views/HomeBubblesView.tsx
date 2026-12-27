@@ -74,21 +74,26 @@ function getIconSizeClass(basePx: number): string {
 /** Ajuste la taille typographique du nom pour éviter le passage sur 2 lignes dans les petites bulles */
 function getLabelClass(px: number, nameLength: number): string {
   if (px < 78) {
-    return nameLength >= 13
-      ? 'text-[8px] tracking-[-0.04em]'
+    return nameLength >= 14
+      ? 'text-[7.5px] tracking-[-0.04em]'
       : nameLength >= 10
-        ? 'text-[8.5px] tracking-[-0.03em]'
-        : 'text-[9.5px] tracking-[-0.02em]';
+        ? 'text-[8px] tracking-[-0.035em]'
+        : 'text-[9px] tracking-[-0.02em]';
   }
   if (px < 94) {
     return nameLength >= 14
-      ? 'text-[9px] tracking-[-0.03em]'
+      ? 'text-[8.5px] tracking-[-0.03em]'
       : nameLength >= 11
-        ? 'text-[9.5px] tracking-[-0.02em]'
+        ? 'text-[9px] tracking-[-0.02em]'
         : 'text-[10.5px]';
   }
   if (px < 118) {
-    return nameLength >= 14 ? 'text-[10px] tracking-[-0.02em]' : 'text-[11px]';
+    return nameLength >= 14
+      ? 'text-[9.5px] tracking-[-0.02em]'
+      : 'text-[10.5px] tracking-[-0.01em]';
+  }
+  if (px < 142 && nameLength >= 14) {
+    return 'text-[10.5px] tracking-[-0.02em]';
   }
   return 'text-label-sm';
 }
@@ -477,7 +482,11 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     const item = stateRef.current.find((b) => b.lab.id === lab.id);
     if (!layer || !item) return;
 
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore pour les événements synthétiques sans pointeur actif
+    }
     const layerRect = layer.getBoundingClientRect();
 
     item.grabbed = true;
@@ -553,8 +562,12 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
     const drag = dragRef.current;
     if (!drag || drag.labId !== lab.id || drag.pointerId !== e.pointerId) return;
 
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore pour les événements synthétiques
     }
 
     const item = stateRef.current.find((b) => b.lab.id === lab.id);
@@ -792,7 +805,7 @@ export const HomeBubblesView: React.FC<HomeBubblesViewProps> = ({
                       : 'z-10 cursor-grab border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary focus-visible:border-light-primary dark:focus-visible:border-dark-primary'
                 }`}
               >
-                <div className="bubble-main flex flex-col items-center justify-center pointer-events-none px-1.5 text-center max-w-[94%]">
+                <div className="bubble-main flex flex-col items-center justify-center pointer-events-none px-1 text-center max-w-[96%]">
                   <div className="text-light-on-surface dark:text-dark-on-surface flex items-center justify-center leading-none">
                     <LabLogo labId={lab.id} className={getIconSizeClass(basePx)} />
                   </div>
