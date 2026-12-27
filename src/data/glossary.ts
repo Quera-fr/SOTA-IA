@@ -117,7 +117,7 @@ const RAW_GLOSSARY_TERMS: GlossaryTerm[] = [
     term: 'CV (Computer Vision / Vision)',
     topic: 'Modèles',
     definition:
-      'Domaine de l’intelligence artificielle dédié à la compréhension et à la génération d’images. Les modèles classés en CV comprennent aussi bien les moteurs de génération visuelle haute fidélité (Midjourney, FLUX, Stable Diffusion) que les modèles d’analyse d’images, de reconnaissance optique de documents (OCR), de détection d’objets et d’inspection graphique.',
+      'Domaine de l’intelligence artificielle dédié à l’analyse et à la compréhension d’images ou de flux vidéo : détection d’objets temps réel (YOLO26, YOLO11, RT-DETR, OWLv2), segmentation d’instance (SAM 2.1), classification et transfer learning industriel (TensorFlow EfficientNet, MobileNetV2, DINOv2, SigLIP 2), estimation de pose et reconnaissance optique de documents (OCR). À ne pas confondre avec la catégorie « Image Génération » dédiée à la création d’images.',
   },
   {
     id: 'debit-tokens-sec',
@@ -209,6 +209,13 @@ const RAW_GLOSSARY_TERMS: GlossaryTerm[] = [
     topic: 'Agents & IDE',
     definition:
       'Environnement de développement intégré (Integrated Development Environment) entièrement conçu ou refondu autour de l’IA agentique : édition multi-fichiers, terminal piloté, navigateur intégré, revues de diff et orchestration d’agents natifs. Contrairement à une simple extension, un IDE IA (Cursor, Antigravity, Windsurf, Kiro, Trae, Qoder) contrôle toute l’interface et l’expérience utilisateur de bout en bout.',
+  },
+  {
+    id: 'image-generation',
+    term: 'Image Génération',
+    topic: 'Modèles',
+    definition:
+      'Catégorie regroupant les modèles génératifs capables de créer ou d’éditer des images photoréalistes, illustrations ou compositions typographiques à partir d’un prompt texte ou d’images de référence, généralement via des architectures de diffusion ou Rectified Flow (Midjourney, FLUX.2, Stable Diffusion 3.5, Imagen 4, DALL·E 3, Luma Photon). Distincte de la catégorie « Vision (CV) » dédiée à la détection, la segmentation et l’analyse visuelle.',
   },
   {
     id: 'indice-de-popularite',

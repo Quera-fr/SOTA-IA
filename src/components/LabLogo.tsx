@@ -14,6 +14,9 @@ import ibmRaw from '@lobehub/icons-static-svg/icons/ibm.svg?raw';
 import ai21Raw from '@lobehub/icons-static-svg/icons/ai21.svg?raw';
 import sunoRaw from '@lobehub/icons-static-svg/icons/suno.svg?raw';
 
+// Crisp currentColor geometric mark for Ultralytics (YOLO)
+const ultralyticsRaw = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" stroke="currentColor" stroke-width="2"/><path d="M7.5 7.5v5.2c0 2.5 2 4.3 4.5 4.3s4.5-1.8 4.5-4.3V7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="11.5" r="1.4" fill="currentColor"/></svg>`;
+
 // Multi-color / gradient official SVGs (rendered via <img> to prevent gradient ID collisions)
 import deepmindLogo from '@lobehub/icons-static-svg/icons/deepmind-color.svg';
 import metaLogo from '@lobehub/icons-static-svg/icons/meta-color.svg';
@@ -48,6 +51,7 @@ const RAW_CURRENT_COLOR_LOGOS: Record<string, string> = {
   ibm: ibmRaw,
   ai21: ai21Raw,
   suno: sunoRaw,
+  ultralytics: ultralyticsRaw,
 };
 
 const IMAGE_COLOR_LOGOS: Record<string, string> = {

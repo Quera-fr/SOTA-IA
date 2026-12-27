@@ -30,6 +30,7 @@ Ce document résume **tout ce qu'une tâche planifiée (agent automatique ou cro
 | Ajouter / mettre à jour un modèle ByteDance, Moonshot, Zhipu, Tencent, MiniMax, Baidu, 01.AI | `src/data/models/asia_labs.ts` |
 | Ajouter / mettre à jour un modèle Microsoft, NVIDIA, Amazon, IBM, AI21 | `src/data/models/enterprise_labs.ts` |
 | Ajouter / mettre à jour un modèle Midjourney, BFL, Runway, Stability, Kling, Suno, Luma | `src/data/models/creative_labs.ts` |
+| Ajouter / mettre à jour un modèle Ultralytics YOLO | `src/data/models/ultralytics.ts` |
 | Ajouter un **nouveau laboratoire** | 1. `src/data/labs.ts` (trié par `popularity` décroissant)<br>2. `src/components/LabLogo.tsx` (logo SVG officiel depuis `@lobehub/icons-static-svg`)<br>3. Nouveau fichier `src/data/models/<labId>.ts` + import dans `src/data/models.ts` + import dans `scripts/validate-catalog.mjs` |
 | Ajouter / mettre à jour un **Agent ou IDE IA** (onglet `Agents`) | 1. `src/data/agents/ide_and_extensions.ts` (`IDE IA`, `Extension IDE`)<br>2. `src/data/agents/cli_agents.ts` (`Agent CLI`)<br>3. `src/data/agents/autonomous_and_builders.ts` (`Agent autonome`, `App Builder`)<br>4. Logo officiel dans `src/components/AgentLogo.tsx` si nouvel agent |
 | Mettre à jour les modèles par défaut du comparateur | `src/App.tsx` et `src/views/CompareView.tsx` |
@@ -47,7 +48,7 @@ Chaque entrée ajoutée dans `src/data/models/*.ts` **doit** respecter exactemen
   name: 'Nom lisible du modèle',         // Court, sans redondance inutile
   apiId: 'identifiant-api-ou-repo-hf',   // Identifiant API officiel ou repo Hugging Face (org/model)
   releaseDate: '2026-12',                // Format STRICT YYYY-MM
-  category: 'LLM',                       // Valeurs autorisées : 'LLM' | 'Raisonnement' | 'Omnicanal' | 'CV' | 'Text-to-Speech' | 'Code' | 'RAG' | 'Audio' | 'Vidéo' | 'Edge'
+  category: 'LLM',                       // Valeurs autorisées : 'LLM' | 'Raisonnement' | 'Omnicanal' | 'CV' | 'Image Génération' | 'Text-to-Speech' | 'Code' | 'RAG' | 'Audio' | 'Vidéo' | 'Edge'
   lifecycle: 'sota',                     // 'sota' | 'legacy' | 'deprecated'
   badge: 'Référence',                    // Optionnel : 'Référence' (uniquement 1 modèle phare SOTA par labo), 'Open Weights', ou 'Preview'
   status: 'Actif',                       // 'Actif' | 'Preview' | 'Open Weights' | 'Ancienne gén.' | 'Hors service'

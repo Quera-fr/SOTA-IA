@@ -36,7 +36,7 @@ export interface CodeBlock {
 
 export interface FineTuningGuide {
   supported: boolean;
-  mode: 'qlora' | 'diffusers-lora' | 'api' | 'unsupported';
+  mode: 'qlora' | 'diffusers-lora' | 'cv-transfer' | 'api' | 'unsupported';
   methodLabel: string;
   vramEstimate: string;
   summary: string;
@@ -424,7 +424,7 @@ export function getImportSnippets(model: AIModel): CodeBlock[] {
   const repoId = getHfRepoId(model);
 
   if (model.openWeights) {
-    if (model.category === 'CV') {
+    if (model.category === 'Image Génération') {
       blocks.push({
         title: 'Python · Diffusers (Hugging Face)',
         subtitle: 'pip install diffusers transformers accelerate torch',
@@ -439,6 +439,132 @@ export function getImportSnippets(model: AIModel): CodeBlock[] {
           'image.save("output.png")',
         ].join('\n'),
       });
+    } else if (model.category === 'CV') {
+      if (model.labId === 'ultralytics') {
+        const ptFile =
+          model.id === 'yolo26'
+            ? 'yolo26n.pt'
+            : model.id === 'yolo11'
+              ? 'yolo11n.pt'
+              : 'yolov8n.pt';
+        blocks.push({
+          title: 'Python · Ultralytics YOLO',
+          subtitle: 'pip install ultralytics  ·  Détection temps réel CPU / GPU',
+          language: 'python',
+          code: [
+            'from ultralytics import YOLO',
+            '',
+            `model = YOLO("${ptFile}")`,
+            'results = model("photo.jpg")',
+            'results[0].show()',
+          ].join('\n'),
+        });
+        blocks.push({
+          title: 'Terminal · CLI Ultralytics',
+          subtitle: 'Détection immédiate sur image, vidéo ou webcam',
+          language: 'bash',
+          code: `yolo detect predict model=${ptFile} source="photo.jpg"`,
+        });
+      } else if (model.id.startsWith('tf-')) {
+        const kerasClass =
+          model.id === 'tf-efficientnet-b7' ? 'EfficientNetB7' : 'MobileNetV2';
+        blocks.push({
+          title: `Python · TensorFlow / Keras (${kerasClass})`,
+          subtitle: 'pip install tensorflow  ·  Poids ImageNet intégrés',
+          language: 'python',
+          code: [
+            'import tensorflow as tf',
+            '',
+            `model = tf.keras.applications.${kerasClass}(weights="imagenet")`,
+            'img = tf.keras.utils.load_img("photo.jpg", target_size=(224, 224))',
+            'x = tf.keras.utils.img_to_array(img)[None, ...]',
+            'preds = model.predict(x)',
+          ].join('\n'),
+        });
+        blocks.push({
+          title: 'Python · Transformers (Hugging Face)',
+          subtitle: 'pip install transformers torch pillow',
+          language: 'python',
+          code: [
+            'from transformers import pipeline',
+            '',
+            `clf = pipeline("image-classification", model="${repoId}")`,
+            'print(clf("photo.jpg")[:3])',
+          ].join('\n'),
+        });
+      } else if (model.id === 'sam-2-1') {
+        blocks.push({
+          title: 'Python · SAM 2.1 Segmentation (Hugging Face)',
+          subtitle: 'pip install transformers torch pillow',
+          language: 'python',
+          code: [
+            'from transformers import pipeline',
+            '',
+            `generator = pipeline("mask-generation", model="${repoId}", device=0)`,
+            'outputs = generator("photo.jpg", points_per_batch=64)',
+            'print(f"{len(outputs[\'masks\'])} masques détectés")',
+          ].join('\n'),
+        });
+      } else if (model.id === 'owlv2-large') {
+        blocks.push({
+          title: 'Python · Détection Zero-Shot OWLv2 (Hugging Face)',
+          subtitle: 'pip install transformers torch pillow',
+          language: 'python',
+          code: [
+            'from transformers import pipeline',
+            '',
+            `detector = pipeline("zero-shot-object-detection", model="${repoId}")`,
+            'results = detector("photo.jpg", candidate_labels=["casque", "gilet", "personne"])',
+            'print(results)',
+          ].join('\n'),
+        });
+      } else if (model.id === 'rtdetr-v2') {
+        blocks.push({
+          title: 'Python · Détection RT-DETR v2 (Hugging Face)',
+          subtitle: 'pip install transformers torch pillow',
+          language: 'python',
+          code: [
+            'from transformers import pipeline',
+            '',
+            `detector = pipeline("object-detection", model="${repoId}")`,
+            'results = detector("photo.jpg", threshold=0.5)',
+            'print(results)',
+          ].join('\n'),
+        });
+      } else if (model.id === 'dinov2-giant' || model.id === 'siglip-2') {
+        const task =
+          model.id === 'siglip-2'
+            ? 'zero-shot-image-classification'
+            : 'image-feature-extraction';
+        const call =
+          model.id === 'siglip-2'
+            ? 'print(pipe("photo.jpg", candidate_labels=["voiture", "vélo", "piéton"]))'
+            : 'features = pipe("photo.jpg")\nprint(len(features[0]))';
+        blocks.push({
+          title: 'Python · Transformers Vision (Hugging Face)',
+          subtitle: 'pip install transformers torch pillow',
+          language: 'python',
+          code: [
+            'from transformers import pipeline',
+            '',
+            `pipe = pipeline("${task}", model="${repoId}")`,
+            call,
+          ].join('\n'),
+        });
+      } else {
+        blocks.push({
+          title: 'Python · Transformers Vision / VLM (Hugging Face)',
+          subtitle: 'pip install transformers accelerate torch pillow',
+          language: 'python',
+          code: [
+            'from transformers import pipeline',
+            '',
+            `pipe = pipeline("image-text-to-text", model="${repoId}", device_map="auto")`,
+            'messages = [{"role": "user", "content": [{"type": "image", "url": "photo.jpg"}, {"type": "text", "text": "Décris les éléments détectés."}]}]',
+            'print(pipe(text=messages, max_new_tokens=256))',
+          ].join('\n'),
+        });
+      }
     } else if (model.category === 'Vidéo') {
       blocks.push({
         title: 'Python · Diffusers Vidéo (Hugging Face)',
@@ -660,8 +786,8 @@ export function getFineTuningGuide(model: AIModel): FineTuningGuide {
     };
   }
 
-  // 2. Open weights Image (CV)
-  if (model.openWeights && model.category === 'CV') {
+  // 2. Open weights Image Génération (Diffusers LoRA)
+  if (model.openWeights && model.category === 'Image Génération') {
     const p = model.parametersB ?? 12;
     return {
       supported: true,
@@ -685,6 +811,94 @@ export function getFineTuningGuide(model: AIModel): FineTuningGuide {
             '  --output_dir="./lora-style" \\',
             '  --instance_prompt="photo de produit style marque_x" \\',
             '  --rank=16 --max_train_steps=1000 --learning_rate=1e-4',
+          ].join('\n'),
+        },
+      ],
+    };
+  }
+
+  // 2b. Open weights Computer Vision (YOLO, TensorFlow/Keras, Détection & Segmentation)
+  if (model.openWeights && model.category === 'CV') {
+    if (model.labId === 'ultralytics') {
+      const ptFile =
+        model.id === 'yolo26'
+          ? 'yolo26n.pt'
+          : model.id === 'yolo11'
+            ? 'yolo11n.pt'
+            : 'yolov8n.pt';
+      return {
+        supported: true,
+        mode: 'cv-transfer',
+        methodLabel: 'Fine-tuning Ultralytics YOLO',
+        vramEstimate: '1× GPU 8–16 Go (Colab T4, RTX 3060/4070) · quelques minutes',
+        summary:
+          'Transfer learning ultra-rapide sur vos propres classes d’objets annotées au format YOLO (images + labels .txt et fichier data.yaml), puis export direct en ONNX, TensorRT ou TFLite.',
+        blocks: [
+          {
+            title: 'Python · Entraînement personnalisé YOLO',
+            subtitle: 'pip install ultralytics',
+            language: 'python',
+            code: [
+              'from ultralytics import YOLO',
+              '',
+              `model = YOLO("${ptFile}")`,
+              'model.train(data="dataset.yaml", epochs=50, imgsz=640, batch=16)',
+              'model.export(format="onnx")  # ou "tflite", "engine", "coreml"',
+            ].join('\n'),
+          },
+        ],
+      };
+    }
+
+    if (model.id.startsWith('tf-')) {
+      const kerasClass =
+        model.id === 'tf-efficientnet-b7' ? 'EfficientNetB7' : 'MobileNetV2';
+      return {
+        supported: true,
+        mode: 'cv-transfer',
+        methodLabel: 'Transfer Learning · TensorFlow / Keras',
+        vramEstimate: '1× GPU 8–16 Go (Colab T4 / RTX grand public) ou CPU',
+        summary:
+          'Transfer learning classique sous TensorFlow / Keras : on gèle le backbone pré-entraîné sur ImageNet, on entraîne une tête de classification sur vos classes métier, puis on exporte en SavedModel ou TFLite.',
+        blocks: [
+          {
+            title: `Python · Fine-tuning TensorFlow (${kerasClass})`,
+            subtitle: 'pip install tensorflow',
+            language: 'python',
+            code: [
+              'import tensorflow as tf',
+              '',
+              `base = tf.keras.applications.${kerasClass}(include_top=False, weights="imagenet", input_shape=(224, 224, 3))`,
+              'base.trainable = False',
+              'model = tf.keras.Sequential([base, tf.keras.layers.GlobalAveragePooling2D(), tf.keras.layers.Dense(5, activation="softmax")])',
+              'model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])',
+              'model.fit(train_ds, validation_data=val_ds, epochs=10)',
+            ].join('\n'),
+          },
+        ],
+      };
+    }
+
+    return {
+      supported: true,
+      mode: 'cv-transfer',
+      methodLabel: 'Fine-tuning CV · PyTorch / Transformers Trainer',
+      vramEstimate:
+        (model.parametersB ?? 1) <= 2
+          ? '1× GPU 12–24 Go (Colab T4/L4, RTX 4090)'
+          : '1× GPU 48–80 Go (A100 / H100) en QLoRA',
+      summary:
+        'Spécialisation par transfer learning sur vos jeux de données annotés (COCO JSON, masques de segmentation ou paires image-texte) avec PyTorch / Hugging Face Trainer.',
+      blocks: [
+        {
+          title: 'Python · Chargement pour fine-tuning CV',
+          subtitle: 'pip install transformers datasets accelerate torch',
+          language: 'python',
+          code: [
+            'from transformers import AutoImageProcessor, AutoModelForObjectDetection',
+            '',
+            `processor = AutoImageProcessor.from_pretrained("${repoId}")`,
+            `model = AutoModelForObjectDetection.from_pretrained("${repoId}", ignore_mismatched_sizes=True)`,
           ].join('\n'),
         },
       ],

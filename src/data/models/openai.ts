@@ -855,7 +855,7 @@ export const OPENAI_MODELS: AIModel[] = [
     name: 'DALL·E 3',
     apiId: 'dall-e-3',
     releaseDate: '2023-10',
-    category: 'CV',
+    category: 'Image Génération',
     lifecycle: 'deprecated',
     status: 'Hors service',
     openWeights: false,

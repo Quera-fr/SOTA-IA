@@ -3,6 +3,7 @@ export type ModelCategory =
   | 'Raisonnement'
   | 'Omnicanal'
   | 'CV'
+  | 'Image Génération'
   | 'Text-to-Speech'
   | 'Code'
   | 'RAG'

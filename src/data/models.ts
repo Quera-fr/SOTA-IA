@@ -13,12 +13,14 @@ import { PERPLEXITY_MODELS } from './models/perplexity';
 import { ASIA_LABS_MODELS } from './models/asia_labs';
 import { ENTERPRISE_LABS_MODELS } from './models/enterprise_labs';
 import { CREATIVE_LABS_MODELS } from './models/creative_labs';
+import { ULTRALYTICS_MODELS } from './models/ultralytics';
 
 export const CATEGORY_LABELS: Record<ModelCategory, string> = {
   LLM: 'LLM',
   Raisonnement: 'Raisonnement',
   Omnicanal: 'Omnicanal',
   CV: 'Vision (CV)',
+  'Image Génération': 'Image Génération',
   'Text-to-Speech': 'Text-to-Speech',
   Code: 'Code',
   RAG: 'RAG',
@@ -42,6 +44,7 @@ export const MODELS: AIModel[] = [
   ...ASIA_LABS_MODELS,
   ...ENTERPRISE_LABS_MODELS,
   ...CREATIVE_LABS_MODELS,
+  ...ULTRALYTICS_MODELS,
 ];
 
 export const MODELS_BY_ID: Record<string, AIModel> = Object.fromEntries(

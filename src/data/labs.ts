@@ -48,7 +48,7 @@ export const LABS: Lab[] = [
     name: 'Google DeepMind',
     popularity: 89,
     bubbleSize: 146,
-    categoriesSummary: 'Omnicanal · LLM · Vidéo',
+    categoriesSummary: 'Omnicanal · CV · TensorFlow',
     description:
       'Architectures Gemini multimodales natives, modèles ouverts Gemma, génération vidéo Veo, images Imagen et audio Lyria.',
     headquarters: 'Londres & Mountain View',
@@ -201,7 +201,7 @@ export const LABS: Lab[] = [
     name: 'Midjourney',
     popularity: 55,
     bubbleSize: 98,
-    categoriesSummary: 'Image · Direction artistique',
+    categoriesSummary: 'Image Gén. · Direction artistique',
     description:
       'Laboratoire indépendant de référence pour la synthèse d’images esthétiques, photoréalistes et la direction artistique (v7 / v8).',
     headquarters: 'San Francisco, USA',
@@ -272,6 +272,25 @@ export const LABS: Lab[] = [
     vy: -0.23,
   },
   {
+    id: 'ultralytics',
+    name: 'Ultralytics',
+    popularity: 50,
+    bubbleSize: 93,
+    categoriesSummary: 'CV · YOLO · Détection Edge',
+    description:
+      'Éditeur de la famille de référence en Computer Vision temps réel YOLO (YOLOv8, YOLO11, YOLO26) pour la détection d’objets, la segmentation, la pose et le déploiement edge.',
+    headquarters: 'Frederick (USA) & Madrid',
+    country: 'États-Unis',
+    countryFlag: '🇺🇸',
+    website: 'https://www.ultralytics.com',
+    modelsDocUrl: 'https://docs.ultralytics.com/models/',
+    huggingFaceOrgUrl: 'https://huggingface.co/Ultralytics',
+    initialX: 640,
+    initialY: 220,
+    vx: -0.22,
+    vy: 0.19,
+  },
+  {
     id: 'cohere',
     name: 'Cohere',
     popularity: 49,
@@ -335,7 +354,7 @@ export const LABS: Lab[] = [
     name: 'Black Forest Labs',
     popularity: 46,
     bubbleSize: 88,
-    categoriesSummary: 'Image · FLUX · Open Weights',
+    categoriesSummary: 'Image Gén. · FLUX · Open',
     description:
       'Fondateurs de Latent Diffusion créant la gamme FLUX (FLUX.1 & FLUX.2) pour la génération et l’édition d’images haute fidélité.',
     headquarters: 'Fribourg, Allemagne',
@@ -411,7 +430,7 @@ export const LABS: Lab[] = [
     name: 'Stability AI',
     popularity: 42,
     bubbleSize: 84,
-    categoriesSummary: 'Open Weights · Image · Audio',
+    categoriesSummary: 'Open Weights · Image Gén.',
     description:
       'Créateur historique de Stable Diffusion (SDXL, SD 3.5) et Stable Audio Open pour l’écosystème créatif open weights.',
     headquarters: 'Londres, Royaume-Uni',

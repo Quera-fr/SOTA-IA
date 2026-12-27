@@ -257,7 +257,7 @@ export const DEEPSEEK_MODELS: AIModel[] = [
     name: 'Janus-Pro 7B',
     apiId: 'deepseek-ai/Janus-Pro-7B',
     releaseDate: '2025-01',
-    category: 'CV',
+    category: 'Image Génération',
     lifecycle: 'legacy',
     badge: 'Open Weights',
     status: 'Ancienne gén.',

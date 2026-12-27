@@ -13,6 +13,7 @@ import { PERPLEXITY_MODELS } from '../src/data/models/perplexity.ts';
 import { ASIA_LABS_MODELS } from '../src/data/models/asia_labs.ts';
 import { ENTERPRISE_LABS_MODELS } from '../src/data/models/enterprise_labs.ts';
 import { CREATIVE_LABS_MODELS } from '../src/data/models/creative_labs.ts';
+import { ULTRALYTICS_MODELS } from '../src/data/models/ultralytics.ts';
 import { IDE_AND_EXTENSION_AGENTS } from '../src/data/agents/ide_and_extensions.ts';
 import { CLI_AGENTS } from '../src/data/agents/cli_agents.ts';
 import { AUTONOMOUS_AND_BUILDER_AGENTS } from '../src/data/agents/autonomous_and_builders.ts';
@@ -23,6 +24,7 @@ const VALID_CATEGORIES = new Set([
   'Raisonnement',
   'Omnicanal',
   'CV',
+  'Image Génération',
   'Text-to-Speech',
   'Code',
   'RAG',
@@ -69,6 +71,7 @@ const ALL_MODELS = [
   ...ASIA_LABS_MODELS,
   ...ENTERPRISE_LABS_MODELS,
   ...CREATIVE_LABS_MODELS,
+  ...ULTRALYTICS_MODELS,
 ];
 
 const errors = [];
